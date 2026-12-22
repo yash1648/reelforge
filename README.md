@@ -9,11 +9,13 @@ ReelForge transcribes, ranks and cuts complete thoughts out of long recordings, 
 them to 9:16, captions them, renders them, inspects the result and repairs bounded defects
 — on your machine, without a paid API in the default path.
 
-**Status: `0.9.0-alpha`.** Core local generation, the Studio API/UI and the desktop shell
-are implemented and locally verified. Production release is gated by natural-media
-quality review, a full endurance run and desktop distribution work (see
-[Release readiness](#release-readiness)). This is not an OpusClip replacement and makes
-no virality claims.
+**Status: `0.9.0-alpha.0` (early-access local-first pre-release).** Core local
+generation, the web Studio (primary supported interface) and an experimental Tauri v2
+desktop shell are implemented and locally verified, including a 60.17-minute sustained
+workload soak (367 jobs, 0 unexpected failures). Stable `v1.0.0` is gated on
+natural-media editorial validation with genuine human review and desktop distribution
+polish (see [Release readiness](#release-readiness)). This is not an OpusClip
+replacement and makes no virality or production-grade editorial quality claims.
 
 ## What it does
 
@@ -182,35 +184,47 @@ indicative:
 | Render, isolated | NVENC 1.342 s vs software; 1.928 s with ASS |
 | 60-minute WAV processing | 0.92 MB constant windowed vs 219.72 MB full load |
 | Hierarchical 60-minute ranking | 0.1669 s |
-| Studio production build | `index.js` 336.04 kB, `index.css` 23.50 kB |
+| Studio production build | `index.js` 336.12 kB, `index.css` 26.08 kB |
+| 60-minute sustained soak | 3,610 s (60.17 min), 367 jobs, 0 unexpected, PSS +0.9% |
+| Long-form end-to-end (5/15/30/60 min) | 58 / 117 / 166 / 308 s (synthetic, NVENC) |
 
-Details and methodology: [docs/benchmarks.md](docs/benchmarks.md).
+Benchmarks are hardware-specific and predominantly synthetic. Details and methodology:
+[docs/benchmarks.md](docs/benchmarks.md).
 
 ## Known limitations
 
-- Natural human-recorded long-form media and genuine human editorial labels are not
-  available in this environment; editorial quality is therefore not validated.
-- The 60-minute sustained soak and long-form end-to-end (15/30/60 min) runs are not
-  complete. Short sustained runs and windowed-allocations benchmarks exist.
-- The Tauri desktop shell compiles and renders the Studio; window-state persistence and
-  single-instance behavior are not implemented, and AAC playback needs system GStreamer
-  AAC plugins.
-- True active-speaker detection, neural face detection and neural embeddings require
-  optional weights that are not installed; the current ASD is a lip-motion/audio proxy.
-- Live YouTube ingestion is disabled and unverified; runtime agent adapters are disabled.
-- Distribution packaging beyond the Python wheel/sdist is not verified.
+- **Natural-media editorial quality has not been independently validated.** No
+  rights-cleared human-recorded corpus or genuine human review labels are available yet
+  ([docs/natural-media-review.md](docs/natural-media-review.md)).
+- **Desktop support remains experimental.** The Tauri v2 shell builds and idles at
+  0.46% CPU across 4 processes, but window-state persistence, single-instance behavior
+  and AppImage/Arch packages are not implemented. Web Studio is the primary supported
+  interface.
+- **AAC playback in desktop WebKitGTK** may require additional system GStreamer
+  packages (`gst-libav` for `avdec_aac`; ReelForge does not install system packages).
+- **YouTube ingestion is disabled** by default and unverified behind OS-level egress
+  isolation.
+- **True active-speaker detection is unavailable** (current ASD is a lip-motion/audio
+  proxy). Optional neural models (YuNet, ONNX embeddings, ASD) require separate setup
+  and further verification.
+- **Codex, AGY and OpenCode runtime adapters remain disabled** (`authorized=False`)
+  pending usage-terms and tool-free isolation verification.
+- **Pillow residual security risk**: `CVE-2026-137940` (CWE-190 in `PIL.ImageMath`,
+  no fixed PyPI release above `13.0.0` yet). ReelForge does not import `PIL.ImageMath`
+  and enforces `PIL.ImageFont`-only imports via an AST test; see [AUDIT.md](AUDIT.md).
+- **Benchmarks are hardware-specific and predominantly synthetic.**
 
 ## Release readiness
 
 See [RELEASE.md](RELEASE.md) for the acceptance matrix and [AUDIT.md](AUDIT.md) for the
-independent audit. Recommended version: **`0.9.0-alpha`**; public release decision:
-**NO-GO for stable 1.0**, **GO for an alpha/RC publication after human review**.
+independent audit. Version: **`0.9.0-alpha.0`** (`0.9.0a0` PEP 440); release verdict:
+**NO-GO for stable `v1.0.0`**, **GO for a labelled public alpha pre-release**.
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md). Next: natural-media evaluation corpus, human review queue,
-60-minute soak, desktop distribution, optional model inference, verified YouTube
-ingestion behind OS isolation.
+See [ROADMAP.md](ROADMAP.md). Next: natural-media evaluation corpus, human review
+calibration, desktop distribution polish, optional model verification, and verified
+YouTube ingestion behind OS isolation.
 
 ## Contributing
 
