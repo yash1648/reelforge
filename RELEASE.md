@@ -54,7 +54,7 @@ input/media), **UNAVAILABLE** (capability absent).
 | Artifact | Size | SHA-256 |
 |---|---:|---|
 | `reelforge-0.9.0a0-py3-none-any.whl` | 229,311 B | `5755ae1798759274abc9045a1b5bf3e13c6be9403cc382dca077d5ed05495f04` |
-| `reelforge-0.9.0a0.tar.gz` | 292,459 B | `b6f42a8a8c04b3a355ab9c9b03f1d8d532e5913043ea292046f7a8b5b371cb42` |
+| `reelforge-0.9.0a0.tar.gz` | 292,728 B | `a75a62477e22d8fb117cabf282e960439e59c911e678b3724524efe7ddc673bd` |
 
 Both artifacts audited: 0 media files, 0 model weights, 0 secrets, 0 databases, 0 `node_modules` entries; SPA included (3 entries). Checksums also recorded in `evidence/phase10_1/SHA256SUMS.txt`.
 
