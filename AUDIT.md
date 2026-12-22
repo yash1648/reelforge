@@ -24,6 +24,8 @@ Ruff clean, Mypy clean (40 modules), `uv.lock` resolved.
 | 9 | Medium | AI Director | A live `qwen2.5:3b` run through the compatible API was rejected with "Director referenced unknown or duplicate candidate_id". | Phase 10.1 added compact context preserving original `candidate_id` indices, schema-constrained `candidate_id` and `evidence_segment_indices` enums, stricter `all(...)` segment-overlap validation, aligned prompt (removed misleading `[0]` example), and opt-in single bounded corrective attempt (`--director-correction`, split token/time budget, no unvalidated echo). Verified 10/10 valid on `qwen2.5:3b` at 6,646 ms avg (was 20,383 ms), 250 prompt tokens (was 1,221), 83 completion tokens (was 263). | Small local models can still select suboptimal clips; deterministic baseline remains the default. Invalid outputs are never executed. |
 | 10 | High | Temporary storage | Previous 60-min source ingestion failed on the 7.6 GiB `/tmp` tmpfs. | Phase 10.1 added `src/reelforge/storage.py` (`REELFORGE_WORKSPACE` env default for `--root`, `tempfile.tempdir` set to `<workspace>/tmp` in Studio, `FICLONE` CoW snapshot avoiding duplicate bytes where supported, 512 MiB reserve, HTTP `507` on upload space errors, `ENOSPC`/`EDQUOT`/post-snapshot cleanup preserving user media). | Cross-filesystem workspaces without reflink still need free space equal to the source plus 512 MiB reserve. |
 | 11 | Medium | Desktop idle efficiency | Phase 10 reported 5.25% idle CPU and ~570 MiB RSS across 4 desktop processes. | Phase 10.1 made `JobsView.tsx` poll only when a job is `running` (`refetchIntervalInBackground: false`). 90s idle profile (20–89s steady window) dropped to **0.46% CPU**, avg **483.9 MiB RSS (261.6 MiB PSS)**, 0 leftover children. | WebKitGTK multi-process RSS floor remains ~230 MiB even at idle; desktop remains experimental. |
+| 12 | Medium | Remote ingestion (`yt-dlp`) | `yt-dlp 2026.12.12` exited with code 2 on obsolete `--no-netrc` flag; partial `yt_download/` directories were left behind on cancel/error. | v0.9.1 removed `--no-netrc` (empty isolated `HOME`, `--netrc` off by default), added `on_progress` reporting, partial-file cleanup on any exception, `storage.require_space()` checks, and Studio `YouTube URL` tab requiring explicit rights confirmation. | `PublicIPProxy` is **application-level** egress control, not enforceable OS kernel network-namespace isolation. Do not expose to untrusted users. |
+| 13 | Medium | SQLite concurrency | Concurrent first open of `jobs.sqlite` between `create_job()` and `_run_job_bg()` raised `sqlite3.OperationalError: database is locked`. | `Store.__init__` sets `PRAGMA busy_timeout=10000` and checks `journal_mode` before switching to WAL; `create_job()` initializes `Store(app_root)` before spawning the worker thread. | Single-user local API; cross-process writers share WAL locking. |
 
 ## Verified good (spot checks, not exhaustive)
 
@@ -48,7 +50,9 @@ Ruff clean, Mypy clean (40 modules), `uv.lock` resolved.
   `docs/natural-media-review.md` and the release acceptance matrix. The full 60-minute
   active endurance soak completed in Phase 10.1 (3,610 s, 367 jobs, 0 unexpected,
   0 live children between jobs; see `evidence/phase10_1/soak_summary.json`).
-- Live YouTube ingestion remains disabled and unverified behind OS-level isolation.
+- Opt-in YouTube URL import (`v0.9.1-alpha.0`) is verified live through `yt-dlp` and
+  application-level `PublicIPProxy`, **not** OS-kernel network-namespace isolation; see
+  `SECURITY.md`.
 - YuNet/ONNX embedding/true ASD weights are not installed; active-speaker detection
   remains a lip-motion/audio-energy proxy.
 - `import-local` intentionally lets an authenticated local user copy any readable

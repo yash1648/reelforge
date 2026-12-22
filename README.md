@@ -9,18 +9,20 @@ ReelForge transcribes, ranks and cuts complete thoughts out of long recordings, 
 them to 9:16, captions them, renders them, inspects the result and repairs bounded defects
 — on your machine, without a paid API in the default path.
 
-**Status: `0.9.0-alpha.0` (early-access local-first pre-release).** Core local
-generation, the web Studio (primary supported interface) and an experimental Tauri v2
-desktop shell are implemented and locally verified, including a 60.17-minute sustained
-workload soak (367 jobs, 0 unexpected failures). Stable `v1.0.0` is gated on
-natural-media editorial validation with genuine human review and desktop distribution
-polish (see [Release readiness](#release-readiness)). This is not an OpusClip
-replacement and makes no virality or production-grade editorial quality claims.
+**Status: `0.9.1-alpha.0` (early-access local-first pre-release).** Core local
+generation, opt-in Studio YouTube URL-to-reels import, the web Studio (primary
+supported interface) and an experimental Tauri v2 desktop shell are implemented and
+locally verified, including a 60.17-minute sustained workload soak (367 jobs, 0
+unexpected failures). Stable `v1.0.0` is gated on natural-media editorial validation
+with genuine human review and desktop distribution polish (see
+[Release readiness](#release-readiness)). This is not an OpusClip replacement and makes
+no virality or production-grade editorial quality claims.
 
 ## What it does
 
-- Ingests local media (upload or managed local copy), validates it with FFprobe and keeps
-  it immutable per job.
+- Ingests local media (upload or managed local copy) or authorized YouTube URLs (opt-in
+  via `yt-dlp` + DNS-pinned application-level `PublicIPProxy` with explicit rights
+  confirmation), validates with FFprobe and keeps media immutable per job.
 - Transcribes with Faster-Whisper (VAD + word timestamps), CUDA or CPU, with a
   content-addressed ASR cache.
 - Ranks candidate windows with explainable lexical, semantic, narrative and multimodal
@@ -105,7 +107,7 @@ From a built wheel (Studio assets are included):
 ```sh
 uv build
 uv venv /tmp/reelforge-env
-uv pip install --python /tmp/reelforge-env/bin/python 'dist/reelforge-0.9.0a0-py3-none-any.whl[studio]'
+uv pip install --python /tmp/reelforge-env/bin/python 'dist/reelforge-0.9.1a0-py3-none-any.whl[studio]'
 /tmp/reelforge-env/bin/reelforge doctor
 ```
 
@@ -184,7 +186,7 @@ indicative:
 | Render, isolated | NVENC 1.342 s vs software; 1.928 s with ASS |
 | 60-minute WAV processing | 0.92 MB constant windowed vs 219.72 MB full load |
 | Hierarchical 60-minute ranking | 0.1669 s |
-| Studio production build | `index.js` 336.12 kB, `index.css` 26.08 kB |
+| Studio production build | `index.js` 338.85 kB, `index.css` 25.92 kB |
 | 60-minute sustained soak | 3,610 s (60.17 min), 367 jobs, 0 unexpected, PSS +0.9% |
 | Long-form end-to-end (5/15/30/60 min) | 58 / 117 / 166 / 308 s (synthetic, NVENC) |
 
@@ -202,8 +204,10 @@ Benchmarks are hardware-specific and predominantly synthetic. Details and method
   interface.
 - **AAC playback in desktop WebKitGTK** may require additional system GStreamer
   packages (`gst-libav` for `avdec_aac`; ReelForge does not install system packages).
-- **YouTube ingestion is disabled** by default and unverified behind OS-level egress
-  isolation.
+- **YouTube URL import uses application-level egress controls** (`PublicIPProxy` +
+  isolated `yt-dlp` flags + explicit permission checkbox). It is **not** enforceable
+  OS-kernel network-namespace isolation; do not expose it to untrusted users. See
+  [SECURITY.md](SECURITY.md).
 - **True active-speaker detection is unavailable** (current ASD is a lip-motion/audio
   proxy). Optional neural models (YuNet, ONNX embeddings, ASD) require separate setup
   and further verification.
@@ -217,7 +221,7 @@ Benchmarks are hardware-specific and predominantly synthetic. Details and method
 ## Release readiness
 
 See [RELEASE.md](RELEASE.md) for the acceptance matrix and [AUDIT.md](AUDIT.md) for the
-independent audit. Version: **`0.9.0-alpha.0`** (`0.9.0a0` PEP 440); release verdict:
+independent audit. Version: **`0.9.1-alpha.0`** (`0.9.1a0` PEP 440); release verdict:
 **NO-GO for stable `v1.0.0`**, **GO for a labelled public alpha pre-release**.
 
 ## Roadmap

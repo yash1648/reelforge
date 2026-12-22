@@ -18,7 +18,7 @@ Branch `master`, continuing from published pre-release `v0.9.0-alpha.0` (`9b20b2
 - Verified live authorized YouTube download → merge → FFprobe → CUDA ASR → render → QA
   (26.78 s), cache hit (0.19 s), cancel cleanup (0 leftovers), Playwright Studio E2E
   (`1080×1920`, `readyState: 4`, 0 errors), and 4 new tests in
-  `tests/test_youtube_studio.py` (82 total: 80 passed + 2 fixed/re-run green).
+  `tests/test_youtube_studio.py` (**82 passed** in full `pytest -q`).
 
 ## Completed in Phase 10.1 (released as v0.9.0-alpha.0)
 - **Sustained 60-minute active endurance soak** (`scripts/soak_phase10_1.py --duration 3600`,

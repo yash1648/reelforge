@@ -1,13 +1,13 @@
-# Security model (updated Phase 10, 2026-12-22)
+# Security model (updated v0.9.1-alpha.0, 2026-12-22)
 
-ReelForge is a single-user local CLI, not a multi-tenant service or a hardened decoder sandbox. Only process media you are authorized to use. Do not bypass platform restrictions or access controls.
+ReelForge is a single-user local CLI and loopback Studio, not a multi-tenant service or a hardened decoder sandbox. Only process media you are authorized to use. Do not bypass platform restrictions or access controls.
 
 ## Subprocess & Media Controls
 All external programs receive argv arrays, never a shell. Local ingestion restricts `-protocol_whitelist file` and `-format_whitelist`, copies and re-probes persistent bytes, and enforces size/duration/resolution limits. Generated job IDs and fixed basenames prevent path traversal; symlink escapes are rejected. CLI runs under `umask 077`. Cancellation kills process groups; Linux `PR_SET_PDEATHSIG` and `RLIMIT_FSIZE` apply before exec.
 
-## Remote Ingestion Boundary (Opt-In `--allow-remote`)
-Remote ingestion is fail-closed (`allow_remote=False`) by default. When explicitly enabled for authorized YouTube URLs (`src/reelforge/ingest_remote.py`), ReelForge validates HTTPS scheme, exact host allowlist, and 11-char video ID, disables `yt-dlp` configs/hooks/netrc/playlists, forces `--downloader native`, exports `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` to a local `PublicIPProxy`, pins connections to validated globally routable IPv4/IPv6 addresses, and verifies downloaded media via `ffprobe`.
-**Important boundary**: proxy flags and environment variables are **application-level** egress controls, not OS kernel network-namespace isolation. A compromised extractor could ignore proxy settings unless wrapped in an OS-level network namespace/sandbox (e.g., `bwrap`/`unshare` with slirp/socket proxy). Do not expose `--allow-remote` to untrusted users.
+## Remote Ingestion Boundary (Opt-In `--allow-remote` / Studio YouTube URL tab)
+Remote ingestion is fail-closed (`allow_remote=False`) by default. In CLI it requires `--allow-remote`; in Studio it requires an explicit per-job `confirm_remote_rights=true` checkbox alongside a validated HTTPS YouTube URL (`src/reelforge/ingest_remote.py`). ReelForge validates the HTTPS scheme, exact host allowlist (`youtube.com`, `www.youtube.com`, `m.youtube.com`, `youtu.be`), and 11-char video ID, disables `yt-dlp` configs/hooks/cache/playlists (`--no-config --no-config-locations --no-cache-dir --no-exec --no-playlist`), runs with an isolated empty `HOME` directory (so no user `~/.netrc` is readable; `yt-dlp 2026.12.12` has no `--no-netrc` flag and `--netrc` is off by default), forces `--downloader native`, exports `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` to a local `PublicIPProxy`, pins connections to validated globally routable IPv4/IPv6 addresses (HTTPS CONNECT port 443 only), enforces byte/rate/duration/timeout limits and partial-file cleanup, and verifies downloaded media via `ffprobe`.
+**Important boundary**: proxy flags and environment variables are **application-level** egress controls, **not** enforceable OS kernel network-namespace isolation. A compromised extractor could ignore proxy settings unless wrapped in an OS-level network namespace/sandbox (e.g., `bwrap`/`unshare` with slirp/socket proxy). Do not expose remote ingestion to untrusted users.
 
 ## Provider, Director & Cache Controls
 - `CompatibleAPI`: loopback `http://127.0.0.1`/`::1` by default. Remote HTTPS requires `--allow-remote-api`, no URL credentials/redirects/env proxies, and routes through `PublicIPProxy` to eliminate DNS rebinding TOCTOU. API keys are read from env vars (`api_key_env`), never stored in config/SQLite/logs.
