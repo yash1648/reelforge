@@ -1,23 +1,44 @@
 # Progress — 2026-12-22
 
-Phases 0, 1, 1.1, 2, 3, 4, 5, 6, 7, 8, and 9 (ReelForge Studio Web App, Secure FastAPI Backend, Optional Tauri v2 Shell & Live Playwright E2E) implemented and verified locally. Work tree remains uncommitted; no remote push/publication performed; no system packages or driver configuration changed.
+Phases 0–9 were implemented and locally verified (see the baseline checkpoint
+`e0e011f`). Phase 10 release preparation is now recorded in `f3fe5bc` and the
+documents below.
 
-Completed in Phase 9:
-- **Secure Local FastAPI Backend** (`src/reelforge/server/`, optional `[studio]` extra): Versioned `/api/v1` API exposing projects, source import (upload + local copy, `ffprobe` checked), HTTP Range media streaming, background job execution + SSE `/events`, validated timeline editing + revision history + re-render, quality-gated exports (`auto_published: false`), providers, models, hardware, cache, assets, feedback, and settings.
-- **Security Controls** (`src/reelforge/server/security.py`, `tests/test_studio_api.py`): Loopback-only binding, CSPRNG session token, strict `Host` allowlist (DNS-rebinding defense), strict `Origin` check (no wildcard CORS), allowlisted artifact basenames, symlink/path-traversal defense, security headers, zero plaintext API secrets exposed to frontend JS.
-- **React 19 + TypeScript + Tailwind v4 Studio UI** (`studio/`): Built all 8 screens (Dashboard, Import & Generate, Jobs with live SSE, Workspace with 9:16 preview + scrubbable multitrack timeline + undo/redo + 8-preset Caption Studio + Creative Inspector + 6-category QA + `FeedbackStore` review form, Assets, Hardware & Models, Export Center, Settings & Cache). Production build: `2.24s` (`dist/assets/index.css 23.50 kB`, `index.js 336.04 kB`, zero TS errors).
-- **Optional Tauri v2 Desktop Shell** (`studio/src-tauri/`): Minimal restricted-capability config (`core:default`, strict CSP, no shell/unrestricted fs). `rustc`/`cargo` and `webkit2gtk-4.1` confirmed installed; full Cargo desktop binary compile not yet run.
-- **Bugs Caught & Fixed via Live Visual QA**:
-  - `src/reelforge/qa.py`: Accepted `yuvj420p` alongside `yuv420p` (eliminated false `tech_codecs: critical` rejection on valid full-range H.264/AAC outputs; both seeded reels flipped `rejected` → **`verified · 98.8`** with `0` findings!).
-  - `src/reelforge/config.py`: Accepted all 8 `SUPPORTED_CAPTION_PRESETS` (previously hardcoded 3).
-  - `studio/src/components/WorkspaceView.tsx` & `ImportView.tsx`: Fixed `QA` tab capitalization, expanded timeline footer to `h-52` (no clipping), added `preload="metadata"`.
-- **Live Browser E2E Evidence** (`scripts/prepare_studio_demo.py`, `evidence/phase9/`): Real 2-reel engine job `3399ecb75d3d43df9f230865ced4bbf3` (`19.894s`), 9 Playwright Chromium screenshots (`{"ok": true, "errors": []}`), visually inspected via `read_file`.
-- **Verification**: `uv sync --extra dev --extra cuda --extra studio --locked` (57 resolved), `ruff format --check` (65 files), `ruff check`, `mypy src` (40 source files), **`70 passed in 58.99s`**, `uv build` (`dist/reelforge-0.1.0.{tar.gz,whl}`), `studio/dist/` built cleanly.
+## Phase 10 completed
+- **Independent audit**: 8 confirmed defects (2 high-severity packaging, concurrency,
+  1 high desktop, 1 high supply chain, plus CSP and documentation) fixed; residual
+  risks in `AUDIT.md`.
+- **Packaging**: wheel 221 KB with Studio SPA; sdist 274 KB (was 450 MB).
+- **Clean installation** in a fresh venv: CLI, Studio, API auth, Range streaming and a
+  real 2-reel generation verified.
+- **Tests**: 70 → **72 passed**; Ruff clean; Mypy clean (40 modules); `npm audit` 0;
+  `pip-audit` 1 accepted unfixed Pillow advisory.
+- **Security**: CSP added; Host/Origin/token/traversal/symlink/Range/upload/concurrency
+  paths covered by tests; query tokens limited to read-only streams.
+- **ASR precision**: measured float32 / float16 / int8_float16 (9.487 / 7.274 /
+  4.980 s); transcript edit distance 0 on the synthetic fixture; genuine WER remains
+  unavailable without a human reference.
+- **Desktop**: Tauri v2 debug binary builds, renders the Studio SPA, supervises the
+  backend on a free loopback port and cleans it up on exit/SIGKILL. H.264 playback
+  verified under WebKitGTK.
+- **Endurance**: 10.1-minute measured soak (46 completed, 0 failed, 1 cancelled,
+  peak RSS 693.9 MiB). The 60-minute soak is still pending.
+- **Long-form scalability**: 5/15/30/60-minute full pipeline runs completed in
+  58/117/166/308 s with CUDA ASR and NVENC.
+- **Presentation and governance**: README with real screenshots, CHANGELOG,
+  CONTRIBUTING, THIRD_PARTY_NOTICES, AUDIT, RELEASE acceptance matrix, installation /
+  CLI / Studio / API / models / privacy / evaluation / troubleshooting docs, CI and
+  dependency-audit workflows, version `0.9.0-alpha`.
 
-Open / remaining blockers:
-- **Natural-media quality acceptance blocked**: No authorized human-recorded long-form footage or genuine human labels available locally.
-- **60-minute sustained soak test**: Not run in this session.
-- **Tauri v2 binary compilation**: Scaffolded only (`studio/src-tauri/`); Cargo compile & WebKitGTK video playback check pending.
-- Optional model weights (YuNet/BGE/ASD), live YouTube OS-namespace verification, and disabled coding-agent adapters (`codex`/`agy`/`opencode`) remain unchanged.
+## Open / remaining blockers
+- Natural-media editorial quality and human review: **blocked** (no authorized corpus
+  or labels).
+- 60-minute soak: **not run**.
+- Desktop distribution (AppImage/Arch package, AAC plugins, window state /
+  single-instance): **partial**.
+- Optional model weights (YuNet/BGE/ASD), live YouTube ingestion and runtime agent
+  adapters: **unchanged/unavailable**.
 
-Assessment: **GO** for Phase 9 local web Studio engineering acceptance; **CONDITIONAL** for desktop binary & production release (pending natural-media validation, 60-min soak, and Tauri binary smoke test).
+## Assessment
+**GO** for an engineering-labelled `0.9.0-alpha` (after owner approval); **NO-GO** for a
+stable `v1.0.0` until the blocked gates are resolved. See `RELEASE.md`.

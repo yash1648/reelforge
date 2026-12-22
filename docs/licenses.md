@@ -12,6 +12,11 @@ Reviewed official upstream sources on 2026-12-22. This is an engineering invento
 | [FFmpeg](https://ffmpeg.org/legal.html) | Normally LGPL, optional GPL components change build obligations. Host build enables GPL and version3, including libx264. Do not describe this binary as LGPL-only. Codec patents may impose jurisdiction/use-specific obligations. |
 | [libass](https://github.com/libass/libass/blob/master/COPYING) | ISC; font/render dependencies retain own notices |
 | httpx / psutil / fontTools / Pillow | BSD-3-Clause / BSD-3-Clause / MIT / HPND respectively; transitive dependencies require notice inventory before binary release |
+| OpenCV (`opencv-python-headless`) | Apache-2.0; wheel bundles FFmpeg/other third-party binaries with their own notices; review before redistribution |
+| ONNX Runtime (optional `[embed]` extra) | MIT; optional native providers may carry additional terms |
+| FastAPI / uvicorn / pydantic (Studio extra) | MIT / BSD-3-Clause / MIT |
+| React 19, Vite, Tailwind v4, TanStack Query, Zustand, lucide-react | MIT / MIT / MIT / MIT / MIT / ISC (frontend, not bundled in Python wheel except the compiled SPA) |
+| Tauri v2 | MIT or Apache-2.0 (desktop shell only) |
 | DejaVu Sans | Font license includes Bitstream Vera terms and public-domain DejaVu changes; use host font, do not strip notices if bundled |
 | PySceneDetect (evaluated, absent) | BSD-3-Clause; no current runtime dependency |
 | WhisperX (evaluated, absent) | BSD-2-Clause currently; separate forced-aligner/diarization model terms must be checked |

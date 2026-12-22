@@ -40,3 +40,26 @@ Official docs were checked on 2026-12-22. Installed CLI versions: Codex 0.179.0,
 
 ## Feasibility boundary
 A real local vertical slice is feasible. High-quality autonomous editorial decisions are unproven. No claim of face tracking, scene-aware cutting, general semantic comprehension, YouTube support or validated virality. Full Phase 1 acceptance and Phase 2 production-quality work remain gated by these recorded limitations and a diverse rights-cleared evaluation set.
+
+## Phase 9/10 status update (2026-12-22)
+
+The Phase 1 feasibility text above is retained as the original design record. Since
+then the implementation grew into the modules listed in `src/reelforge/`:
+
+- **Ingestion/media**: `media.py`, `ingest_remote.py` (opt-in, disabled by default).
+- **Intelligence**: `asr.py`, `discovery.py`, `semantic.py`, `narrative.py`,
+  `multimodal.py`, `director.py`, `feedback.py`.
+- **Vision/creative**: `vision.py`, `asd.py`, `profiles.py`, `creative.py`,
+  `captions.py`, `effects.py`, `audio_dsp.py`.
+- **Render/quality**: `render.py`, `qa.py`, `qc.py`, `repair.py`, `bundles.py`.
+- **Operations**: `scheduler.py`, `hardware.py`, `cache_mgr.py`, `store.py`,
+  `process.py`, `assets.py`, `models_mgr.py`.
+- **Studio**: `server/{app,projects,schemas,security}.py` + `studio/` (React 19,
+  TypeScript, Vite, Tailwind v4) + optional `studio/src-tauri/` Tauri v2 shell.
+
+Design invariants unchanged: argv subprocesses only, validated IR before side effects,
+provider output treated as data, loopback-only local API, no automatic model downloads,
+and no claim of virality prediction. Face tracking, scene analysis and semantic ranking
+are now implemented behind explicit capability checks; optional neural weights remain
+uninstalled. The desktop shell spawns the backend on a free loopback port and loads the
+backend-served SPA.

@@ -1,0 +1,250 @@
+{
+  "requested_duration_s": 600,
+  "actual_duration_s": 606.8,
+  "completed_jobs": 46,
+  "failed_jobs": 0,
+  "cancelled_jobs": 1,
+  "peak_rss_mib": 693.9,
+  "peak_fds": 16,
+  "peak_process_tree_size": 2,
+  "peak_workdir_mib": 1210.4,
+  "samples": 1167,
+  "encoder": "libx264",
+  "device": "cpu",
+  "job_log": [
+    {
+      "job": 1,
+      "rc": 0,
+      "seconds": 22.22
+    },
+    {
+      "job": 2,
+      "rc": 0,
+      "seconds": 12.45
+    },
+    {
+      "job": 3,
+      "rc": 1,
+      "seconds": 7.74,
+      "stderr_tail": [
+        ""
+      ]
+    },
+    {
+      "job": 4,
+      "rc": 0,
+      "seconds": 11.91
+    },
+    {
+      "job": 5,
+      "rc": 0,
+      "seconds": 12.39
+    },
+    {
+      "job": 6,
+      "rc": 0,
+      "seconds": 12.47
+    },
+    {
+      "job": 7,
+      "rc": 0,
+      "seconds": 11.87
+    },
+    {
+      "job": 8,
+      "rc": 0,
+      "seconds": 12.39
+    },
+    {
+      "job": 9,
+      "rc": 0,
+      "seconds": 12.42
+    },
+    {
+      "job": 10,
+      "rc": 0,
+      "seconds": 11.91
+    },
+    {
+      "job": 11,
+      "rc": 0,
+      "seconds": 11.92
+    },
+    {
+      "job": 12,
+      "rc": 0,
+      "seconds": 12.46
+    },
+    {
+      "job": 13,
+      "rc": 0,
+      "seconds": 11.94
+    },
+    {
+      "job": 14,
+      "rc": 0,
+      "seconds": 12.43
+    },
+    {
+      "job": 15,
+      "rc": 0,
+      "seconds": 11.93
+    },
+    {
+      "job": 16,
+      "rc": 0,
+      "seconds": 12.46
+    },
+    {
+      "job": 17,
+      "rc": 0,
+      "seconds": 11.94
+    },
+    {
+      "job": 18,
+      "rc": 0,
+      "seconds": 12.94
+    },
+    {
+      "job": 19,
+      "rc": 0,
+      "seconds": 13.0
+    },
+    {
+      "job": 20,
+      "rc": 0,
+      "seconds": 12.39
+    },
+    {
+      "job": 21,
+      "rc": 0,
+      "seconds": 12.35
+    },
+    {
+      "job": 22,
+      "rc": 0,
+      "seconds": 12.33
+    },
+    {
+      "job": 23,
+      "rc": 0,
+      "seconds": 12.38
+    },
+    {
+      "job": 24,
+      "rc": 0,
+      "seconds": 19.42
+    },
+    {
+      "job": 25,
+      "rc": 0,
+      "seconds": 17.18
+    },
+    {
+      "job": 26,
+      "rc": 0,
+      "seconds": 12.51
+    },
+    {
+      "job": 27,
+      "rc": 0,
+      "seconds": 13.0
+    },
+    {
+      "job": 28,
+      "rc": 0,
+      "seconds": 12.49
+    },
+    {
+      "job": 29,
+      "rc": 0,
+      "seconds": 12.45
+    },
+    {
+      "job": 30,
+      "rc": 0,
+      "seconds": 18.24
+    },
+    {
+      "job": 31,
+      "rc": 0,
+      "seconds": 18.78
+    },
+    {
+      "job": 32,
+      "rc": 0,
+      "seconds": 12.96
+    },
+    {
+      "job": 33,
+      "rc": 0,
+      "seconds": 12.45
+    },
+    {
+      "job": 34,
+      "rc": 0,
+      "seconds": 14.05
+    },
+    {
+      "job": 35,
+      "rc": 0,
+      "seconds": 13.5
+    },
+    {
+      "job": 36,
+      "rc": 0,
+      "seconds": 12.94
+    },
+    {
+      "job": 37,
+      "rc": 0,
+      "seconds": 12.44
+    },
+    {
+      "job": 38,
+      "rc": 0,
+      "seconds": 15.11
+    },
+    {
+      "job": 39,
+      "rc": 0,
+      "seconds": 12.42
+    },
+    {
+      "job": 40,
+      "rc": 0,
+      "seconds": 12.47
+    },
+    {
+      "job": 41,
+      "rc": 0,
+      "seconds": 12.46
+    },
+    {
+      "job": 42,
+      "rc": 0,
+      "seconds": 13.06
+    },
+    {
+      "job": 43,
+      "rc": 0,
+      "seconds": 12.45
+    },
+    {
+      "job": 44,
+      "rc": 0,
+      "seconds": 12.97
+    },
+    {
+      "job": 45,
+      "rc": 0,
+      "seconds": 12.46
+    },
+    {
+      "job": 46,
+      "rc": 0,
+      "seconds": 12.38
+    }
+  ],
+  "note": "Short runs are partial sustained tests, not the 60-minute soak."
+}

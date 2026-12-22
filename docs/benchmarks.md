@@ -23,3 +23,77 @@ Five categories evaluated end-to-end with `--ranking-mode semantic`, all produci
 - `05_noisy_background` (`smart`, `podcast_highlight`): handled pink-noise speech + unaligned long-segment pagination cleanly, 7.560s wall.
 
 All 5 contact sheets (`evidence/corpus/*_sheet.png`) were visually inspected. Subjective human evaluation on natural non-synthetic footage remains pending.
+
+## Phase 10 additions (2026-12-22)
+
+### ASR precision comparison (`scripts/evaluate_asr_precision.py`)
+
+Same 38.4 s synthetic fixture, Faster-Whisper `small.en`, CUDA, one run per
+compute type. **No human reference transcript exists**, so the comparison below
+measures self-consistency against float32, not recognition accuracy (a genuine
+WER is unavailable).
+
+| Compute type | Wall (s) | Peak RSS (MiB) |
+|---|---:|---:|
+| `float32` | 9.487 | 1488.0 |
+| `float16` | 7.274 | 953.7 |
+| `int8_float16` | 4.980 | 1085.4 |
+
+Word/character edit distance versus float32 was **0 / 0** for both reduced
+precisions on this fixture (104 words). That is consistent with, not proof of,
+lossless quantization: one synthetic clip cannot establish general accuracy.
+Raw output: `evidence/phase10/asr_precision_summary.json`.
+
+A real defect found during this run: the default CUDA path probed
+`int8_float16` as supported but model loading could still reject it; the old
+fallback jumped straight to CPU. It now retries safer CUDA types
+(`float16`, `float32`) before CPU and records each failed attempt as a warning.
+
+### Packaging
+
+| Artifact | Before | After |
+|---|---:|---:|
+| sdist | 450 MB (included `studio/node_modules`, evidence corpus, model files) | 260 KB |
+| wheel | 120 KB, **no Studio SPA** | 221 KB, includes `reelforge/studio_dist` |
+
+### Desktop shell
+
+Tauri v2 debug binary built with Rust 1.100.1 against WebKitGTK 4.1. It selects a
+free loopback port, starts the backend, renders the Studio SPA, and removes the
+backend on exit and after `SIGKILL` (`PR_SET_PDEATHSIG`). H.264 video playback was
+verified under WebKitGTK (`readyState=4`, 1080×1920, advancing clock); AAC audio
+needs system GStreamer plugins that are not installed.
+
+### Sustained workload soak (`scripts/soak_phase10.py`)
+
+Measured **606.8 s (10.1 min)** of back-to-back real generation jobs on CPU +
+libx264: **46 completed, 0 failed, 1 cancelled deliberately**, 1167 resource
+samples. Peak process-tree RSS **693.9 MiB**, peak file descriptors **16**, peak
+process tree size **2**, working directory **1210 MiB** (no pruning during the
+run). This is a partial sustained test: the requested **60-minute** soak was not
+executed, so endurance at one hour remains unproven. A provider failure during a
+separate job with `http://127.0.0.1:9/v1` fell back to the deterministic baseline
+and completed successfully.
+
+### Long-form end-to-end scalability
+
+Full pipeline (ASR → ranking → creative edit → NVENC render → QA) on concatenated
+fixture speech, `--count` 2–3, CUDA ASR, `h264_nvenc`:
+
+| Input | Actual duration | Pipeline wall | ASR wall | ASR peak RSS | Render wall (clips) | Render peak RSS | Reels |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 5 min | 307 s | 58.4 s | 14.2 s | 1280 MiB | 6.1 / 7.5 / 7.6 s | 647 MiB | 3 |
+| 15 min | 883 s | 117.1 s | 62.1 s | 1802 MiB | 6.0 / 9.2 s | 633 MiB | 2 |
+| 30 min | 1766 s | 165.6 s | 89.3 s | 2536 MiB | 5.2 / 5.5 s | 630 MiB | 2 |
+| 60 min | 3571 s | 307.5 s | 171.7 s | 4200 MiB | 3.0 / 5.7 / 5.8 s | 648 MiB | 2 |
+
+All runs exited 0 and produced verified or verified-with-warnings reels. ASR
+memory grows with input length (4.2 GiB at 60 min against the 6 GiB process
+limit), so longer or multilingual models need headroom. The 5-min run differs in
+clip count, so it is not a strict apples-to-apples timing comparison. Raw:
+`evidence/phase10/longform_summary.json`.
+
+One environment finding: the 60-minute run initially failed at ingest with
+"Insufficient free storage" because the job root was on a 7.6 GiB `/tmp` tmpfs.
+Re-running with the root on the main filesystem (261 GiB free) succeeded. Disk
+space is checked before ingestion, which is correct behavior.

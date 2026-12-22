@@ -1,0 +1,33 @@
+name: Dependency audit
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  python-audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv export --no-hashes --format requirements-txt --extra dev --extra studio > requirements-audit.txt
+      # One Pillow advisory (CVE-2026-137940) has no fixed release yet; see AUDIT.md.
+      - run: uvx pip-audit -r requirements-audit.txt --ignore-vuln CVE-2026-137940
+
+  npm-audit:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm audit --omit=dev

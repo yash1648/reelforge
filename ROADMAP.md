@@ -12,7 +12,24 @@
 8. **Performance Engineering & Hardware Efficiency**: `hardware.py` (vendor-aware DRI/FFmpeg smoke probes skipping hanging NVIDIA VA-API), CUDA `int8_float16` ASR (`6.007s -> 3.519s`, `-30%` peak RSS), NVDEC+NVENC render fallback (`1.342s` isolated / `1.928s` with ASS), windowed WAV processing (`0.92 MB` constant vs `219.72 MB` at 60m), `scheduler.py` VRAM admission control, `cache_mgr.py` safe LRU/quota eviction.
 9. **ReelForge Studio (Web + Optional Tauri v2 Shell)**: Secure loopback-only FastAPI `/api/v1` backend with SSE + HTTP Range streaming, React 19/TS/Tailwind v4 Studio (8 screens, timeline editor with undo/redo, 8 caption presets, 6-category QA, genuine feedback, quality-gated export), live Playwright Chromium E2E (`verified · 98.8`, 0 console errors), `yuvj420p` QA fix, minimal `studio/src-tauri/` scaffold.
 
-## Phase 10 & beyond
+## Phase 10 (release preparation, 2026-12-22)
 
-10. Acquire/import rights-cleared natural human-recorded long-form footage, run a 60-minute sustained soak test, gather genuine human review labels, calibrate QA thresholds, compile/verify Tauri v2 desktop binary, and evaluate optional YuNet/ONNX/ASD weights.
-11. Verify live YouTube ingestion behind OS network-namespace isolation and re-evaluate coding-agent runtime adapters only if terms & tool-free isolation are cleared.
+10. **Production hardening and validation** (checkpoint `f3fe5bc`):
+    - Independent audit and fixes (packaging, concurrency, CSP, desktop shell,
+      supply chain) — `AUDIT.md`.
+    - Clean wheel installation and Studio verification outside the checkout.
+    - ASR precision measurements and long-form scalability (5–60 min).
+    - 10.1-minute sustained soak; desktop Tauri binary built and rendered.
+    - Release acceptance matrix and `0.9.0-alpha` versioning — `RELEASE.md`.
+    - **Still open**: full 60-minute soak, natural-media corpus, human review labels,
+      AppImage/Arch packaging, AAC GStreamer plugins, optional model weights, verified
+      YouTube ingestion behind OS isolation.
+
+## Beyond Phase 10
+
+11. Acquire/import rights-cleared natural human-recorded long-form footage, run the
+    full 60-minute soak, gather genuine human review labels and calibrate QA
+    thresholds toward a stable `v1.0.0`.
+12. Re-evaluate coding-agent runtime adapters only if terms and tool-free isolation
+    are cleared.
+

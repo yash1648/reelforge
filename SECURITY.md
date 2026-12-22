@@ -1,4 +1,4 @@
-# Security model (updated Phase 9, 2026-12-22)
+# Security model (updated Phase 10, 2026-12-22)
 
 ReelForge is a single-user local CLI, not a multi-tenant service or a hardened decoder sandbox. Only process media you are authorized to use. Do not bypass platform restrictions or access controls.
 
@@ -17,6 +17,6 @@ Remote ingestion is fail-closed (`allow_remote=False`) by default. When explicit
 - `InferenceCache` & `EmbeddingCache`: `0o700` dirs, `0o600` files, symlink checks, endpoint scoping (for `InferenceCache`), UUID temp files, size bounds, `allow_pickle=False`, and explicit invalidation/clear support.
 - `repair.py` & `qa.py`: Self-repair mutates strictly typed/validated `CreativeTimeline` fields and never generates arbitrary FFmpeg expressions, shell commands, or executable code. Publishing manifests always record `auto_published: false`.
 - `cache_mgr.py` & `hardware.py`: Cache pruning only operates on allowlisted cache subdirectories (`cache`, `inference_cache`, `embedding_cache`, `downloads`), strictly rejects symlinks and path escapes, and never evicts `jobs/`. Hardware smoke probes use bounded `timeout=5` and skip NVIDIA render nodes for VA-API.
-- **Studio Local API** (`src/reelforge/server/`): Loopback-only (`127.0.0.1`/`localhost`/`::1`), per-session CSPRNG Bearer token (timing-safe `hmac.compare_digest`), strict `Host` allowlist (DNS-rebinding defense), strict `Origin` check (no wildcard CORS), allowlisted artifact basenames, safe symlink/traversal rejection, security response headers (`nosniff`, `DENY`, `no-referrer`), and zero plaintext secrets exposed to frontend JavaScript. Tauri v2 desktop capabilities restrict permissions strictly to `core:default` with CSP and no shell/unrestricted filesystem access.
+- **Studio Local API** (`src/reelforge/server/`): Loopback-only (`127.0.0.1`/`localhost`/`::1`), per-session CSPRNG Bearer token (timing-safe `hmac.compare_digest`), strict `Host` allowlist (DNS-rebinding defense), strict `Origin` check (no wildcard CORS), allowlisted artifact basenames, safe symlink/traversal rejection, security response headers (`nosniff`, `DENY`, `no-referrer`, strict Content-Security-Policy), and zero plaintext secrets exposed to frontend JavaScript. Query-string tokens are accepted only on read-only streaming endpoints. Tauri v2 desktop capabilities restrict permissions strictly to `core:default` with CSP and no shell/unrestricted filesystem access; the Rust shell spawns the backend on a free loopback port and sets Linux `PR_SET_PDEATHSIG` so the backend cannot outlive the desktop process.
 
 Report issues privately to the repository owner; no public security contact has been configured or invented.

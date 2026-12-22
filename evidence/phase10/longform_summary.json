@@ -1,0 +1,89 @@
+{
+  "5min": {
+    "job": "6d004ad7a79f4654b48779d73b9c89d7",
+    "input_minutes": 5,
+    "pipeline_wall_s": 58.4,
+    "cli_wall_s": 59,
+    "asr_wall_s": 14.2,
+    "asr_peak_rss_mib": 1279.9,
+    "render_wall_s": [
+      6.1,
+      7.5,
+      7.6
+    ],
+    "render_peak_rss_mib": 646.5,
+    "reels": 3,
+    "classifications": [
+      "verified",
+      "verified_with_warnings",
+      "verified"
+    ],
+    "encoders": [
+      "h264_nvenc"
+    ]
+  },
+  "15min": {
+    "job": "61260f3563994eb9a27da5f8f4ba1652",
+    "input_minutes": 15,
+    "pipeline_wall_s": 117.1,
+    "cli_wall_s": 117,
+    "asr_wall_s": 62.1,
+    "asr_peak_rss_mib": 1802.0,
+    "render_wall_s": [
+      6.0,
+      9.2
+    ],
+    "render_peak_rss_mib": 633.1,
+    "reels": 2,
+    "classifications": [
+      "verified_with_warnings",
+      "verified_with_warnings"
+    ],
+    "encoders": [
+      "h264_nvenc"
+    ]
+  },
+  "30min": {
+    "job": "dc0b244213a94af6bff20b456ebc96e5",
+    "input_minutes": 30,
+    "pipeline_wall_s": 165.6,
+    "cli_wall_s": 167,
+    "asr_wall_s": 89.3,
+    "asr_peak_rss_mib": 2535.7,
+    "render_wall_s": [
+      5.2,
+      5.5
+    ],
+    "render_peak_rss_mib": 630.3,
+    "reels": 2,
+    "classifications": [
+      "verified_with_warnings",
+      "verified"
+    ],
+    "encoders": [
+      "h264_nvenc"
+    ]
+  },
+  "60min": {
+    "job": "0da998a4ba7d43f69ec962125e840fc6",
+    "input_minutes": 60,
+    "pipeline_wall_s": 307.5,
+    "cli_wall_s": 308,
+    "asr_wall_s": 171.7,
+    "asr_peak_rss_mib": 4200.4,
+    "render_wall_s": [
+      3.0,
+      5.7,
+      5.8
+    ],
+    "render_peak_rss_mib": 647.8,
+    "reels": 2,
+    "classifications": [
+      "verified_with_warnings",
+      "verified"
+    ],
+    "encoders": [
+      "h264_nvenc"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "audio": "/tmp/opencode/asr-precision.wav",
+  "model": "/home/grim/Projects/reelforge/evidence/models/small.en",
+  "device": "cuda",
+  "reference": "float32 (pseudo-reference, NOT a human transcript)",
+  "human_reference_available": false,
+  "wer_status": "unavailable_without_human_reference",
+  "runs": [
+    {
+      "compute_type": "float32",
+      "device_backend": "faster-whisper:/home/grim/Projects/reelforge/evidence/models/small.en:cuda:float32",
+      "wall_seconds": 9.487,
+      "peak_rss_mib": 1488.0
+    },
+    {
+      "compute_type": "float16",
+      "device_backend": "faster-whisper:/home/grim/Projects/reelforge/evidence/models/small.en:cuda:float16",
+      "wall_seconds": 7.274,
+      "peak_rss_mib": 953.7
+    },
+    {
+      "compute_type": "int8_float16",
+      "device_backend": "faster-whisper:/home/grim/Projects/reelforge/evidence/models/small.en:cuda:int8_float16",
+      "wall_seconds": 4.98,
+      "peak_rss_mib": 1085.4
+    }
+  ],
+  "consistency_vs_float32": {
+    "float16": {
+      "reference_words": 104,
+      "candidate_words": 104,
+      "word_edit_distance": 0,
+      "pseudo_wer": 0.0,
+      "pseudo_cer": 0.0
+    },
+    "int8_float16": {
+      "reference_words": 104,
+      "candidate_words": 104,
+      "word_edit_distance": 0,
+      "pseudo_wer": 0.0,
+      "pseudo_cer": 0.0
+    }
+  },
+  "note": "pseudo_wer/pseudo_cer measure self-consistency, not recognition quality."
+}

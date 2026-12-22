@@ -1,62 +1,231 @@
 # ReelForge
 
-Local-first, inspectable long-video → vertical-clip CLI. This is an early functional local-file MVP, not an OpusClip-quality replacement. No paid API, no web UI, no runtime agent shell access.
+<p align="center">
+  <img src="studio/src-tauri/icons/icon.png" width="96" alt="ReelForge icon" />
+</p>
 
-Implemented: persistent source copies, FFprobe validation, Faster-Whisper with VAD and word timestamps, content-addressed ASR cache, explainable sentence-based ranking, frame-aligned JSON timelines, 9:16 fit/blur or static center crop, measured caption layout with karaoke emphasis, SRT/ASS, NVENC probing and libx264 fallback, AAC audio, output validation, SQLite jobs/cancellation/recovery, optional localhost compatible-API ranking.
+Local-first, inspectable long-video → vertical-clip engine with a desktop-class Studio.
+ReelForge transcribes, ranks and cuts complete thoughts out of long recordings, reframes
+them to 9:16, captions them, renders them, inspects the result and repairs bounded defects
+— on your machine, without a paid API in the default path.
 
-URL ingestion is deliberately disabled pending a hardened downloader. Face tracking, scene analysis and semantic embeddings are not implemented. Review clips before publication: heuristic completeness cannot guarantee context preservation.
+**Status: `0.9.0-alpha`.** Core local generation, the Studio API/UI and the desktop shell
+are implemented and locally verified. Production release is gated by natural-media
+quality review, a full endurance run and desktop distribution work (see
+[Release readiness](#release-readiness)). This is not an OpusClip replacement and makes
+no virality claims.
 
-## Setup
+## What it does
 
-Requires Linux, Python 3.12+, FFmpeg/FFprobe with libx264, AAC, libass, fontconfig and DejaVu Sans. Install those separately with your system administrator; setup never changes the system. Existing CUDA/NVENC is optional.
+- Ingests local media (upload or managed local copy), validates it with FFprobe and keeps
+  it immutable per job.
+- Transcribes with Faster-Whisper (VAD + word timestamps), CUDA or CPU, with a
+  content-addressed ASR cache.
+- Ranks candidate windows with explainable lexical, semantic, narrative and multimodal
+  signals; an optional local LLM can reorder only valid candidate IDs.
+- Reframes to 1080×1920 with seven adaptive layouts, face detection and smoothed tracks.
+- Builds a validated Creative Timeline: eight caption presets, B-roll, motion graphics,
+  music ducking, SFX and transitions.
+- Renders with NVDEC/NVENC when available and libx264 otherwise.
+- Runs a six-category QA pass, bounded deterministic self-repair, and writes export
+  bundles. Every bundle records `auto_published: false`.
+- Ships a loopback-only FastAPI backend and a React 19 Studio with eight screens, a
+  timeline editor with revision history, re-rendering and quality-gated export.
+
+## Who it is for
+
+Creators, editors and researchers who want a private, inspectable first pass over long
+recordings and a real editing surface to correct it — not a black-box SaaS.
+
+## Screenshots
+
+| Dashboard | Import & Generate |
+|---|---|
+| ![Dashboard](evidence/phase9/screenshots/01_dashboard.png) | ![Import](evidence/phase9/screenshots/02_import.png) |
+
+| Jobs (live SSE) | Workspace & timeline |
+|---|---|
+| ![Jobs](evidence/phase9/screenshots/03_jobs.png) | ![Workspace](evidence/phase9/screenshots/04_workspace.png) |
+
+| Quality inspector | Hardware & models |
+|---|---|
+| ![QA](evidence/phase9/screenshots/05_workspace_qa.png) | ![Hardware](evidence/phase9/screenshots/06_hardware.png) |
+
+These are real Chromium screenshots of the running Studio from the Phase 9 browser
+verification (`evidence/phase9/e2e_report.json`), not mockups.
+
+## Architecture
+
+Local-first Python 3.12 pipeline with a versioned IR, persistent stage state and an
+optional desktop shell:
+
+```
+source → validate/copy → probe → ASR/VAD → transcript validation
+       → candidate selection (lexical/semantic/narrative/multimodal)
+       → optional LLM reorder (validated IDs only) → DirectorPlan
+       → Creative Timeline → captions/framing → FFmpeg render → QA → bounded repair
+       → export bundle (auto_published: false)
+
+Studio:  React 19 + TypeScript + Tailwind v4  →  FastAPI /api/v1 (loopback, session token)
+Desktop: optional Tauri v2 shell (spawns backend on a free loopback port)
+```
+
+See [docs/architecture.md](docs/architecture.md) and [docs/adr/](docs/adr/).
+
+## Hardware acceleration
+
+| Path | Support |
+|---|---|
+| ASR | CUDA (int8_float16 default on GPU, fp32 selectable) or CPU int8 |
+| Encoding | `h264_nvenc` when the FFmpeg build and driver support it, else `libx264` |
+| Decoding | NVDEC where available; software fallback |
+| Everything else | CPU, with no-GPU fallbacks |
+
+Measured on the development machine (GTX 1650 Ti, 4 GiB): CUDA cold start 4.855 s vs
+12.309 s CPU; `int8_float16` 3.519 s vs 6.007 s with −30 % peak RSS; NVENC 8.482 s → 3.024 s
+with the fast blur path. These are development-machine numbers, not guarantees.
+Hardware presence is probed, never assumed.
+
+## Installation
+
+System prerequisites (installed by you, never by ReelForge): Linux, Python 3.12+,
+FFmpeg/FFprobe with libx264, AAC, libass, fontconfig, DejaVu Sans. CUDA/NVENC optional.
+
+From the repository:
 
 ```sh
-uv sync --extra dev --locked
+uv sync --extra dev --extra studio --locked   # add --extra cuda for CUDA wheels
 .venv/bin/reelforge doctor
 ```
 
-One-time, explicitly initiated model download (roughly 0.5 GB for small.en; license MIT). Runtime uses local model files only. The model card and actual file hashes should be retained when distributing an application.
+From a built wheel (Studio assets are included):
 
 ```sh
-.venv/bin/python -c 'from huggingface_hub import snapshot_download; snapshot_download("Systran/faster-whisper-small.en", local_dir="models/small.en", token=False)'
-.venv/bin/reelforge analyze /absolute/path/video.mp4 --model models/small.en
-.venv/bin/reelforge generate /absolute/path/video.mp4 --model models/small.en --count 3
+uv build
+uv venv /tmp/reelforge-env
+uv pip install --python /tmp/reelforge-env/bin/python 'dist/reelforge-0.9.0a0-py3-none-any.whl[studio]'
+/tmp/reelforge-env/bin/reelforge doctor
 ```
 
-Use multilingual `small` instead of `small.en` for other languages, subject to font coverage. Choose larger models explicitly when accuracy needs justify memory and time. Hardware fallback never silently downsizes the model. GPU FP32 and CPU INT8 use the same model; quantization may affect accuracy and requires a real-media evaluation.
+ASR models are **not** downloaded automatically. See [Model setup](#model-setup).
 
-## Commands
+## Quick start (CLI)
 
 ```sh
-reelforge --root .reelforge generate input.mp4 --minimum 15 --maximum 45 --count 2 --framing fit
-reelforge generate input.mp4 --device cpu --encoder libx264 --topic 'camera technique'
+reelforge generate input.mp4 --model models/small.en --count 2
+reelforge analyze  input.mp4 --model models/small.en
 reelforge jobs
 reelforge inspect JOB_ID
 reelforge cancel JOB_ID
-reelforge recover JOB_ID
-reelforge restart JOB_ID
-reelforge providers
-reelforge providers --url http://127.0.0.1:11434/v1 --model MODEL
-reelforge generate input.mp4 --provider-url http://127.0.0.1:11434/v1 --provider-model MODEL
-reelforge benchmark input.mp4 --encoder libx264 --count 1
+reelforge studio --port 8765        # prints the loopback URL + ephemeral session token
 ```
 
-`benchmark` performs a measured generation run; `metrics.json` records process measurements. Use `scripts/benchmark_paths.py` for sequential encoder comparison on the synthetic fixture. Global `--root` precedes the command. Jobs run in the foreground; another CLI can cancel them. Ctrl-C kills the active process group. After a crash, `recover` verifies no worker holds the job lock and marks it interrupted; `restart` creates a new immutable job, reusing validated ASR cache where possible. Source paths must still exist on restart.
+Global options such as `--root` precede the command:
+`reelforge --root .reelforge generate input.mp4 ...`.
+Run `reelforge --help` or see [docs/cli-reference.md](docs/cli-reference.md).
 
-Default limits: 4 GiB input, two hours, 4K input pixel count, 6 GiB sampled process memory, one hour ASR, 30 minutes per render, 2 GiB per generated file, 1–20 clips of 1–180 seconds. Limits are configurable where exposed. Processing is sequential. Per-process limits are safeguards, not a hardened hostile-media sandbox or global disk quota.
+## Studio
 
-To use an externally reviewed transcript, pass `--transcript file.json`. Schema: `{"segments":[{"start":0,"end":1000000,"text":"Hello.","words":[{"start":0,"end":1000000,"text":"Hello."}]}]}`. Times are integer microseconds. Words are optional; absent/bad alignment produces segment captions, never fabricated timings. Empty speech or no complete candidates fails clearly.
-
-## Artifacts and development
-
-Each `.reelforge/JOB_ID/` contains `source.media`, `source.json`, `transcript.json`, `timeline.json`, `outputs.json`, `metrics.json` and `clip-NN/{captions.srt,captions.ass,reel.mp4}` as stages complete. Partial outputs are not published as final reels. These files contain private media/transcripts: keep the root private. There is no automatic deletion or telemetry.
-
-```
-src/reelforge/  core, process, media, asr, discovery, captions, render, providers, store, pipeline, cli
-tests/         unit, subprocess, local HTTP and FFmpeg integration tests
-scripts/       synthetic fixture and measured backend comparison
- docs/         architecture, requirements, licenses, benchmarks and ADRs
-evidence/      measured reports and frame evidence; large artifacts ignored
+```sh
+.venv/bin/reelforge studio --port 8765   # serves the built SPA and opens a browser
+cd studio && npm run dev                # frontend dev server against the loopback API
 ```
 
-See [HANDOFF.md](HANDOFF.md), [architecture](docs/architecture.md), [security](SECURITY.md), [licenses](docs/licenses.md), and [benchmarks](docs/benchmarks.md).
+The API binds to loopback only, requires a per-session bearer token, validates `Host`
+and `Origin`, and serves only allowlisted artifacts. The token is injected into the SPA
+HTML; it is not placed in URLs by the application. See [SECURITY.md](SECURITY.md).
+
+Eight screens: Dashboard, Import & Generate, Jobs, Workspace (preview, multitrack
+timeline, undo/redo, caption studio, creative inspector, QA, feedback), Assets, Hardware
+& Models, Export Center, Settings & Cache.
+
+## Supported AI providers
+
+| Provider | State |
+|---|---|
+| Deterministic baseline (no LLM) | Supported, default |
+| Local Ollama / OpenAI-compatible loopback API | Supported (e.g. `qwen2.5:3b`); remote needs explicit opt-in |
+| Codex / AGY / OpenCode runtime adapters | **Disabled** (`authorized=False`) pending terms and isolation verification |
+
+The LLM may only reorder validated clip IDs. It cannot emit FFmpeg expressions, paths,
+shell commands or executable code.
+
+## Model setup
+
+```sh
+.venv/bin/python -c 'from huggingface_hub import snapshot_download; snapshot_download("Systran/faster-whisper-small.en", local_dir="models/small.en", token=False)'
+reelforge models status
+reelforge models verify models/small.en
+```
+
+Optional weights (YuNet face detection, BGE/E5/MiniLM embeddings, true active-speaker
+detection) are registered with pinned sources, sizes and licenses in
+`reelforge models list`, but are not bundled. Nothing gated or large is downloaded
+silently. See [docs/models.md](docs/models.md).
+
+## Privacy
+
+Everything runs locally by default. No telemetry. No automatic deletion. Job
+directories contain private media and transcripts: keep the root private
+(`umask 077` is applied). Remote ingestion and remote API endpoints are opt-in and
+disabled by default. See [docs/privacy.md](docs/privacy.md).
+
+## Performance
+
+Measured on the development laptop (GTX 1650 Ti, Ryzen 7 4800H, 16 GB). Treat as
+indicative:
+
+| Workload | Measured |
+|---|---|
+| ASR, 38 s fixture | CUDA 4.855 s cold / CPU 12.309 s |
+| ASR precision | `int8_float16` 3.519 s, −30 % peak RSS vs fp32 |
+| Render, isolated | NVENC 1.342 s vs software; 1.928 s with ASS |
+| 60-minute WAV processing | 0.92 MB constant windowed vs 219.72 MB full load |
+| Hierarchical 60-minute ranking | 0.1669 s |
+| Studio production build | `index.js` 336.04 kB, `index.css` 23.50 kB |
+
+Details and methodology: [docs/benchmarks.md](docs/benchmarks.md).
+
+## Known limitations
+
+- Natural human-recorded long-form media and genuine human editorial labels are not
+  available in this environment; editorial quality is therefore not validated.
+- The 60-minute sustained soak and long-form end-to-end (15/30/60 min) runs are not
+  complete. Short sustained runs and windowed-allocations benchmarks exist.
+- The Tauri desktop shell compiles and renders the Studio; window-state persistence and
+  single-instance behavior are not implemented, and AAC playback needs system GStreamer
+  AAC plugins.
+- True active-speaker detection, neural face detection and neural embeddings require
+  optional weights that are not installed; the current ASD is a lip-motion/audio proxy.
+- Live YouTube ingestion is disabled and unverified; runtime agent adapters are disabled.
+- Distribution packaging beyond the Python wheel/sdist is not verified.
+
+## Release readiness
+
+See [RELEASE.md](RELEASE.md) for the acceptance matrix and [AUDIT.md](AUDIT.md) for the
+independent audit. Recommended version: **`0.9.0-alpha`**; public release decision:
+**NO-GO for stable 1.0**, **GO for an alpha/RC publication after human review**.
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md). Next: natural-media evaluation corpus, human review queue,
+60-minute soak, desktop distribution, optional model inference, verified YouTube
+ingestion behind OS isolation.
+
+## Contributing
+
+Development contract: [AGENTS.md](AGENTS.md). Contribution guide:
+[CONTRIBUTING.md](CONTRIBUTING.md). Verify before claiming:
+
+```sh
+.venv/bin/ruff check src tests scripts
+.venv/bin/ruff format --check src tests scripts
+.venv/bin/mypy src
+.venv/bin/pytest -q
+(cd studio && npm run build)
+```
+
+## License
+
+MIT. Third-party components and model licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+and [docs/licenses.md](docs/licenses.md).
