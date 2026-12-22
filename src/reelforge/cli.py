@@ -27,6 +27,23 @@ from .semantic import EMBED_MODEL_REGISTRY, search_segments
 from .store import Store
 
 
+def _packaged_studio_dist() -> Path | None:
+    """Locate the built Studio SPA in a wheel install or a source checkout."""
+    candidates: list[Path] = []
+    try:
+        from importlib.resources import files
+
+        candidates.append(Path(str(files("reelforge").joinpath("studio_dist"))))
+    except Exception:  # pragma: no cover - only when resources are unavailable
+        pass
+    # Editable/source install: <project>/src/reelforge/cli.py -> <project>/studio/dist
+    candidates.append(Path(__file__).resolve().parents[2] / "studio" / "dist")
+    for candidate in candidates:
+        if (candidate / "index.html").is_file():
+            return candidate
+    return None
+
+
 def doctor() -> dict:
     result = {
         "executables": {
@@ -263,6 +280,8 @@ def main() -> None:
                     "Studio dependencies missing; run: uv sync --extra studio"
                 ) from exc
             static_dir = args.static_dir if args.static_dir.is_dir() else None
+            if static_dir is None and args.static_dir == Path("studio/dist"):
+                static_dir = _packaged_studio_dist()
             app = create_app(args.root, static_dir=static_dir)
             url = f"http://{args.host}:{args.port}/"
             print(

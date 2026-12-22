@@ -173,10 +173,11 @@ def create_app(
     hw_cache: dict[str, Any] = {"ts": 0.0, "data": None}
     pending_jobs: dict[str, dict[str, Any]] = {}
     pending_lock = threading.Lock()
+    timeline_lock = threading.Lock()
 
     app = FastAPI(
         title="ReelForge Studio API",
-        version="0.1.0",
+        version="0.9.0-alpha",
         docs_url="/api/v1/docs",
         redoc_url=None,
     )
@@ -198,16 +199,28 @@ def create_app(
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["X-Frame-Options"] = "DENY"
         resp.headers["Referrer-Policy"] = "no-referrer"
+        resp.headers["Content-Security-Policy"] = (
+            "default-src 'self'; "
+            "script-src 'self'; "
+            "style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data: blob:; "
+            "media-src 'self' blob:; "
+            "connect-src 'self'; "
+            "font-src 'self' data:; "
+            "object-src 'none'; "
+            "base-uri 'none'; "
+            "frame-ancestors 'none'"
+        )
         return resp
 
     # --- Public minimal liveness ---
     @app.get("/api/v1/health")
     def health() -> dict[str, Any]:
-        return {"ok": True, "version": "0.1.0", "remote_youtube": "disabled_unverified"}
+        return {"ok": True, "version": "0.9.0-alpha", "remote_youtube": "disabled_unverified"}
 
     @app.get("/api/v1/session", dependencies=[Depends(auth_dep)])
     def session_info() -> dict[str, Any]:
-        return {"authenticated": True, "root": str(app_root), "version": "0.1.0"}
+        return {"authenticated": True, "root": str(app_root), "version": "0.9.0-alpha"}
 
     # --- Projects ---
     @app.get("/api/v1/projects", dependencies=[Depends(auth_dep)])
@@ -584,19 +597,20 @@ def create_app(
             validated = _parse_creative_dict(payload.creative)
         except (KeyError, TypeError, ValueError, ForgeError) as exc:
             raise HTTPException(status_code=400, detail=f"Invalid timeline: {exc}") from exc
-        revisions: list[dict[str, Any]] = _read_json_if(cdir / "timeline_revisions.json") or []
-        prev = _read_json_if(cdir / "creative.json")
-        revisions.append(
-            {
-                "revision": len(revisions) + 1,
-                "timestamp": time.time(),
-                "note": payload.note,
-                "creative": dump(validated),
-            }
-        )
-        write_json(cdir / "timeline_revisions.json", revisions[-50:])
-        merged = {**(prev or {}), **dump(validated)}
-        write_json(cdir / "creative.json", merged)
+        with timeline_lock:
+            revisions: list[dict[str, Any]] = _read_json_if(cdir / "timeline_revisions.json") or []
+            prev = _read_json_if(cdir / "creative.json")
+            revisions.append(
+                {
+                    "revision": len(revisions) + 1,
+                    "timestamp": time.time(),
+                    "note": payload.note,
+                    "creative": dump(validated),
+                }
+            )
+            write_json(cdir / "timeline_revisions.json", revisions[-50:])
+            merged = {**(prev or {}), **dump(validated)}
+            write_json(cdir / "creative.json", merged)
         return {"saved": True, "revision": len(revisions), "creative": merged}
 
     @app.post("/api/v1/jobs/{job_id}/reels/{reel_index}/rerender", dependencies=[Depends(auth_dep)])

@@ -8,7 +8,8 @@ from reelforge.asr import transcribe
 
 
 @pytest.mark.parametrize(
-    "gpu_count,fail_cuda,expected", [(0, False, ["cpu"]), (1, True, ["cuda", "cpu"])]
+    "gpu_count,fail_cuda,expected",
+    [(0, False, ["cpu"]), (1, True, ["cuda", "cuda", "cpu"])],
 )
 def test_gpu_missing_and_same_model_fallback(tmp_path, monkeypatch, gpu_count, fail_cuda, expected):
     audio = tmp_path / "audio.wav"

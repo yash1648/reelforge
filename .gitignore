@@ -40,3 +40,6 @@ evidence/**/*.sqlite-*
 # without a Node toolchain). Negate the generic build-output rules above.
 !studio/dist/
 !studio/dist/**
+
+# Tauri generated schemas
+studio/src-tauri/gen/

@@ -81,6 +81,11 @@ def test_security_boundaries_host_origin_token(studio):
     assert ok.status_code == 200
     assert ok.headers["x-content-type-options"] == "nosniff"
     assert ok.headers["x-frame-options"] == "DENY"
+    assert "default-src 'self'" in ok.headers["content-security-policy"]
+
+    # Query-string token is accepted only on read-only streaming endpoints.
+    token = headers["Authorization"].split(" ", 1)[1]
+    assert client.get(f"/api/v1/projects?token={token}").status_code == 401
 
 
 def test_project_crud_import_range_stream_and_safe_delete(studio, tmp_path):
@@ -256,3 +261,71 @@ def test_feedback_hardware_cache_providers_and_assets(studio, tmp_path):
     aid = up.json()["asset_id"]
     assert len(client.get("/api/v1/assets?q=badge", headers=headers).json()) == 1
     assert client.delete(f"/api/v1/assets/{aid}", headers=headers).status_code == 200
+
+
+def test_range_errors_symlink_escape_and_invalid_upload(studio, tmp_path):
+    client, headers, root = studio
+    store = Store(root)
+    jid = store.create({"framing": "fit"})
+    store.update(jid, "completed", "complete")
+    cdir = store.path(jid) / "clip-01"
+    cdir.mkdir()
+    _make_sample_mp4(cdir / "reel.mp4", dur=1.0)
+
+    video = f"/api/v1/jobs/{jid}/reels/1/video"
+    # Unsatisfiable and malformed Range headers are rejected, not silently clamped.
+    assert client.get(video, headers={**headers, "Range": "bytes=99999999-"}).status_code == 416
+    assert client.get(video, headers={**headers, "Range": "bytes=abc-def"}).status_code == 416
+    ok = client.get(video, headers={**headers, "Range": "bytes=0-99"})
+    assert ok.status_code == 206 and len(ok.content) == 100
+
+    # Symlinked artifact escaping the clip directory is refused.
+    (cdir / "captions.srt").symlink_to("/etc/passwd")
+    assert (
+        client.get(f"/api/v1/jobs/{jid}/reels/1/artifact/captions.srt", headers=headers).status_code
+        == 400
+    )
+
+    # Invalid project identifiers never touch the filesystem.
+    assert client.get("/api/v1/projects/../../etc", headers=headers).status_code == 404
+    assert client.delete("/api/v1/projects/not-a-hex-id", headers=headers).status_code == 404
+
+    # A non-media upload with a video extension is rejected and leaves no residue.
+    pid = client.post("/api/v1/projects", json={"name": "Uploads"}, headers=headers).json()["id"]
+    junk = tmp_path / "junk.mp4"
+    junk.write_bytes(b"not a video" * 100)
+    with junk.open("rb") as f:
+        bad = client.post(
+            f"/api/v1/projects/{pid}/import",
+            files={"file": ("junk.mp4", f, "video/mp4")},
+            headers=headers,
+        )
+    assert bad.status_code == 400
+    assert list((root / "studio_sources").iterdir()) == []
+
+
+def test_concurrent_timeline_edits_record_every_revision(studio):
+    from concurrent.futures import ThreadPoolExecutor
+
+    client, headers, root = studio
+    store = Store(root)
+    jid = store.create({"framing": "fit"})
+    store.update(jid, "completed", "complete")
+    cdir = store.path(jid) / "clip-01"
+    cdir.mkdir()
+    ct = build_default_creative(2 * US, framing="fit", caption_preset="clean_minimal")
+    (cdir / "creative.json").write_text(json.dumps(dump(ct)))
+    url = f"/api/v1/jobs/{jid}/reels/1/timeline"
+
+    def edit(i: int):
+        payload = dump(ct)
+        payload["reduced_motion"] = bool(i % 2)
+        return client.put(url, json={"creative": payload, "note": f"edit {i}"}, headers=headers)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        responses = list(pool.map(edit, range(8)))
+    assert all(r.status_code == 200 for r in responses)
+
+    revisions = json.loads((cdir / "timeline_revisions.json").read_text())
+    assert len(revisions) == 8
+    assert sorted(r["revision"] for r in revisions) == list(range(1, 9))

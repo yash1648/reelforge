@@ -28,10 +28,14 @@ def _preload_project_cuda_libs() -> None:
                         pass
 
 
-def transcribe(audio: str, model: str, device: str) -> dict:
+def transcribe(audio: str, model: str, device: str, compute_type: str | None = None) -> dict:
     _preload_project_cuda_libs()
     import ctranslate2
     from faster_whisper import WhisperModel
+
+    allowed_types = {"float32", "float16", "int8", "int8_float16", "int8_float32"}
+    if compute_type is not None and compute_type not in allowed_types:
+        raise ValueError(f"Unsupported compute type: {compute_type}")
 
     with wave.open(audio, "rb") as wav:
         if (wav.getnchannels(), wav.getsampwidth(), wav.getframerate()) != (1, 2, 16000):
@@ -46,56 +50,60 @@ def transcribe(audio: str, model: str, device: str) -> dict:
     warnings: list[str] = []
     cpu_threads = min(8, max(2, os.cpu_count() or 4))
     for backend in dict.fromkeys([device, "cpu"]):
-        try:
-            if backend == "cuda":
-                probe_types = getattr(ctranslate2, "get_supported_compute_types", None)
-                supported = probe_types("cuda") if callable(probe_types) else set()
-                compute_type = "int8_float16" if "int8_float16" in supported else "float32"
-            else:
-                compute_type = "int8"
-            engine = WhisperModel(
-                model,
-                device=backend,
-                compute_type=compute_type,
-                cpu_threads=cpu_threads,
-                num_workers=1,
-                local_files_only=True,
+        if backend == "cuda":
+            probe_types = getattr(ctranslate2, "get_supported_compute_types", None)
+            supported = probe_types("cuda") if callable(probe_types) else set()
+            preferred = compute_type or (
+                "int8_float16" if "int8_float16" in supported else "float32"
             )
-            segments, info = engine.transcribe(
-                samples,
-                word_timestamps=True,
-                vad_filter=True,
-                beam_size=5,
-                temperature=0,
-                condition_on_previous_text=False,
-            )
-            result = []
-            for s in segments:
-                result.append(
-                    {
-                        "start": ticks(s.start),
-                        "end": ticks(s.end),
-                        "text": s.text,
-                        "words": [
-                            {"start": ticks(w.start), "end": ticks(w.end), "text": w.word}
-                            for w in (s.words or [])
-                        ],
-                    }
+            # Probed support can still fail at model load (e.g. missing cuDNN fp16
+            # kernels), so try safer CUDA types before falling back to CPU.
+            attempts = [preferred] + [t for t in ("float16", "float32") if t != preferred]
+        else:
+            attempts = [compute_type] if (compute_type and device == "cpu") else ["int8"]
+        for compute_type_used in attempts:
+            try:
+                engine = WhisperModel(
+                    model,
+                    device=backend,
+                    compute_type=compute_type_used,
+                    cpu_threads=cpu_threads,
+                    num_workers=1,
+                    local_files_only=True,
                 )
-            return {
-                "segments": result,
-                "language": info.language,
-                "engine": f"faster-whisper:{model}:{backend}:{compute_type}",
-                "compute_type": compute_type,
-                "cpu_threads": cpu_threads,
-                "warnings": warnings,
-                "requested_device": requested,
-            }
-        except (RuntimeError, ValueError):
-            if backend == "cpu":
-                raise
-            warnings.append("CUDA inference failed; retried same model on CPU int8")
-    raise RuntimeError("No ASR backend")
+                segments, info = engine.transcribe(
+                    samples,
+                    word_timestamps=True,
+                    vad_filter=True,
+                    beam_size=5,
+                    temperature=0,
+                    condition_on_previous_text=False,
+                )
+                result = []
+                for s in segments:
+                    result.append(
+                        {
+                            "start": ticks(s.start),
+                            "end": ticks(s.end),
+                            "text": s.text,
+                            "words": [
+                                {"start": ticks(w.start), "end": ticks(w.end), "text": w.word}
+                                for w in (s.words or [])
+                            ],
+                        }
+                    )
+                return {
+                    "segments": result,
+                    "language": info.language,
+                    "engine": f"faster-whisper:{model}:{backend}:{compute_type_used}",
+                    "compute_type": compute_type_used,
+                    "cpu_threads": cpu_threads,
+                    "warnings": warnings,
+                    "requested_device": requested,
+                }
+            except (RuntimeError, ValueError) as exc:
+                warnings.append(f"{backend}:{compute_type_used} failed ({type(exc).__name__})")
+    raise RuntimeError("No ASR backend: " + "; ".join(warnings))
 
 
 if __name__ == "__main__":
