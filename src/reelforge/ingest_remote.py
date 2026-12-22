@@ -11,12 +11,14 @@ import socket
 import threading
 import time
 import uuid
+from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from .core import US, Cancelled, ForgeError
 from .media import probe
 from .process import run
+from .storage import require_space
 
 ALLOWED_HOSTS = frozenset({"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"})
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
@@ -252,14 +254,14 @@ def ingest_youtube(
     max_rate: str = "10M",
     timeout: float = 600,
     cache_dir: Path | None = None,
+    on_progress: Callable[[str], None] | None = None,
     **kwargs,
 ) -> tuple[Path, str, dict]:
     """Download an authorized YouTube video via isolated yt-dlp + DNS-pinned public-IP proxy."""
     video_id, canonical_url = validate_youtube_url(url)
     if shutil.which("yt-dlp") is None:
         raise ForgeError("Missing executable: yt-dlp")
-    if shutil.disk_usage(directory).free < max(max_bytes, 512 * 1024**2):
-        raise ForgeError("Insufficient free storage")
+    require_space(directory, min(max_bytes, 512 * 1024**2))
 
     # Check safe download cache keyed by video_id if provided.
     if cache_dir is not None:
@@ -273,6 +275,8 @@ def ingest_youtube(
             and not cached_prov.is_symlink()
         ):
             if cached_media.stat().st_size <= max_bytes:
+                if on_progress is not None:
+                    on_progress("download (cached)")
                 destination = directory / "source.media"
                 shutil.copy2(cached_media, destination)
                 meta = probe(destination, **kwargs)
@@ -281,20 +285,30 @@ def ingest_youtube(
                     with destination.open("rb") as f:
                         while block := f.read(1024**2):
                             if kwargs.get("cancelled", lambda: False)():
+                                destination.unlink(missing_ok=True)
                                 raise Cancelled("Job cancelled")
                             sha_cached.update(block)
                     prov = json.loads(cached_prov.read_text())
                     meta["provenance"] = {**prov, "cache_hit": True}
                     return destination, sha_cached.hexdigest(), meta
+                destination.unlink(missing_ok=True)
 
     dl_dir = directory / "yt_download"
     dl_dir.mkdir(mode=0o700)
     isolated_home = directory / "yt_home"
     isolated_home.mkdir(mode=0o700)
 
+    def _report(line: str) -> None:
+        if on_progress is not None:
+            cleaned = _sanitize_text(line, 64)
+            if cleaned.startswith("download:"):
+                on_progress("download " + cleaned.removeprefix("download:").strip())
+
     proxy = PublicIPProxy(max_bytes=max_bytes * 2)
     port = proxy.start()
     try:
+        if on_progress is not None:
+            on_progress("download starting")
         proxy_url = f"http://127.0.0.1:{port}"
         clean_env = {
             "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
@@ -310,7 +324,6 @@ def ingest_youtube(
             "yt-dlp",
             "--no-config",
             "--no-config-locations",
-            "--no-netrc",
             "--no-cache-dir",
             "--no-exec",
             "--no-playlist",
@@ -334,6 +347,10 @@ def ingest_youtube(
             "mp4",
             "--restrict-filenames",
             "--write-info-json",
+            "--newline",
+            "--progress",
+            "--progress-template",
+            "download:%(progress._percent_str)s %(progress._speed_str)s ETA %(progress._eta_str)s",
             "--no-warnings",
             "--paths",
             str(dl_dir),
@@ -342,7 +359,10 @@ def ingest_youtube(
             "--",
             canonical_url,
         ]
-        run(cmd, env=clean_env, timeout=timeout, **kwargs)
+        run(cmd, env=clean_env, timeout=timeout, on_progress=_report, **kwargs)
+    except BaseException:
+        shutil.rmtree(dl_dir, ignore_errors=True)
+        raise
     finally:
         proxy.stop()
         shutil.rmtree(isolated_home, ignore_errors=True)
@@ -389,6 +409,8 @@ def ingest_youtube(
     shutil.rmtree(dl_dir, ignore_errors=True)
 
     # Verify actual media content with ffprobe (never trust extension).
+    if on_progress is not None:
+        on_progress("download verifying")
     meta = probe(destination, **kwargs)
     if meta["duration"] > max_duration * US:
         destination.unlink(missing_ok=True)
@@ -398,19 +420,26 @@ def ingest_youtube(
     with destination.open("rb") as f:
         while block := f.read(1024**2):
             if kwargs.get("cancelled", lambda: False)():
+                destination.unlink(missing_ok=True)
                 raise Cancelled("Job cancelled")
             sha.update(block)
     meta["provenance"] = provenance
 
     if cache_dir is not None:
+        require_space(cache_dir, destination.stat().st_size)
         nonce = uuid.uuid4().hex[:12]
         tmp_cache = cache_dir / f"{video_id}.{nonce}.tmp"
-        shutil.copy2(destination, tmp_cache)
-        os.chmod(tmp_cache, 0o600)
-        tmp_cache.replace(cache_dir / f"{video_id}.media")
         tmp_prov = cache_dir / f"{video_id}.{nonce}.prov.tmp"
-        tmp_prov.write_text(json.dumps(provenance, indent=2) + "\n")
-        os.chmod(tmp_prov, 0o600)
-        tmp_prov.replace(cache_dir / f"{video_id}.prov.json")
+        try:
+            shutil.copy2(destination, tmp_cache)
+            os.chmod(tmp_cache, 0o600)
+            tmp_cache.replace(cache_dir / f"{video_id}.media")
+            tmp_prov.write_text(json.dumps(provenance, indent=2) + "\n")
+            os.chmod(tmp_prov, 0o600)
+            tmp_prov.replace(cache_dir / f"{video_id}.prov.json")
+        except BaseException:
+            tmp_cache.unlink(missing_ok=True)
+            tmp_prov.unlink(missing_ok=True)
+            raise
 
     return destination, sha.hexdigest(), meta

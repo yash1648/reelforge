@@ -3,6 +3,30 @@
 All notable changes to ReelForge. Versions are local development checkpoints; nothing
 here has been published to a package index or a public release page.
 
+## [0.9.1-alpha.0] — 2026-12-22 (local, unpublished)
+
+### Added
+- Minimal YouTube URL-to-reels workflow in Studio (`ImportView` **YouTube URL** tab
+  with rights confirmation, `POST /api/v1/jobs` `youtube_url` +
+  `confirm_remote_rights`), reusing existing `ingest_remote.py` (`yt-dlp` + DNS-pinned
+  `PublicIPProxy`), `pipeline.py`, and SSE job progress.
+- Optional `on_progress` callback in `process.run()` and `ingest_youtube()` for live
+  download status (`download starting`, `%`, `verifying`, `(cached)`) surfaced over
+  existing SSE stage updates.
+- Targeted integration tests in `tests/test_youtube_studio.py` (4 tests).
+
+### Fixed
+- Removed obsolete `--no-netrc` flag rejected by `yt-dlp 2026.12.12` (exit 2).
+- `ingest_youtube()` now cleans up `yt_download` on any exception/cancel, uses
+  `storage.require_space()` with actionable `REELFORGE_WORKSPACE` errors, and checks
+  disk space/cleans temp files when caching downloads.
+- Fixed SQLite first-open lock race between `create_job()` and `_run_job_bg()` by
+  setting `PRAGMA busy_timeout=10000`, checking `journal_mode` before switching to WAL,
+  and initializing `Store(app_root)` before spawning the job thread.
+- Verified live YouTube download → FFmpeg merge → FFprobe → CUDA ASR → highlight →
+  render → QA (26.78 s), cache hit (0.19 s), cancel cleanup (0 leftovers), and full
+  Playwright Studio E2E (`1080×1920`, `readyState: 4`, 0 errors).
+
 ## [0.9.0-alpha] — 2026-12-22 (Phase 10.1 alpha closure)
 
 ### Added

@@ -102,10 +102,13 @@ export function JobsView() {
         >
           <div className="flex flex-wrap gap-2">
             {STAGES.map((st) => {
-              const curIdx = STAGES.indexOf(runningJob.stage);
+              const normStage = runningJob.stage.startsWith("download")
+                ? "ingest"
+                : runningJob.stage;
+              const curIdx = STAGES.indexOf(normStage);
               const idx = STAGES.indexOf(st);
               const done = runningJob.state === "completed" || (curIdx > idx && curIdx !== -1);
-              const active = runningJob.state === "running" && runningJob.stage === st;
+              const active = runningJob.state === "running" && normStage === st;
               return (
                 <Badge key={st} tone={done ? "ok" : active ? "accent" : "muted"}>
                   {st}

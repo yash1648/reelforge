@@ -35,6 +35,7 @@ from ..creative import (
 )
 from ..feedback import FeedbackStore
 from ..hardware import discover_hardware, format_hardware_dict
+from ..ingest_remote import validate_youtube_url
 from ..media import encoder_works, probe
 from ..models_mgr import model_registry_summary, verify_model_integrity
 from ..pipeline import execute, recover
@@ -349,10 +350,22 @@ def create_app(
         return _range_file_response(path, request, mtype)
 
     # --- Jobs & SSE streaming ---
-    def _run_job_bg(ticket: str, req: JobCreateRequest, src_path: str) -> None:
+    def _run_job_bg(
+        ticket: str, req: JobCreateRequest, src_path: str, *, allow_remote: bool = False
+    ) -> None:
         store = Store(app_root)
-        cfg = req.model_dump(exclude={"project_id", "source_id", "source_path", "no_director"})
+        cfg = req.model_dump(
+            exclude={
+                "project_id",
+                "source_id",
+                "source_path",
+                "youtube_url",
+                "confirm_remote_rights",
+                "no_director",
+            }
+        )
         cfg["director"] = not req.no_director
+        cfg["allow_remote"] = allow_remote
         cfg["max_bytes"] = 4 * 1024**3
         cfg["max_duration"] = 7200.0
         cfg["memory_mb"] = 6144
@@ -407,6 +420,7 @@ def create_app(
     def create_job(req: JobCreateRequest) -> dict[str, Any]:
         if req.minimum > req.maximum:
             raise HTTPException(status_code=400, detail="minimum must be <= maximum")
+        allow_remote = False
         if req.source_id:
             try:
                 src_path = str(projects.source_path(req.source_id))
@@ -417,17 +431,36 @@ def create_app(
             if p.is_symlink() or not p.is_file():
                 raise HTTPException(status_code=400, detail="Invalid source_path")
             src_path = str(p)
+        elif req.youtube_url:
+            if not req.confirm_remote_rights:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Confirm that downloading and processing this video is permitted",
+                )
+            try:
+                _, src_path = validate_youtube_url(req.youtube_url)
+            except ForgeError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            allow_remote = True
         else:
-            raise HTTPException(status_code=400, detail="source_id or source_path is required")
+            raise HTTPException(
+                status_code=400, detail="source_id, source_path, or youtube_url is required"
+            )
 
         ticket = uuid.uuid4().hex
         with pending_lock:
             pending_jobs[ticket] = {"status": "starting", "job_id": None}
-        t = threading.Thread(target=_run_job_bg, args=(ticket, req, src_path), daemon=True)
+        # Initialize schema/WAL before spawning the worker thread to avoid first-open lock contention.
+        store = Store(app_root)
+        t = threading.Thread(
+            target=_run_job_bg,
+            args=(ticket, req, src_path),
+            kwargs={"allow_remote": allow_remote},
+            daemon=True,
+        )
         active_threads[ticket] = t
         t.start()
         # Brief wait so fast submissions return the real SQLite job_id immediately when available.
-        store = Store(app_root)
         deadline = time.monotonic() + 0.6
         found_id: str | None = None
         while time.monotonic() < deadline:

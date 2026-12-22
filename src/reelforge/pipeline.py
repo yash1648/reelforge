@@ -109,6 +109,7 @@ def execute(store: Store, source: str, config: dict, analyze: bool = False) -> s
                 config["max_duration"],
                 allow_remote=bool(config.get("allow_remote", False)),
                 cache_dir=store.root / "downloads",
+                on_progress=lambda msg: store.update(ident, "running", msg),
                 **options,
             )
             write_json(directory / "source.json", {"sha256": digest, **meta})

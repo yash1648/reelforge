@@ -1,12 +1,26 @@
-# ReelForge handoff — 2026-12-22 (Phase 10.1 alpha closure)
+# ReelForge handoff — 2026-12-22 (v0.9.1-alpha.0 local)
 
 ## Current repository state
-Branch `master`, continuing from `0dad894` (Phase 10). Nothing pushed, tagged or
-published. `.venv` Python 3.12.14 with `dev`+`studio`+`cuda` extras; `uv.lock` pinned.
-Read `AGENTS.md` as canonical instructions and `AUDIT.md`/`RELEASE.md` for Phase 10.1
-findings.
+Branch `master`, continuing from published pre-release `v0.9.0-alpha.0` (`9b20b2f`).
+`v0.9.1-alpha.0` is prepared **locally only** (not pushed, tagged, or published).
+`.venv` Python 3.12.14 with `dev`+`studio`+`cuda` extras; `uv.lock` pinned.
 
-## Completed in Phase 10.1
+## Added in v0.9.1-alpha.0 (simple YouTube URL-to-reels)
+- Studio `ImportView` **YouTube URL** tab + explicit rights confirmation calling
+  `POST /api/v1/jobs` (`youtube_url`, `confirm_remote_rights`) directly into the
+  existing `ingest_remote.py` → `pipeline.py` flow (no manual re-import).
+- Removed obsolete `--no-netrc` flag rejected by `yt-dlp 2026.12.12`.
+- Added bounded `on_progress` reporting in `process.run()` / `ingest_youtube()` and
+  `download*` → `ingest` chip mapping in `JobsView.tsx` over existing SSE.
+- Ensured partial `yt_download` cleanup on cancel/error, `storage.require_space()`
+  checks, and safe cache writes.
+- Fixed SQLite first-open WAL race in `store.py` / `server/app.py`.
+- Verified live authorized YouTube download → merge → FFprobe → CUDA ASR → render → QA
+  (26.78 s), cache hit (0.19 s), cancel cleanup (0 leftovers), Playwright Studio E2E
+  (`1080×1920`, `readyState: 4`, 0 errors), and 4 new tests in
+  `tests/test_youtube_studio.py` (82 total: 80 passed + 2 fixed/re-run green).
+
+## Completed in Phase 10.1 (released as v0.9.0-alpha.0)
 - **Sustained 60-minute active endurance soak** (`scripts/soak_phase10_1.py --duration 3600`,
   `evidence/phase10_1/soak_summary.json`): **3,610.01 s (60.17 min)**, **367 jobs**
   (245 completed, 61 expected `provider_strict` failed, 61 expected cancelled, **0 unexpected**),

@@ -9,9 +9,13 @@ the Studio serves its own SPA, the token is injected into the page; do not share
 ## Screens
 
 1. **Dashboard** — hardware/cache/model state and recent projects.
-2. **Import & Generate** — create/select a project, upload or import a local file,
-   choose profile, framing, caption preset, intensity, encoder, device, provider and
-   reel count, then start a job.
+2. **Import & Generate** — create/select a project, choose **Local File** (upload or
+   managed local copy) or **YouTube URL** (HTTPS `youtube.com`/`youtu.be` URL with
+   explicit permission confirmation), choose profile, framing, caption preset,
+   intensity, encoder, device, provider and reel count, then start a job. Authorized
+   YouTube URLs download via isolated `yt-dlp` + DNS-pinned public-IP proxy into the
+   configured workspace (`downloads/` cache reused safely), merge with FFmpeg, verify
+   with FFprobe, and proceed straight into generation without manual re-import.
 3. **Jobs** — live stage updates over SSE, cancel, inspect, open results.
 4. **Workspace** — 9:16 preview, scrubbable multitrack timeline, undo/redo, save and
    re-render, caption studio (8 presets), creative inspector, six-category QA inspector,

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, Sparkles, Upload } from "lucide-react";
+import { Link2, Sparkles, Upload } from "lucide-react";
 import { useState } from "react";
 import { api, mediaUrl } from "../lib/api";
 import { CAPTION_PRESETS, LAYOUT_OPTIONS, PROFILE_OPTIONS } from "../lib/types";
@@ -12,7 +12,10 @@ export function ImportView() {
   const projects = useQuery({ queryKey: ["projects"], queryFn: api.listProjects });
   const providers = useQuery({ queryKey: ["providers"], queryFn: api.listProviders });
 
+  const [sourceMode, setSourceMode] = useState<"local" | "youtube">("local");
   const [localPath, setLocalPath] = useState("");
+  const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [confirmRights, setConfirmRights] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [provider, setProvider] = useState("baseline");
   const [providerModel, setProviderModel] = useState("");
@@ -67,12 +70,29 @@ export function ImportView() {
     onError: (e: Error) => setErrorMsg(e.message),
   });
 
+  const looksLikeYouTubeUrl = (() => {
+    try {
+      const u = new URL(youtubeUrl.trim());
+      return (
+        u.protocol === "https:" &&
+        ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"].includes(
+          u.hostname.toLowerCase(),
+        )
+      );
+    } catch {
+      return false;
+    }
+  })();
+
+  const canGenerate =
+    sourceMode === "youtube"
+      ? looksLikeYouTubeUrl && confirmRights
+      : Boolean(activeProject?.source_id);
+
   const genMut = useMutation({
     mutationFn: () => {
-      if (!activeProject?.source_id) throw new Error("Import a source video first.");
-      return api.createJob({
-        project_id: activeProject.id,
-        source_id: activeProject.source_id,
+      const base = {
+        project_id: activeProject?.id ?? null,
         minimum: minSec,
         maximum: maxSec,
         count,
@@ -88,6 +108,21 @@ export function ImportView() {
         fallback_policy: fallbackPolicy,
         transcript: transcriptPath.trim() || null,
         no_director: provider === "baseline",
+      };
+      if (sourceMode === "youtube") {
+        if (!looksLikeYouTubeUrl) throw new Error("Enter a valid HTTPS YouTube URL.");
+        if (!confirmRights)
+          throw new Error("Confirm that downloading and processing this video is permitted.");
+        return api.createJob({
+          ...base,
+          youtube_url: youtubeUrl.trim(),
+          confirm_remote_rights: true,
+        });
+      }
+      if (!activeProject?.source_id) throw new Error("Import a source video first.");
+      return api.createJob({
+        ...base,
+        source_id: activeProject.source_id,
       });
     },
     onSuccess: (res) => {
@@ -136,68 +171,129 @@ export function ImportView() {
               </select>
             </div>
 
-            <div
-              onDragOver={(e) => {
-                e.preventDefault();
-                setDragOver(true);
-              }}
-              onDragLeave={() => setDragOver(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setDragOver(false);
-                const f = e.dataTransfer.files?.[0];
-                if (f) uploadMut.mutate(f);
-              }}
-              className={`rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
-                dragOver
-                  ? "border-[var(--rf-accent)] bg-[var(--rf-accent-soft)]"
-                  : "border-[var(--rf-border)] bg-[var(--rf-elevated)]/40"
-              }`}
-            >
-              <Upload className="mx-auto h-6 w-6 text-[var(--rf-muted)]" />
-              <p className="mt-2 text-sm font-medium">Drop MP4, MOV, MKV, or WebM here</p>
-              <p className="mt-1 text-xs text-[var(--rf-muted)]">
-                Copied into managed local storage and validated with ffprobe (2 GiB max).
-              </p>
-              <label className="mt-3 inline-flex h-8 cursor-pointer items-center rounded-lg border border-[var(--rf-border)] bg-[var(--rf-elevated)] px-3 text-xs font-medium hover:bg-[var(--rf-hover)]">
-                Choose File
-                <input
-                  type="file"
-                  accept="video/mp4,video/quicktime,video/webm,video/x-matroska"
-                  className="sr-only"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0];
+            <div className="flex gap-1 rounded-lg border border-[var(--rf-border)] bg-[var(--rf-elevated)] p-1">
+              <button
+                type="button"
+                onClick={() => setSourceMode("local")}
+                className={`flex-1 rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
+                  sourceMode === "local"
+                    ? "bg-[var(--rf-surface)] text-[var(--rf-text)]"
+                    : "text-[var(--rf-muted)] hover:text-[var(--rf-text)]"
+                }`}
+              >
+                Local File
+              </button>
+              <button
+                type="button"
+                onClick={() => setSourceMode("youtube")}
+                className={`flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
+                  sourceMode === "youtube"
+                    ? "bg-[var(--rf-surface)] text-[var(--rf-text)]"
+                    : "text-[var(--rf-muted)] hover:text-[var(--rf-text)]"
+                }`}
+              >
+                <Link2 className="h-3.5 w-3.5" /> YouTube URL
+              </button>
+            </div>
+
+            {sourceMode === "local" ? (
+              <>
+                <div
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setDragOver(true);
+                  }}
+                  onDragLeave={() => setDragOver(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setDragOver(false);
+                    const f = e.dataTransfer.files?.[0];
                     if (f) uploadMut.mutate(f);
                   }}
-                />
-              </label>
-            </div>
+                  className={`rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
+                    dragOver
+                      ? "border-[var(--rf-accent)] bg-[var(--rf-accent-soft)]"
+                      : "border-[var(--rf-border)] bg-[var(--rf-elevated)]/40"
+                  }`}
+                >
+                  <Upload className="mx-auto h-6 w-6 text-[var(--rf-muted)]" />
+                  <p className="mt-2 text-sm font-medium">Drop MP4, MOV, MKV, or WebM here</p>
+                  <p className="mt-1 text-xs text-[var(--rf-muted)]">
+                    Copied into managed local storage and validated with ffprobe (2 GiB max).
+                  </p>
+                  <label className="mt-3 inline-flex h-8 cursor-pointer items-center rounded-lg border border-[var(--rf-border)] bg-[var(--rf-elevated)] px-3 text-xs font-medium hover:bg-[var(--rf-hover)]">
+                    Choose File
+                    <input
+                      type="file"
+                      accept="video/mp4,video/quicktime,video/webm,video/x-matroska"
+                      className="sr-only"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) uploadMut.mutate(f);
+                      }}
+                    />
+                  </label>
+                </div>
 
-            <div className="flex gap-2">
-              <input
-                value={localPath}
-                onChange={(e) => setLocalPath(e.target.value)}
-                placeholder="Or enter local path (e.g. evidence/corpus/01_talking_head.mp4)"
-                className="flex-1 rounded-lg border border-[var(--rf-border)] bg-[var(--rf-elevated)] px-3 py-2 text-xs"
-              />
-              <Button
-                size="sm"
-                onClick={() => localMut.mutate()}
-                disabled={!localPath.trim() || localMut.isPending}
-              >
-                Import Path
-              </Button>
-            </div>
+                <div className="flex gap-2">
+                  <input
+                    value={localPath}
+                    onChange={(e) => setLocalPath(e.target.value)}
+                    placeholder="Or enter local path (e.g. evidence/corpus/01_talking_head.mp4)"
+                    className="flex-1 rounded-lg border border-[var(--rf-border)] bg-[var(--rf-elevated)] px-3 py-2 text-xs"
+                  />
+                  <Button
+                    size="sm"
+                    onClick={() => localMut.mutate()}
+                    disabled={!localPath.trim() || localMut.isPending}
+                  >
+                    Import Path
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <div className="space-y-3 rounded-xl border border-[var(--rf-border)] bg-[var(--rf-elevated)]/40 p-4">
+                <div>
+                  <label
+                    className="mb-1 block text-xs text-[var(--rf-muted)]"
+                    htmlFor="youtube-url-input"
+                  >
+                    YouTube URL
+                  </label>
+                  <input
+                    id="youtube-url-input"
+                    type="url"
+                    value={youtubeUrl}
+                    onChange={(e) => setYoutubeUrl(e.target.value)}
+                    placeholder="https://www.youtube.com/watch?v=..."
+                    className="w-full rounded-lg border border-[var(--rf-border)] bg-[var(--rf-elevated)] px-3 py-2 text-sm"
+                  />
+                  {youtubeUrl.trim() && !looksLikeYouTubeUrl && (
+                    <p className="mt-1 text-xs text-red-400">
+                      Only HTTPS youtube.com or youtu.be video URLs are supported.
+                    </p>
+                  )}
+                </div>
+                <label className="flex cursor-pointer items-start gap-2 text-xs text-[var(--rf-muted)]">
+                  <input
+                    type="checkbox"
+                    checked={confirmRights}
+                    onChange={(e) => setConfirmRights(e.target.checked)}
+                    className="mt-0.5"
+                  />
+                  <span>
+                    I own this video or have permission to download and process it locally.
+                  </span>
+                </label>
+                <p className="text-[11px] text-[var(--rf-dim)]">
+                  Downloaded via isolated yt-dlp + DNS-pinned public-IP proxy into your ReelForge
+                  workspace, merged with FFmpeg, verified with ffprobe, and processed directly into
+                  reels. Reuses cached downloads when available.
+                </p>
+              </div>
+            )}
 
-            <div className="flex items-start gap-2 rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-amber-300">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>
-                Remote YouTube URL ingestion is disabled in Studio until live OS network-namespace
-                isolation is verified. Local files work completely offline.
-              </span>
-            </div>
-
-            {activeProject?.source && (
+            {sourceMode === "local" && activeProject?.source && (
               <div className="space-y-2 rounded-lg border border-[var(--rf-border)] bg-[var(--rf-elevated)] p-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium truncate">{activeProject.source.original_name}</span>
@@ -411,11 +507,15 @@ export function ImportView() {
             <Button
               variant="primary"
               className="w-full"
-              disabled={!activeProject?.source_id || genMut.isPending}
+              disabled={!canGenerate || genMut.isPending}
               onClick={() => genMut.mutate()}
             >
               <Sparkles className="h-4 w-4" />
-              {genMut.isPending ? "Starting Job..." : "Generate Reels"}
+              {genMut.isPending
+                ? "Starting Job..."
+                : sourceMode === "youtube"
+                  ? "Download & Generate Reels"
+                  : "Generate Reels"}
             </Button>
           </div>
         </Panel>

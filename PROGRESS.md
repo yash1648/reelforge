@@ -1,8 +1,19 @@
 # Progress — 2026-12-22
 
 Phases 0–9 were implemented and locally verified (see the baseline checkpoint
-`e0e011f`). Phase 10 release preparation is now recorded in `f3fe5bc` and the
-documents below.
+`e0e011f`). Phase 10 (`f3fe5bc`) and Phase 10.1 (`9b20b2f`, published as
+`v0.9.0-alpha.0` pre-release) are complete. `v0.9.1-alpha.0` (minimal YouTube
+URL-to-reels in Studio) is prepared **locally only** (not pushed or published).
+
+## v0.9.1-alpha.0 (local, unpublished)
+- Reused existing `ingest_remote.py` (`yt-dlp` + DNS-pinned `PublicIPProxy`),
+  `pipeline.py`, and Studio SSE infrastructure for one-step YouTube URL → reels.
+- Removed obsolete `--no-netrc` flag rejected by `yt-dlp 2026.12.12`.
+- Added live download progress callbacks, partial-file cleanup on cancel/error,
+  workspace disk-space checks, and SQLite first-open WAL race fix.
+- Added `tests/test_youtube_studio.py` (4 tests); verified live download → render → QA
+  (26.78 s), cache hit (0.19 s), cancel cleanup (0 leftovers), and Playwright Studio
+  E2E (`1080×1920`, `readyState: 4`, 0 errors).
 
 ## Phase 10 completed
 - **Independent audit**: 8 confirmed defects (2 high-severity packaging, concurrency,

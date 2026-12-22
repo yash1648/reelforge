@@ -25,6 +25,7 @@ def run(
     metrics: list | None = None,
     memory_mb: int = 6144,
     output_limit: int = 8_000_000,
+    on_progress: Callable[[str], None] | None = None,
 ) -> str:
     parent = os.getpid()
 
@@ -36,6 +37,8 @@ def run(
         resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024**3, 2 * 1024**3))
 
     started = time.monotonic()
+    last_progress_at = 0.0
+    last_progress_line = ""
     peak = 0
     cpu = 0.0
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
@@ -73,6 +76,19 @@ def run(
                     raise ForgeError("Process memory limit exceeded")
                 if os.fstat(out.fileno()).st_size + os.fstat(err.fileno()).st_size > output_limit:
                     raise ForgeError("Process log limit exceeded")
+                if on_progress is not None and time.monotonic() - last_progress_at >= 0.5:
+                    last_progress_at = time.monotonic()
+                    fsize = os.fstat(out.fileno()).st_size
+                    if fsize > 0:
+                        out.seek(max(0, fsize - 512))
+                        lines = [
+                            ln.strip()
+                            for ln in out.read(512).decode(errors="replace").splitlines()
+                            if ln.strip()
+                        ]
+                        if lines and lines[-1] != last_progress_line:
+                            last_progress_line = lines[-1]
+                            on_progress(last_progress_line[:120])
                 time.sleep(0.05)
             out.seek(0)
             result = out.read(output_limit).decode(errors="replace")

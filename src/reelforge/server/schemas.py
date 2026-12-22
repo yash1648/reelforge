@@ -20,6 +20,8 @@ class JobCreateRequest(BaseModel):
     project_id: str | None = None
     source_id: str | None = None
     source_path: str | None = None
+    youtube_url: str | None = Field(default=None, max_length=512)
+    confirm_remote_rights: bool = False
     minimum: float = Field(default=8.0, ge=1.0, le=180.0)
     maximum: float = Field(default=45.0, ge=1.0, le=180.0)
     count: int = Field(default=3, ge=1, le=20)
