@@ -30,15 +30,36 @@ documents below.
   CLI / Studio / API / models / privacy / evaluation / troubleshooting docs, CI and
   dependency-audit workflows, version `0.9.0-alpha`.
 
+## Phase 10.1 completed (2026-12-22)
+- **60-minute active endurance soak**: 3,610.01 s (60.17 min), 367 jobs (245 completed,
+  61 expected strict failures, 61 expected cancellations, 0 unexpected, 0 QA failures,
+  0 live children between jobs). RSS avg 427.7 → 434.0 MiB, PSS avg 348.1 → 351.1 MiB,
+  FDs max 61, storage after cleanup plateaued at 4.30 MiB (`evidence/phase10_1/soak_summary.json`).
+- **Storage scalability**: `REELFORGE_WORKSPACE`, Studio `tempfile.tempdir` on workspace
+  disk, Linux `FICLONE` CoW snapshots, 512 MiB reserve, HTTP `507` on upload space
+  failure, cleanup on `ENOSPC`/`EDQUOT`/cancel/post-snapshot validation failure.
+- **Structured Director reliability**: compact context preserving original IDs,
+  schema-constrained `candidate_id` + `evidence_segment_indices` enums, strict `all(...)`
+  overlap validation, aligned prompt, opt-in `--director-correction` bounded retry. Live
+  Ollama `qwen2.5:3b`: **10/10 valid, 6,646 ms avg (3.07× faster), 250 prompt / 83 completion tokens**.
+- **Pillow residual risk**: `CVE-2026-137940` confirmed in `PIL.ImageMath` only, no
+  fixed release above `13.0.0`; AST guard ensures only `PIL.ImageFont` is imported.
+- **Desktop efficiency**: idle CPU dropped **5.25% → 0.46%** (483.9 MiB RSS / 261.6 MiB PSS)
+  by gating `JobsView` polling to active jobs. `gst-inspect-1.0` confirmed `avdec_aac` /
+  `avdec_h264` absent on host.
+- **Clean-install browser integration**: `scripts/browser_alpha.py` passed (0 errors,
+  0 idle `/jobs` requests, strict CSP).
+- **Natural-media guide**: `docs/natural-media-review.md` prepared; external dependency
+  remains blocked on user-supplied authorized footage.
+
 ## Open / remaining blockers
 - Natural-media editorial quality and human review: **blocked** (no authorized corpus
   or labels).
-- 60-minute soak: **not run**.
 - Desktop distribution (AppImage/Arch package, AAC plugins, window state /
-  single-instance): **partial**.
+  single-instance): **experimental / partial**.
 - Optional model weights (YuNet/BGE/ASD), live YouTube ingestion and runtime agent
   adapters: **unchanged/unavailable**.
 
 ## Assessment
-**GO** for an engineering-labelled `0.9.0-alpha` (after owner approval); **NO-GO** for a
-stable `v1.0.0` until the blocked gates are resolved. See `RELEASE.md`.
+**GO** for a labelled `0.9.0-alpha` pre-release (after owner approval); **NO-GO** for a
+stable `v1.0.0` until natural-media review and desktop distribution are resolved. See `RELEASE.md`.

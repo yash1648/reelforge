@@ -1,0 +1,12 @@
+{
+  "errors": [],
+  "idle_jobs_requests": [],
+  "navigation": [
+    "Dashboard",
+    "Import",
+    "Jobs",
+    "Hardware",
+    "Settings"
+  ],
+  "result": "passed"
+}

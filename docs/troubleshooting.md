@@ -34,8 +34,16 @@ The built SPA is missing. Run `cd studio && npm run build`, or install a wheel t
 contains `reelforge/studio_dist`.
 
 ## Desktop shell: video plays but there is no sound
-WebKitGTK uses GStreamer. Install AAC/H.264 plugins (`gst-libav`, `gst-plugins-good`,
-`bad`, `ugly`) with your system package manager. ReelForge does not install them.
+WebKitGTK uses GStreamer. On Arch Linux, `gst-libav` provides `avdec_aac` (and
+`avdec_h264`); `gst-inspect-1.0 avdec_aac` checks whether it is installed. Hardware
+H.264 decoders (`nvh264dec`/`vulkanh264dec`) do not decode AAC audio. ReelForge does
+not install system packages.
+
+## `Insufficient workspace storage` (or `/tmp` fills during ingestion)
+Set `REELFORGE_WORKSPACE=/disk/path/reelforge` or pass `--root /disk/path/reelforge`
+pointing to a disk-backed filesystem with at least source size + 512 MiB free (reflink
+filesystems such as Btrfs/XFS avoid duplicating local source bytes). Studio places its
+scratch `tempfile.tempdir` inside `<workspace>/tmp`.
 
 ## Desktop shell does not start the backend
 Set `REELFORGE_BIN` to the `reelforge` executable, or run from a checkout that has

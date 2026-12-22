@@ -290,6 +290,7 @@ def execute(store: Store, source: str, config: dict, analyze: bool = False) -> s
                             quality=quality,
                             timeout=float(q_prof["provider_timeout"]),
                             max_tokens=int(q_prof["max_tokens"]),
+                            allow_correction=bool(config.get("director_correction", False)),
                             cache=inf_cache,
                             model_name=config.get("provider_model") or "",
                         )

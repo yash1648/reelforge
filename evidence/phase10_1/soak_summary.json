@@ -1,0 +1,105 @@
+{
+  "requested_seconds": 3600.0,
+  "elapsed_seconds": 3610.01,
+  "elapsed_minutes": 60.17,
+  "total_jobs": 367,
+  "completed": 245,
+  "failed_expected": 61,
+  "cancelled_expected": 61,
+  "unexpected": 0,
+  "live_children_between_jobs": [],
+  "qa_failed_reports": 0,
+  "cpu_seconds_summed": 5459.8,
+  "cpu_pct_of_one_core": 151.2,
+  "storage_before_cleanup_mib": {
+    "min": 19.76,
+    "max": 50.73
+  },
+  "storage_after_cleanup_mib": {
+    "first": 0.05,
+    "mid": 4.14,
+    "last": 4.3,
+    "max": 4.3
+  },
+  "modes": {
+    "uncached": {
+      "expected_ok": 62,
+      "total": 62,
+      "avg_s": 13.7,
+      "min_s": 12.74,
+      "max_s": 15.92
+    },
+    "cached": {
+      "expected_ok": 61,
+      "total": 61,
+      "avg_s": 9.38,
+      "min_s": 8.66,
+      "max_s": 11.35
+    },
+    "multi": {
+      "expected_ok": 61,
+      "total": 61,
+      "avg_s": 19.96,
+      "min_s": 14.63,
+      "max_s": 29.8
+    },
+    "cancel": {
+      "expected_ok": 61,
+      "total": 61,
+      "avg_s": 4.08,
+      "min_s": 3.99,
+      "max_s": 4.17
+    },
+    "provider_fallback": {
+      "expected_ok": 61,
+      "total": 61,
+      "avg_s": 9.35,
+      "min_s": 8.67,
+      "max_s": 12.52
+    },
+    "provider_strict": {
+      "expected_ok": 61,
+      "total": 61,
+      "avg_s": 1.9,
+      "min_s": 1.67,
+      "max_s": 2.87
+    }
+  },
+  "resources_all": {
+    "samples": 6093,
+    "rss_avg_mib": 431.9,
+    "rss_max_mib": 1178.3,
+    "pss_avg_mib": 350.5,
+    "pss_max_mib": 1067.7,
+    "fds_max": 61,
+    "children_max": 1,
+    "vram_avg_mib": 126.5,
+    "vram_max_mib": 499.0,
+    "gpu_util_avg_pct": 28.0
+  },
+  "resources_first_10m": {
+    "samples": 1015,
+    "rss_avg_mib": 427.7,
+    "rss_max_mib": 1148.7,
+    "pss_avg_mib": 348.1,
+    "pss_max_mib": 1067.7,
+    "fds_max": 60,
+    "children_max": 1,
+    "vram_avg_mib": 126.2,
+    "vram_max_mib": 499.0,
+    "gpu_util_avg_pct": 27.8
+  },
+  "resources_last_10m": {
+    "samples": 1016,
+    "rss_avg_mib": 434.0,
+    "rss_max_mib": 1065.7,
+    "pss_avg_mib": 351.1,
+    "pss_max_mib": 954.8,
+    "fds_max": 61,
+    "children_max": 1,
+    "vram_avg_mib": 127.8,
+    "vram_max_mib": 499.0,
+    "gpu_util_avg_pct": 27.9
+  },
+  "scope": "process tree sampled at ~0.5s; GPU is whole device; no idle filler; terminal artifacts cleaned"
+}

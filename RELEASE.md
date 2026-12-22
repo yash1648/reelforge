@@ -1,59 +1,67 @@
 # Release acceptance matrix
 
-Version under consideration: **0.9.0-alpha** (never published). Evidence dates:
-2026-12-22. Status values: **PASS** (executed here), **PARTIAL** (limited evidence),
-**BLOCKED** (needs user input/media), **NOT RUN**, **UNAVAILABLE** (capability absent).
+Version under consideration: **0.9.0-alpha** (PEP 440 `0.9.0a0` / SemVer `0.9.0-alpha.0`,
+never published). Evidence dates: 2026-12-22 (Phase 10.1 alpha closure). Status values:
+**PASS** (executed here), **PARTIAL** (limited evidence), **BLOCKED** (needs user
+input/media), **UNAVAILABLE** (capability absent).
 
 ## Mandatory core gates
 
 | Gate | Status | Evidence |
 |---|---|---|
-| Clean installation outside the checkout | PASS | Fresh `uv` venv, wheel `[studio]`; CLI, hardware, cache, Studio SPA, API auth, Range streaming, real 2-reel generation |
-| Local source generation | PASS | 72 pytest tests; clean-install job `a629c77b…` completed in 37 s |
-| Studio API functionality | PASS | `tests/test_studio_api.py` (6 tests) + live curl checks |
-| Studio UI functionality | PARTIAL | Phase 9 Playwright evidence (9 screenshots, 0 console errors); not re-run in this session |
-| Secure API boundary | PASS | Host/Origin/token/CSP/symlink/traversal/range tests; manual forged-header checks |
+| Clean installation outside the checkout | PASS | Fresh `uv` venv (`evidence/phase10_1/clean-install`), wheel `[studio]`; CLI, `doctor`, Studio SPA, strict CSP, browser navigation, real 2-reel generation (`c8d4978c…`, 40 s) |
+| Local source generation | PASS | 78 pytest tests (`evidence/phase10_1/final-tests.txt`); clean-install job completed |
+| Studio API functionality | PASS | `tests/test_studio_api.py` (6 tests) + live HTTP/CSP checks |
+| Studio UI functionality | PASS | Phase 10.1 Playwright Chromium smoke (`scripts/browser_alpha.py`): 5 nav views, 0 errors, 0 idle `/jobs` requests (`evidence/phase10_1/browser/report.json`) |
+| Secure API boundary | PASS | Host/Origin/token/CSP/symlink/traversal/range tests; HTTP 507 on upload space exhaustion |
 | Validated timeline editing | PASS | Revision history, invalid edits rejected, 8 concurrent edits persisted |
 | Correct rendering | PASS | FFprobe probes, QA gate, `h264_nvenc`/`libx264` integration tests |
-| Quality inspection | PASS | Six-category QA tests and seeded-reel evidence |
+| Quality inspection | PASS | Six-category QA tests; 0 QA failures across 245 completed soak jobs |
 | Bounded repair | PASS | Deterministic repair tests + Phase 7 fault-injection corpus evidence |
 | Export integrity | PASS | Export gate + manifest (`auto_published: false`) test |
-| Resource cleanup | PASS | Process-group kill tests; desktop backend removed on exit and on `SIGKILL` |
-| Application resource use | PASS | Backend 1.05 s startup, 0.13 % idle CPU, 85.7 MiB RSS, 0.25 s shutdown; desktop 5.25 % idle CPU, 570 MiB RSS across 4 processes; no leftover backend |
-| Sustained workload reliability | PARTIAL | 10.1-min measured soak: 46 completed, 0 failed, 1 cancelled, peak RSS 694 MiB (full 60 minutes not run) |
-| Long-form scalability | PASS | Full pipeline on 5/15/30/60-min inputs: 58/117/166/308 s, all exit 0 (`docs/benchmarks.md`) |
-| Dependency security | PASS with accepted risk | `pip-audit` 1 remaining Pillow advisory with no fix; `npm audit` 0 |
-| Documentation accuracy | PASS | README/AUDIT/RELEASE/HANDOFF/PROGRESS rewritten from verified state |
+| Resource cleanup | PASS | Process-group kill tests; 0 live children between 367 soak jobs; desktop backend removed on exit and `SIGKILL` |
+| Application resource use | PASS | Backend 1.05 s startup, 0.13% idle CPU, 85.7 MiB RSS, 0.25 s shutdown; desktop steady idle (20–89 s) **0.46% CPU** (was 5.25%), avg **483.9 MiB RSS / 261.6 MiB PSS** across 4 processes (`evidence/phase10_1/desktop_profile.json`) |
+| Sustained workload reliability | PASS | **60.17 min (3,610.01 s)** active soak (`scripts/soak_phase10_1.py`): **367 jobs** (245 completed, 61 expected strict failures, 61 expected cancellations, **0 unexpected**); RSS avg 427.7 → 434.0 MiB, PSS avg 348.1 → 351.1 MiB, FDs max 60 → 61, storage plateau 4.30 MiB (`evidence/phase10_1/soak_summary.json`) |
+| Long-form scalability | PASS | Full pipeline on 5/15/30/60-min inputs: 58/117/166/308 s (`docs/benchmarks.md`); `REELFORGE_WORKSPACE`, `FICLONE` CoW snapshot, 512 MiB reserve, `<workspace>/tmp` scratch |
+| Dependency security | PASS with accepted risk | `pip-audit`: 1 unfixed Pillow advisory (`CVE-2026-137940`, `PIL.ImageMath` only; AST test enforces `ImageFont`-only import; `evidence/phase10_1/pip-audit.log`); `npm audit --omit=dev`: 0 vulnerabilities |
+| Documentation accuracy | PASS | `README`/`AUDIT`/`RELEASE`/`HANDOFF`/`PROGRESS`/`ROADMAP`/`CHANGELOG`/`docs/natural-media-review.md` updated from verified Phase 10.1 evidence |
 | License compliance | PASS with review | `THIRD_PARTY_NOTICES.md`; no weights or media redistributed |
 
 ## Separate (optional) acceptance
 
 | Capability | Status | Notes |
 |---|---|---|
-| Natural-media editorial quality | BLOCKED | No authorized human-recorded corpus or human labels available |
+| Natural-media editorial quality | BLOCKED | No authorized human-recorded corpus or human labels available (`docs/natural-media-review.md`) |
 | Human review of generated reels | BLOCKED | Needs a human reviewer |
 | True active-speaker detection | UNAVAILABLE | Proxy only; ASD weights not installed |
 | Neural embedding inference | UNAVAILABLE | Registry exists; weights not installed |
 | Neural face detection (YuNet) | UNAVAILABLE | Haar detector works; YuNet weights not installed |
-| Live YouTube ingestion | UNAVAILABLE | Disabled; OS-level isolation not verified live |
-| Desktop distribution | PARTIAL | Tauri debug binary builds and renders Studio; no AppImage/Arch package; AAC plugin missing |
-| Additional runtime providers (Codex/AGY/OpenCode) | UNAVAILABLE | Intentionally disabled |
-| Live local LLM Director | PARTIAL | Ollama `qwen2.5:3b` reachable and provider status verified; its plan was rejected by validation on the fixture, deterministic fallback used |
+| Live YouTube ingestion | UNAVAILABLE | Disabled by default; OS-level isolation not verified live |
+| Desktop distribution | PARTIAL (experimental) | Tauri debug binary builds and idles at 0.46% CPU; no AppImage/Arch package; host missing `avdec_aac` (`gst-libav`) |
+| Additional runtime providers (Codex/AGY/OpenCode) | UNAVAILABLE | Intentionally disabled (`authorized=False`) |
+| Live local LLM Director | PASS (bounded, opt-in) | Ollama `qwen2.5:3b`: `compact_schema` **10/10 valid**, avg 6,646 ms (was 20,383 ms), 250 prompt tokens (was 1,221), 83 completion tokens (was 263). Baseline deterministic mode remains the supported default. |
+
+## Explicitly excluded from 0.9.0-alpha
+
+- Unverified live YouTube ingestion (disabled behind `--allow-remote`)
+- True neural active-speaker detection
+- Uninstalled neural models (YuNet, ONNX embeddings, ASD)
+- Unauthorized coding-agent runtime providers (`codex`, `agy`, `opencode`)
+- Desktop AppImage / Arch packages (desktop shell remains experimental; web Studio is the primary supported interface)
 
 ## Distribution artifacts (local build, 2026-12-22)
 
 | Artifact | Size | SHA-256 |
 |---|---:|---|
-| `reelforge-0.9.0a0-py3-none-any.whl` | 221.7 KB | `2fae7e7b75c26f963bb0d95f005c41d3882dc6806a227f504918add82015cfd3` |
-| `reelforge-0.9.0a0.tar.gz` | 276.8 KB | `0989a2c90abe6c6fb7b2b97434a3fde46fc8d1fdfce621c58ffe3f670ea16941` |
+| `reelforge-0.9.0a0-py3-none-any.whl` | 229,311 B | `5755ae1798759274abc9045a1b5bf3e13c6be9403cc382dca077d5ed05495f04` |
+| `reelforge-0.9.0a0.tar.gz` | 292,459 B | `b6f42a8a8c04b3a355ab9c9b03f1d8d532e5913043ea292046f7a8b5b371cb42` |
 
-These are local `uv build` outputs (not published). Linux desktop packages
-(AppImage, Arch `PKGBUILD`) were **not** produced or exercised. The wheel checksum is
-reproducible across rebuilds; the sdist checksum changes whenever documentation does.
+Both artifacts audited: 0 media files, 0 model weights, 0 secrets, 0 databases, 0 `node_modules` entries; SPA included (3 entries). Checksums also recorded in `evidence/phase10_1/SHA256SUMS.txt`.
 
 ## Verdict
 
-- Stable **v1.0.0: NO-GO** until natural-media quality, human review, the 60-minute soak
-  and desktop distribution are resolved.
-- **v0.9.0-alpha / v1.0.0-rc.1: GO** for a labelled pre-release after the owner reviews
-  `AUDIT.md` and approves publication. Nothing is pushed or published by this work.
+- Stable **v1.0.0: NO-GO** until natural-media editorial evaluation, genuine human review
+  and desktop distribution requirements are resolved.
+- Public **v0.9.0-alpha: GO** for a labelled pre-release (web Studio as primary supported
+  interface) after owner reviews `AUDIT.md` and approves publication. No tag, push or
+  public release has been created.

@@ -2,11 +2,11 @@
 
 import hashlib
 import json
-import shutil
 from pathlib import Path
 
 from .core import US, ForgeError
 from .process import run
+from .storage import snapshot
 
 FORMATS = "mov,matroska,webm,avi,wav,mp3,flac,ogg,mpeg,mpegts"
 
@@ -87,29 +87,27 @@ def ingest(
     original = Path(source).expanduser().resolve(strict=True)
     if not original.is_file() or original.stat().st_size > max_bytes:
         raise ForgeError("Source is not a regular file or exceeds size limit")
-    if shutil.disk_usage(directory).free < max(original.stat().st_size * 3, 512 * 1024**2):
-        raise ForgeError("Insufficient free storage")
     meta = probe(original, **kwargs)
     if meta["duration"] > max_duration * US:
         raise ForgeError("Source exceeds duration limit")
     destination = directory / "source.media"
     digest = hashlib.sha256()
-    size = 0
-    with original.open("rb") as src, destination.open("xb") as dst:
-        while block := src.read(1024**2):
-            size += len(block)
-            if size > max_bytes:
-                raise ForgeError("Source grew beyond size limit")
-            if kwargs.get("cancelled", lambda: False)():
-                from .core import Cancelled
+    snapshot(original, destination, max_bytes, kwargs.get("cancelled", lambda: False))
+    try:
+        with destination.open("rb") as src:
+            while block := src.read(1024**2):
+                if kwargs.get("cancelled", lambda: False)():
+                    from .core import Cancelled
 
-                raise Cancelled("Job cancelled")
-            digest.update(block)
-            dst.write(block)
-    # Probe persistent bytes again to detect changes during ingestion.
-    meta = probe(destination, **kwargs)
-    if meta["duration"] > max_duration * US:
-        raise ForgeError("Copied source exceeds duration limit")
+                    raise Cancelled("Job cancelled")
+                digest.update(block)
+        # Probe persistent bytes again to detect changes during ingestion.
+        meta = probe(destination, **kwargs)
+        if meta["duration"] > max_duration * US:
+            raise ForgeError("Copied source exceeds duration limit")
+    except BaseException:
+        destination.unlink(missing_ok=True)
+        raise
     return destination, digest.hexdigest(), meta
 
 

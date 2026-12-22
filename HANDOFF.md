@@ -1,79 +1,83 @@
-# ReelForge handoff — 2026-12-22 (Phase 10)
+# ReelForge handoff — 2026-12-22 (Phase 10.1 alpha closure)
 
 ## Current repository state
-Branch `master`. Git history now exists: `e0e011f` (verified Phases 0–9 baseline,
-70 tests) and `f3fe5bc` (Phase 10 hardening). Nothing pushed or published. `.venv`
-Python 3.12.14 with `dev`+`studio`+`cuda` extras; `uv.lock` pinned. Read `AGENTS.md`
-as canonical instructions and `AUDIT.md`/`RELEASE.md` for Phase 10 findings.
+Branch `master`, continuing from `0dad894` (Phase 10). Nothing pushed, tagged or
+published. `.venv` Python 3.12.14 with `dev`+`studio`+`cuda` extras; `uv.lock` pinned.
+Read `AGENTS.md` as canonical instructions and `AUDIT.md`/`RELEASE.md` for Phase 10.1
+findings.
 
-## Completed in Phase 10
-- **Independent audit** (`AUDIT.md`): packaging, concurrency, CSP, desktop shell,
-  supply chain and documentation defects confirmed and fixed; residual risks recorded.
-- **Repository hygiene**: `.gitignore` excludes media, weights, databases, `node_modules`
-  and Tauri build output; the built SPA stays tracked. No credentials were found.
-- **Packaging**: wheel `dist/reelforge-0.9.0a0-py3-none-any.whl` (221 KB, includes
-  `reelforge/studio_dist`), sdist 274 KB (was 450 MB).
-- **Clean install verified** in a fresh venv outside the checkout: CLI, doctor,
-  hardware, cache, Studio SPA, API auth, Range streaming and a real 2-reel generation.
-- **Security tests expanded**: CSP, query-token scope, Range 416, symlink escape,
-  invalid upload cleanup, invalid IDs, concurrent timeline edits.
-- **ASR precision evidence** (`scripts/evaluate_asr_precision.py`): float32 9.487 s /
-  1488 MiB, float16 7.274 s / 954 MiB, int8_float16 4.980 s / 1085 MiB; edit distance
-  vs float32 = 0 on the synthetic fixture. **No human reference transcript exists**, so
-  no genuine WER is claimed.
-- **Desktop shell**: Tauri v2 debug binary compiles (Rust 1.100.1, WebKitGTK 4.1), opens
-  the Studio SPA served by its own backend on a free loopback port, and cleans up the
-  backend on exit and after `SIGKILL`. H.264 playback verified in WebKitGTK; AAC audio
-  needs system GStreamer plugins that are not installed.
-- **Sustained workload**: 10.1-minute measured soak, 46 completed / 0 failed / 1
-  cancelled, peak RSS 693.9 MiB. **The 60-minute soak is still not run.**
-- **Long-form end-to-end**: 5/15/30/60-minute inputs all complete (58/117/166/308 s
-  pipeline, NVENC), ASR peak 1.28/1.80/2.54/4.20 GiB.
-- **Docs**: README rewritten; `CHANGELOG`, `CONTRIBUTING`, `THIRD_PARTY_NOTICES`,
-  `AUDIT`, `RELEASE`, installation, CLI, Studio, API, models, privacy, evaluation and
-  troubleshooting docs; CI and dependency-audit workflows added.
-- **Version**: `0.9.0-alpha` everywhere (`pyproject`, `__version__`, Studio/Tauri).
+## Completed in Phase 10.1
+- **Sustained 60-minute active endurance soak** (`scripts/soak_phase10_1.py --duration 3600`,
+  `evidence/phase10_1/soak_summary.json`): **3,610.01 s (60.17 min)**, **367 jobs**
+  (245 completed, 61 expected `provider_strict` failed, 61 expected cancelled, **0 unexpected**),
+  0 QA failures, **0 live children between jobs**. First 10m vs last 10m: RSS avg
+  427.7 → 434.0 MiB (peak 1,178.3 MiB), PSS avg 348.1 → 351.1 MiB (peak 1,067.7 MiB),
+  FDs max 60 → 61, VRAM avg 126 → 128 MiB (max 499 MiB, whole device), storage after
+  cleanup plateaued at 4.30 MiB.
+- **Storage scalability** (`src/reelforge/storage.py`, `cli.py`, `media.py`, `server/app.py`):
+  `REELFORGE_WORKSPACE` env default for `--root`, Studio `tempfile.tempdir` placed in
+  `<workspace>/tmp`, Linux `FICLONE` CoW snapshots (no hardlink of user media), 512 MiB
+  reserve checks, HTTP `507` on upload space failure, cleanup on `ENOSPC`/`EDQUOT`/cancel/
+  post-snapshot validation failure.
+- **Structured Director reliability** (`src/reelforge/director.py`, `context_pack.py`):
+  compact prompt preserving original `candidate_id` indices, schema-constrained
+  `candidate_id` and `evidence_segment_indices` enums, stricter `all(...)` segment-overlap
+  validation, aligned prompt without misleading `[0]` example, opt-in
+  `--director-correction` single bounded retry (split token/time budget, no unvalidated
+  echo). Live Ollama `qwen2.5:3b` (10 trials each): baseline 10/10 valid (20,383 ms,
+  1,221 prompt / 263 completion tokens) vs `compact_schema` **10/10 valid (6,646 ms,
+  250 prompt / 83 completion tokens; 3.07× faster, −79.5% prompt tokens)**.
+- **Pillow residual risk** (`CVE-2026-137940`): verified via `pip-audit` and PyPI
+  (`13.0.0` latest, no fix published). Vulnerability is in `PIL.ImageMath` (`DIV_I`/`MOD_I`
+  `INT32_MIN / -1` DoS); `test_no_pillow_image_math_attack_surface` enforces that
+  `src/reelforge` imports only `PIL.ImageFont`. Pinned `Pillow>=13.0,<14`.
+- **Desktop efficiency** (`studio/src/components/JobsView.tsx`): polling now runs only
+  when a job is `running` (`refetchIntervalInBackground: false`). Steady idle (20–89s)
+  dropped **5.25% → 0.46% CPU** (avg 483.9 MiB RSS, 261.6 MiB PSS, 0 leftover children).
+  `gst-inspect-1.0` confirmed `nvh264dec`/`vulkanh264dec` present, `avdec_aac` and
+  `avdec_h264` absent.
+- **Browser integration & clean install**: `scripts/browser_alpha.py` passed against
+  the wheel-installed Studio (0 errors, 0 idle `/jobs` requests, strict CSP header).
+- **Natural-media guide**: `docs/natural-media-review.md` ready; no rights-cleared
+  natural recordings are available yet (`evidence/corpus/` contains only 5 synthetic clips).
 
 ## Verification commands and latest results
 ```sh
-uv sync --extra dev --extra studio --extra cuda --locked
 .venv/bin/ruff check src tests scripts          # clean
-.venv/bin/ruff format --check src tests scripts # 68 files formatted
-.venv/bin/mypy src                             # clean, 40 modules
-.venv/bin/pytest -q                             # 72 passed
-uv build                                       # wheel + sdist
-(cd studio && npm run build)                    # production SPA
-(cd studio/src-tauri && cargo build)            # desktop debug binary
+.venv/bin/ruff format --check src tests scripts # 75 files formatted
+.venv/bin/mypy src                             # clean, 41 modules
+.venv/bin/pytest -q                             # see evidence/phase10_1/final-tests.txt
+uv build                                       # wheel + sdist (audited, clean)
+(cd studio && npm run build)                    # production SPA (2.56s)
+(cd studio/src-tauri && cargo check --locked)   # OK (0.65s)
 ```
-`npm audit --omit=dev`: 0 vulnerabilities. `pip-audit`: one Pillow advisory
-(`CVE-2026-137940`) has no fixed release; accepted and monitored.
+`npm audit --omit=dev`: 0 vulnerabilities. `pip-audit`: 1 unfixed Pillow advisory
+(`CVE-2026-137940`, mitigated via `ImageFont`-only import guard; `evidence/phase10_1/pip-audit.log`).
 
 ## Installation / launch
 ```sh
 # Source checkout
 uv sync --extra dev --extra studio --locked
-.venv/bin/reelforge studio --port 8765
+REELFORGE_WORKSPACE=/disk/path/reelforge .venv/bin/reelforge studio --port 8765
 
 # Built wheel
 uv venv /tmp/reelforge-env
 uv pip install --python /tmp/reelforge-env/bin/python 'dist/reelforge-0.9.0a0-py3-none-any.whl[studio]'
-/tmp/reelforge-env/bin/reelforge studio --port 8765
+REELFORGE_WORKSPACE=/disk/path/reelforge /tmp/reelforge-env/bin/reelforge studio --port 8765
 
-# Desktop shell (development)
-cd studio/src-tauri && cargo build && ./target/debug/reelforge-studio
+# Desktop shell (experimental)
+cd studio/src-tauri && cargo build && REELFORGE_WORKSPACE=/disk/path/reelforge ./target/debug/reelforge-studio
 ```
 
-## Remaining blockers
-- **Natural-media quality acceptance**: no authorized human-recorded footage or human
-  labels locally; needs user-supplied media and a human reviewer.
-- **60-minute soak**: only 10.1 minutes measured.
-- **Desktop distribution**: no AppImage/Arch package; AAC plugin missing; no window-state
-  or single-instance plugin.
+## Remaining blockers for stable v1.0.0
+- **Natural-media quality acceptance & human review**: blocked on rights-cleared
+  human-recorded footage and genuine human reviewer labels (`docs/natural-media-review.md`).
+- **Desktop distribution**: experimental; no AppImage/Arch package; AAC decoder plugin
+  missing on host; no window-state or single-instance plugin.
 - Optional YuNet/embedding/true-ASD weights uninstalled; live YouTube ingestion disabled;
   Codex/AGY/OpenCode runtime adapters remain disabled.
 
-## Next executable step
-Run the 60-minute soak (`scripts/soak_phase10.py --duration 3600`) on an idle machine,
-then obtain rights-cleared natural footage and a human review pass. Release verdict in
-`RELEASE.md`: **NO-GO for stable 1.0**, **GO for a labelled 0.9.0-alpha after owner
-approval**.
+## Verdict
+**GO for a labelled `0.9.0-alpha` pre-release** (after owner approval). **NO-GO for
+stable `v1.0.0`** until natural-media review and desktop distribution are complete.
+Do not tag, push or publish without explicit user approval.

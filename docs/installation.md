@@ -11,7 +11,8 @@ Install these yourself (ReelForge never changes system packages):
 - FFmpeg + FFprobe with libx264, AAC, libass, fontconfig
 - DejaVu Sans (or another caption font that covers your language)
 - Optional: NVIDIA driver + CUDA for GPU ASR, NVENC/NVDEC for hardware video
-- Optional desktop audio: GStreamer AAC/H.264 plugins (`gst-libav`, `gst-plugins-good/bad/ugly`)
+- Optional desktop audio: GStreamer AAC decoder (`gst-libav` for `avdec_aac`, plus
+  `gst-plugins-good/bad/ugly` as needed; verify with `gst-inspect-1.0 avdec_aac`)
 
 ## From the repository (recommended for development)
 

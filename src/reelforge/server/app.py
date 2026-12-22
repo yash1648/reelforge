@@ -41,6 +41,7 @@ from ..pipeline import execute, recover
 from ..providers import create_provider, list_provider_statuses
 from ..qa import QualityPolicy, run_full_qa
 from ..render import render
+from ..storage import require_space, snapshot
 from ..store import Store
 from ..vision import VisionPlan
 from .projects import ProjectStore
@@ -267,15 +268,20 @@ def create_app(
             raise HTTPException(status_code=404, detail=str(exc)) from exc
 
     # --- Source import & Range preview ---
-    def _ingest_managed_source(project_id: str, src_file: Path, orig_name: str) -> dict[str, Any]:
+    def _ingest_managed_source(
+        project_id: str, src_file: Path, orig_name: str, *, owned_upload: bool = False
+    ) -> dict[str, Any]:
         ext = Path(orig_name).suffix.lower()
         if ext not in ALLOWED_VIDEO_EXTS:
             raise HTTPException(status_code=400, detail=f"Unsupported video extension: {ext}")
         managed_name = f"{uuid.uuid4().hex}{ext}"
         dest = projects.sources_dir / managed_name
-        shutil.copyfile(src_file, dest)
-        os.chmod(dest, 0o600)
         try:
+            if owned_upload:
+                src_file.replace(dest)
+            else:
+                snapshot(src_file, dest, MAX_UPLOAD_BYTES)
+            os.chmod(dest, 0o600)
             size_bytes = dest.stat().st_size
             if size_bytes <= 0 or size_bytes > MAX_UPLOAD_BYTES:
                 raise ForgeError("Source size outside allowed bounds")
@@ -314,8 +320,11 @@ def create_app(
                     total += len(chunk)
                     if total > MAX_UPLOAD_BYTES:
                         raise HTTPException(status_code=413, detail="Upload exceeds 2 GiB limit")
+                    require_space(projects.sources_dir, len(chunk))
                     out.write(chunk)
-            return _ingest_managed_source(project_id, tmp, orig)
+            return _ingest_managed_source(project_id, tmp, orig, owned_upload=True)
+        except ForgeError as exc:
+            raise HTTPException(status_code=507, detail=str(exc)) from exc
         finally:
             tmp.unlink(missing_ok=True)
 

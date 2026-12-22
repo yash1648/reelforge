@@ -43,3 +43,10 @@ evidence/**/*.sqlite-*
 
 # Tauri generated schemas
 studio/src-tauri/gen/
+
+evidence/phase10_1/work/
+evidence/phase10_1/clean-work/
+evidence/phase10_1/desktop-work/
+evidence/phase10_1/clean-install/
+evidence/phase10_1/soak.json
+evidence/phase10_1/baseline_director.py

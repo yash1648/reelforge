@@ -1217,7 +1217,7 @@ requires-dist = [
     { name = "nvidia-cudnn-cu12", marker = "extra == 'cuda'", specifier = ">=9,<10" },
     { name = "onnxruntime", marker = "extra == 'embed'", specifier = ">=1.20" },
     { name = "opencv-python-headless", specifier = ">=4.10,<5" },
-    { name = "pillow", specifier = ">=11,<14" },
+    { name = "pillow", specifier = ">=13.0,<14" },
     { name = "psutil", specifier = ">=7,<8" },
     { name = "pydantic", marker = "extra == 'studio'", specifier = ">=2.10,<3" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8,<10" },

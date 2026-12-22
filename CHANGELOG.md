@@ -3,6 +3,30 @@
 All notable changes to ReelForge. Versions are local development checkpoints; nothing
 here has been published to a package index or a public release page.
 
+## [0.9.0-alpha] — 2026-12-22 (Phase 10.1 alpha closure)
+
+### Added
+- `src/reelforge/storage.py`: `REELFORGE_WORKSPACE` default for `--root`, Studio
+  `tempfile.tempdir` placed inside `<workspace>/tmp`, Linux `FICLONE` CoW snapshots with
+  512 MiB reserve checks, and cleanup on `ENOSPC`/`EDQUOT`/cancel.
+- Opt-in `--director-correction` (`director_correction` in Studio API) for a single
+  bounded corrective retry within the same token and timeout budget.
+- AST guard test (`test_no_pillow_image_math_attack_surface`) ensuring `src/reelforge`
+  imports only `PIL.ImageFont`, isolating `CVE-2026-137940` (`PIL.ImageMath`).
+- `docs/natural-media-review.md` import and human-review guide.
+- Phase 10.1 evidence: 60.17-min active soak (367 jobs, 0 unexpected), live Director
+  trials (10/10 valid, 3.07× faster), desktop idle profile (0.46% CPU), clean-install
+  browser integration pass, clean `pip-audit` log.
+
+### Fixed
+- Compact Director prompt/schema aligned with `candidate_id` and
+  `evidence_segment_indices` enums and stricter `all(...)` segment-overlap validation.
+- `media.ingest()` now removes partial destination files on post-snapshot validation
+  failure; Studio upload returns HTTP `507` on insufficient workspace storage.
+- `JobsView.tsx` now polls `/api/v1/jobs` only while a job is running and disables
+  background polling (desktop steady idle CPU 5.25% → 0.46%).
+- Package versions aligned to PEP 440 `0.9.0a0` / SemVer `0.9.0-alpha.0`.
+
 ## [0.9.0-alpha] — 2026-12-22 (Phase 10 release preparation)
 
 ### Added

@@ -1,0 +1,352 @@
+[
+  {
+    "variant": "baseline",
+    "trial": 0,
+    "valid": true,
+    "ids": [
+      0,
+      1
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 22319.08,
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 263
+      }
+    }
+  },
+  {
+    "variant": "baseline",
+    "trial": 1,
+    "valid": true,
+    "ids": [
+      0,
+      1
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 19168.15,
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 263
+      }
+    }
+  },
+  {
+    "variant": "baseline",
+    "trial": 2,
+    "valid": true,
+    "ids": [
+      0,
+      1
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 18968.9,
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 263
+      }
+    }
+  },
+  {
+    "variant": "baseline",
+    "trial": 3,
+    "valid": true,
+    "ids": [
+      0,
+      1
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 21671.75,
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 263
+      }
+    }
+  },
+  {
+    "variant": "baseline",
+    "trial": 4,
+    "valid": true,
+    "ids": [
+      0,
+      1
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 19419.81,
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 263
+      }
+    }
+  },
+  {
+    "variant": "baseline",
+    "trial": 5,
+    "valid": true,
+    "ids": [
+      0,
+      1
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 16761.65,
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 263
+      }
+    }
+  },
+  {
+    "variant": "baseline",
+    "trial": 6,
+    "valid": true,
+    "ids": [
+      0,
+      1
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 20577.92,
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 263
+      }
+    }
+  },
+  {
+    "variant": "baseline",
+    "trial": 7,
+    "valid": true,
+    "ids": [
+      0,
+      1
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 19778.42,
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 263
+      }
+    }
+  },
+  {
+    "variant": "baseline",
+    "trial": 8,
+    "valid": true,
+    "ids": [
+      0,
+      1
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 24316.5,
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 263
+      }
+    }
+  },
+  {
+    "variant": "baseline",
+    "trial": 9,
+    "valid": true,
+    "ids": [
+      0,
+      1
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 20844.06,
+      "usage": {
+        "prompt_tokens": 1221,
+        "completion_tokens": 263
+      }
+    }
+  },
+  {
+    "variant": "compact_schema",
+    "trial": 0,
+    "valid": true,
+    "ids": [
+      0
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 6060.444295999332,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 83
+      },
+      "attempts": 1,
+      "total_token_budget": 1024
+    }
+  },
+  {
+    "variant": "compact_schema",
+    "trial": 1,
+    "valid": true,
+    "ids": [
+      0
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 6540.702229001909,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 83
+      },
+      "attempts": 1,
+      "total_token_budget": 1024
+    }
+  },
+  {
+    "variant": "compact_schema",
+    "trial": 2,
+    "valid": true,
+    "ids": [
+      0
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 6535.782643000857,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 83
+      },
+      "attempts": 1,
+      "total_token_budget": 1024
+    }
+  },
+  {
+    "variant": "compact_schema",
+    "trial": 3,
+    "valid": true,
+    "ids": [
+      0
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 6433.595031998266,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 83
+      },
+      "attempts": 1,
+      "total_token_budget": 1024
+    }
+  },
+  {
+    "variant": "compact_schema",
+    "trial": 4,
+    "valid": true,
+    "ids": [
+      0
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 8245.08778100062,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 83
+      },
+      "attempts": 1,
+      "total_token_budget": 1024
+    }
+  },
+  {
+    "variant": "compact_schema",
+    "trial": 5,
+    "valid": true,
+    "ids": [
+      0
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 6702.839417001087,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 83
+      },
+      "attempts": 1,
+      "total_token_budget": 1024
+    }
+  },
+  {
+    "variant": "compact_schema",
+    "trial": 6,
+    "valid": true,
+    "ids": [
+      0
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 6431.601420998049,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 83
+      },
+      "attempts": 1,
+      "total_token_budget": 1024
+    }
+  },
+  {
+    "variant": "compact_schema",
+    "trial": 7,
+    "valid": true,
+    "ids": [
+      0
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 6692.021236998698,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 83
+      },
+      "attempts": 1,
+      "total_token_budget": 1024
+    }
+  },
+  {
+    "variant": "compact_schema",
+    "trial": 8,
+    "valid": true,
+    "ids": [
+      0
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 6404.837927999324,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 83
+      },
+      "attempts": 1,
+      "total_token_budget": 1024
+    }
+  },
+  {
+    "variant": "compact_schema",
+    "trial": 9,
+    "valid": true,
+    "ids": [
+      0
+    ],
+    "stats": {
+      "cached": false,
+      "latency_ms": 6415.062340001896,
+      "usage": {
+        "prompt_tokens": 250,
+        "completion_tokens": 83
+      },
+      "attempts": 1,
+      "total_token_budget": 1024
+    }
+  }
+]

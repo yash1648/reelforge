@@ -61,6 +61,7 @@ class JobCreateRequest(BaseModel):
     quality: Literal["fast", "balanced", "maximum"] = "balanced"
     fallback_policy: Literal["deterministic", "strict"] = "deterministic"
     no_director: bool = False
+    director_correction: bool = False
 
 
 class TimelineUpdateRequest(BaseModel):

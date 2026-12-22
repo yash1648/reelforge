@@ -1,0 +1,10 @@
+{
+  "id": "c8d4978cafae42abb2e009be2b938f07",
+  "state": "completed",
+  "stage": "complete",
+  "created": 1797945705.0488067,
+  "updated": 1797945745.3685262,
+  "cancel": 0,
+  "error": null,
+  "config": "{\"model\": \"/home/grim/Projects/reelforge/evidence/models/small.en\", \"device\": \"cuda\", \"transcript\": null, \"minimum\": 8.0, \"maximum\": 20.0, \"count\": 2, \"topic\": \"\", \"framing\": \"fit\", \"detector\": \"auto\", \"face_model\": null, \"caption_preset\": \"clean_minimal\", \"profile\": \"auto\", \"intensity\": \"balanced\", \"reduced_motion\": false, \"hook_title\": \"\", \"ranking_mode\": \"semantic\", \"embed_model\": null, \"encoder\": \"auto\", \"max_bytes\": 4294967296, \"max_duration\": 7200, \"memory_mb\": 6144, \"asr_timeout\": 3600, \"provider\": \"baseline\", \"provider_url\": null, \"provider_model\": \"\", \"api_key_env\": \"\", \"allow_remote_api\": false, \"quality\": \"balanced\", \"fallback_policy\": \"deterministic\", \"director_correction\": false, \"allow_remote\": false, \"source\": \"/home/grim/Projects/reelforge/evidence/fixture.mp4\", \"analyze\": false}"
+}

@@ -21,15 +21,22 @@
     - ASR precision measurements and long-form scalability (5–60 min).
     - 10.1-minute sustained soak; desktop Tauri binary built and rendered.
     - Release acceptance matrix and `0.9.0-alpha` versioning — `RELEASE.md`.
-    - **Still open**: full 60-minute soak, natural-media corpus, human review labels,
+    - **Phase 10.1 closure (2026-12-22)**: full 60.17-min active endurance soak (367 jobs,
+      0 unexpected, flat RSS/PSS/FDs/storage), `REELFORGE_WORKSPACE` + `FICLONE` CoW
+      storage checks + HTTP 507, compact schema-constrained Director (10/10 valid, 3.07×
+      faster, −79.5% prompt tokens), Pillow `CVE-2026-137940` reassessment + AST guard,
+      desktop idle CPU 5.25% → 0.46%, clean-install browser pass, and
+      `docs/natural-media-review.md`.
+    - **Still open for v1.0.0**: natural-media corpus, human review labels,
       AppImage/Arch packaging, AAC GStreamer plugins, optional model weights, verified
       YouTube ingestion behind OS isolation.
 
 ## Beyond Phase 10
 
-11. Acquire/import rights-cleared natural human-recorded long-form footage, run the
-    full 60-minute soak, gather genuine human review labels and calibrate QA
-    thresholds toward a stable `v1.0.0`.
-12. Re-evaluate coding-agent runtime adapters only if terms and tool-free isolation
+11. Acquire/import rights-cleared natural human-recorded long-form footage, gather
+    genuine human review labels and calibrate QA thresholds toward a stable `v1.0.0`.
+12. Complete desktop distribution (AAC playback guidance, packaging, window state /
+    single-instance) if desktop leaves experimental status.
+13. Re-evaluate coding-agent runtime adapters only if terms and tool-free isolation
     are cleared.
 

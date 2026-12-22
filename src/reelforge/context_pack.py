@@ -14,8 +14,8 @@ from .core import US, Clip, Transcript, write_json
 from .semantic import segment_sentences
 from .vision import VisionPlan
 
-PROMPT_VERSION = "director-prompt-v1"
-SCHEMA_VERSION = "director-schema-v1"
+PROMPT_VERSION = "director-prompt-v2"
+SCHEMA_VERSION = "director-schema-v2"
 
 
 @dataclass(frozen=True)
@@ -64,7 +64,7 @@ def build_intelligence_package(
 
         cand_items.append(
             {
-                "id": idx,
+                "candidate_id": idx,
                 "start_s": round(clip.start / US, 3),
                 "end_s": round(clip.end / US, 3),
                 "duration_s": round((clip.end - clip.start) / US, 3),

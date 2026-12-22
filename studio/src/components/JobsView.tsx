@@ -10,7 +10,7 @@ const STAGES = ["ingest", "transcribe", "discover", "render", "complete"];
 export function JobsView() {
   const qc = useQueryClient();
   const { selectedJobId, selectJob, setPage } = useStudioStore();
-  const jobs = useQuery({ queryKey: ["jobs"], queryFn: api.listJobs, refetchInterval: 4000 });
+  const jobs = useQuery({ queryKey: ["jobs"], queryFn: api.listJobs, refetchInterval: (query) => query.state.data?.some((j) => j.state === "running") ? 4000 : false, refetchIntervalInBackground: false });
   const [liveEvents, setLiveEvents] = useState<Array<{ state: string; stage: string; error: string | null }>>([]);
 
   const runningJob =

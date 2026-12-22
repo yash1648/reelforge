@@ -1,0 +1,3304 @@
+{
+  "samples": [
+    {
+      "second": 0,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 4767744,
+          "pss": 2153472,
+          "cpu": 0.01,
+          "fds": 4
+        }
+      ]
+    },
+    {
+      "second": 1,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 163479552,
+          "pss": 98278400,
+          "cpu": 0.75,
+          "fds": 26
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 41320448,
+          "pss": 17982464,
+          "cpu": 0.16999999999999998,
+          "fds": 12
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 12939264,
+          "pss": 5236736,
+          "cpu": 0.04,
+          "fds": 6
+        }
+      ]
+    },
+    {
+      "second": 2,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 195719168,
+          "pss": 100495360,
+          "cpu": 1.03,
+          "fds": 31
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 53784576,
+          "pss": 22458368,
+          "cpu": 0.22999999999999998,
+          "fds": 23
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 214253568,
+          "pss": 121229312,
+          "cpu": 0.66,
+          "fds": 30
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 76115968,
+          "pss": 52036608,
+          "cpu": 2.34,
+          "fds": 5
+        }
+      ]
+    },
+    {
+      "second": 3,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196333568,
+          "pss": 99971072,
+          "cpu": 1.09,
+          "fds": 32
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 58990592,
+          "pss": 25643008,
+          "cpu": 0.27,
+          "fds": 26
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 250609664,
+          "pss": 154420224,
+          "cpu": 1.08,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65873920,
+          "cpu": 2.87,
+          "fds": 19
+        }
+      ]
+    },
+    {
+      "second": 4,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196308992,
+          "pss": 97986560,
+          "cpu": 1.09,
+          "fds": 32
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 58236928,
+          "pss": 25141248,
+          "cpu": 0.29000000000000004,
+          "fds": 26
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 250814464,
+          "pss": 152677376,
+          "cpu": 1.11,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65874944,
+          "cpu": 2.88,
+          "fds": 19
+        }
+      ]
+    },
+    {
+      "second": 5,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196308992,
+          "pss": 97733632,
+          "cpu": 1.09,
+          "fds": 32
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 58232832,
+          "pss": 24906752,
+          "cpu": 0.29000000000000004,
+          "fds": 26
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 250814464,
+          "pss": 152422400,
+          "cpu": 1.11,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65873920,
+          "cpu": 2.88,
+          "fds": 19
+        }
+      ]
+    },
+    {
+      "second": 6,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196317184,
+          "pss": 98002944,
+          "cpu": 1.09,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 58232832,
+          "pss": 25137152,
+          "cpu": 0.29000000000000004,
+          "fds": 26
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 250814464,
+          "pss": 152670208,
+          "cpu": 1.11,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65925120,
+          "cpu": 2.88,
+          "fds": 19
+        }
+      ]
+    },
+    {
+      "second": 7,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196300800,
+          "pss": 97948672,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 58232832,
+          "pss": 25114624,
+          "cpu": 0.29000000000000004,
+          "fds": 26
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 250814464,
+          "pss": 152642560,
+          "cpu": 1.11,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65910784,
+          "cpu": 2.8899999999999997,
+          "fds": 19
+        }
+      ]
+    },
+    {
+      "second": 8,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196284416,
+          "pss": 97970176,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57806848,
+          "pss": 24710144,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 250814464,
+          "pss": 152664064,
+          "cpu": 1.11,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65910784,
+          "cpu": 2.8899999999999997,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 9,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196284416,
+          "pss": 97972224,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57729024,
+          "pss": 24634368,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 250814464,
+          "pss": 152673280,
+          "cpu": 1.11,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65875968,
+          "cpu": 2.9,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 10,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196009984,
+          "pss": 97565696,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57729024,
+          "pss": 24525824,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 250814464,
+          "pss": 152495104,
+          "cpu": 1.11,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65938432,
+          "cpu": 2.9,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 11,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196042752,
+          "pss": 97727488,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57729024,
+          "pss": 24632320,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 250814464,
+          "pss": 152671232,
+          "cpu": 1.11,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65376256,
+          "cpu": 2.9,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 12,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196042752,
+          "pss": 97727488,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57729024,
+          "pss": 24633344,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 250814464,
+          "pss": 152671232,
+          "cpu": 1.11,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65327104,
+          "cpu": 2.9,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 13,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196042752,
+          "pss": 97727488,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57729024,
+          "pss": 24633344,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 249982976,
+          "pss": 151775232,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65290240,
+          "cpu": 2.91,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 14,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196042752,
+          "pss": 97722368,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57729024,
+          "pss": 24632320,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 249982976,
+          "pss": 151770112,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65084416,
+          "cpu": 2.91,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 15,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196042752,
+          "pss": 97722368,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57729024,
+          "pss": 24632320,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 249982976,
+          "pss": 151766016,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65107968,
+          "cpu": 2.91,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 16,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196042752,
+          "pss": 95096832,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57729024,
+          "pss": 24474624,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 249982976,
+          "pss": 149067776,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65076224,
+          "cpu": 2.91,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 17,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196042752,
+          "pss": 95093760,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57729024,
+          "pss": 24474624,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 249982976,
+          "pss": 149066752,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65303552,
+          "cpu": 2.91,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 18,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196042752,
+          "pss": 94827520,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24261632,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 249982976,
+          "pss": 148806656,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65643520,
+          "cpu": 2.91,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 19,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196042752,
+          "pss": 94735360,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24261632,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 249982976,
+          "pss": 148737024,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65643520,
+          "cpu": 2.91,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 20,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196030464,
+          "pss": 94723072,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24261632,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 249982976,
+          "pss": 148737024,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65643520,
+          "cpu": 2.92,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 21,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196030464,
+          "pss": 94723072,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24261632,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 249982976,
+          "pss": 148737024,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65643520,
+          "cpu": 2.92,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 22,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196030464,
+          "pss": 97283072,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24476672,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 249806848,
+          "pss": 151102464,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65630208,
+          "cpu": 2.92,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 23,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196030464,
+          "pss": 94837760,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24263680,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 248619008,
+          "pss": 147474432,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65629184,
+          "cpu": 2.92,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 24,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196030464,
+          "pss": 97295360,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24487936,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 248619008,
+          "pss": 149914624,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65630208,
+          "cpu": 2.9299999999999997,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 25,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196030464,
+          "pss": 97283072,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24476672,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 248619008,
+          "pss": 149914624,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65630208,
+          "cpu": 2.9299999999999997,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 26,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196030464,
+          "pss": 95083520,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24476672,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 248619008,
+          "pss": 147706880,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65682432,
+          "cpu": 2.9299999999999997,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 27,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196030464,
+          "pss": 94851072,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24263680,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 248619008,
+          "pss": 147468288,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65603584,
+          "cpu": 2.94,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 28,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 196030464,
+          "pss": 94819328,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 57860096,
+          "pss": 24267776,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 248619008,
+          "pss": 147453952,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90857472,
+          "pss": 65604608,
+          "cpu": 2.94,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 29,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186392576,
+          "pss": 90098688,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 19859456,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211656704,
+          "pss": 115878912,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65533952,
+          "cpu": 2.94,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 30,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186392576,
+          "pss": 90098688,
+          "cpu": 1.1,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 19859456,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211656704,
+          "pss": 115878912,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65534976,
+          "cpu": 2.94,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 31,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186392576,
+          "pss": 90098688,
+          "cpu": 1.11,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 19859456,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211656704,
+          "pss": 115878912,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65534976,
+          "cpu": 2.96,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 32,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186429440,
+          "pss": 90481664,
+          "cpu": 1.11,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 20067328,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211644416,
+          "pss": 116182016,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65534976,
+          "cpu": 2.96,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 33,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186429440,
+          "pss": 90265600,
+          "cpu": 1.11,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 19859456,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211644416,
+          "pss": 115980288,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65303552,
+          "cpu": 2.96,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 34,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186429440,
+          "pss": 90475520,
+          "cpu": 1.11,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 20064256,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211644416,
+          "pss": 116178944,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65133568,
+          "cpu": 2.96,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 35,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186429440,
+          "pss": 90442752,
+          "cpu": 1.11,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 20030464,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211644416,
+          "pss": 116108288,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65130496,
+          "cpu": 2.9699999999999998,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 36,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186429440,
+          "pss": 88905728,
+          "cpu": 1.11,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 19888128,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211644416,
+          "pss": 114628608,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 69066752,
+          "cpu": 2.9699999999999998,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 37,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186429440,
+          "pss": 88904704,
+          "cpu": 1.11,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 19887104,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211644416,
+          "pss": 114628608,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65105920,
+          "cpu": 2.9699999999999998,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 38,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186429440,
+          "pss": 88802304,
+          "cpu": 1.11,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 19796992,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211644416,
+          "pss": 114530304,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65100800,
+          "cpu": 2.9699999999999998,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 39,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186413056,
+          "pss": 88541184,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48951296,
+          "pss": 19683328,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211632128,
+          "pss": 114300928,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65100800,
+          "cpu": 2.98,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 40,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186413056,
+          "pss": 88541184,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48885760,
+          "pss": 19650560,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211378176,
+          "pss": 116289536,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65100800,
+          "cpu": 2.98,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 41,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186413056,
+          "pss": 88542208,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48885760,
+          "pss": 19650560,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211378176,
+          "pss": 114130944,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65100800,
+          "cpu": 2.98,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 42,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186413056,
+          "pss": 88519680,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48885760,
+          "pss": 19650560,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211378176,
+          "pss": 116288512,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65100800,
+          "cpu": 2.98,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 43,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186413056,
+          "pss": 90741760,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48885760,
+          "pss": 19641344,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211378176,
+          "pss": 116288512,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65099776,
+          "cpu": 2.99,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 44,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 186413056,
+          "pss": 88539136,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 48885760,
+          "pss": 19648512,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 211357696,
+          "pss": 114064384,
+          "cpu": 1.1300000000000001,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65100800,
+          "cpu": 2.99,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 45,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78141440,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16057344,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 94694400,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65238016,
+          "cpu": 2.99,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 46,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78141440,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16057344,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 94694400,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65238016,
+          "cpu": 3.0,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 47,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78140416,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16057344,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 94693376,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65009664,
+          "cpu": 3.0,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 48,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78142464,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16057344,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 94695424,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65238016,
+          "cpu": 3.0,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 49,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78142464,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16057344,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 94695424,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65238016,
+          "cpu": 3.0,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 50,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78142464,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16057344,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 94695424,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65238016,
+          "cpu": 3.01,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 51,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78495744,
+          "cpu": 1.12,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16269312,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 95019008,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65239040,
+          "cpu": 3.01,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 52,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78277632,
+          "cpu": 1.13,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16050176,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 94810112,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65238016,
+          "cpu": 3.01,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 53,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78495744,
+          "cpu": 1.13,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16269312,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 95024128,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65238016,
+          "cpu": 3.01,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 54,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 80867328,
+          "cpu": 1.13,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16276480,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 97350656,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65106944,
+          "cpu": 3.0199999999999996,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 55,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78249984,
+          "cpu": 1.13,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16140288,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 94783488,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65058816,
+          "cpu": 3.0199999999999996,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 56,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 169132032,
+          "pss": 78152704,
+          "cpu": 1.13,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 39952384,
+          "pss": 16059392,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 184827904,
+          "pss": 94709760,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65058816,
+          "cpu": 3.0199999999999996,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 57,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 167149568,
+          "pss": 77437952,
+          "cpu": 1.13,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 38019072,
+          "pss": 15396864,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182849536,
+          "pss": 94027776,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 64958464,
+          "cpu": 3.0300000000000002,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 58,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 167149568,
+          "pss": 79664128,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 38019072,
+          "pss": 15412224,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182849536,
+          "pss": 96238592,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 64959488,
+          "cpu": 3.0300000000000002,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 59,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 167149568,
+          "pss": 80784384,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 38019072,
+          "pss": 15617024,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182849536,
+          "pss": 96584704,
+          "cpu": 1.15,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65069056,
+          "cpu": 3.0300000000000002,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 60,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 167149568,
+          "pss": 80038912,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 38019072,
+          "pss": 15628288,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182857728,
+          "pss": 98088960,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65053696,
+          "cpu": 3.04,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 61,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 167002112,
+          "pss": 78685184,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15558656,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182710272,
+          "pss": 95311872,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65052672,
+          "cpu": 3.05,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 62,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166932480,
+          "pss": 78661632,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15564800,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182710272,
+          "pss": 96594944,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65052672,
+          "cpu": 3.05,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 63,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166932480,
+          "pss": 79947776,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15567872,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182710272,
+          "pss": 96595968,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65053696,
+          "cpu": 3.05,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 64,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166932480,
+          "pss": 79947776,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15567872,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182710272,
+          "pss": 96594944,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65050624,
+          "cpu": 3.06,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 65,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166735872,
+          "pss": 79903744,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15567872,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182456320,
+          "pss": 96477184,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65050624,
+          "cpu": 3.06,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 66,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166670336,
+          "pss": 79890432,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15567872,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182390784,
+          "pss": 96462848,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65050624,
+          "cpu": 3.06,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 67,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166494208,
+          "pss": 79832064,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15567872,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96425984,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65046528,
+          "cpu": 3.07,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 68,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166494208,
+          "pss": 80211968,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15798272,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96765952,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65046528,
+          "cpu": 3.07,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 69,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166494208,
+          "pss": 79965184,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15566848,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96519168,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65045504,
+          "cpu": 3.07,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 70,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166494208,
+          "pss": 80211968,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15798272,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96766976,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65046528,
+          "cpu": 3.07,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 71,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166494208,
+          "pss": 80224256,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15801344,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96773120,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 69127168,
+          "cpu": 3.08,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 72,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166494208,
+          "pss": 80223232,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15800320,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96773120,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65205248,
+          "cpu": 3.08,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 73,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166494208,
+          "pss": 79821824,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15566848,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96425984,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65201152,
+          "cpu": 3.08,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 74,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166494208,
+          "pss": 79636480,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15420416,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96238592,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65200128,
+          "cpu": 3.08,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 75,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166494208,
+          "pss": 79821824,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15567872,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96415744,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 69141504,
+          "cpu": 3.09,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 76,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166498304,
+          "pss": 79823872,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15566848,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96414720,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65216512,
+          "cpu": 3.09,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 77,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166498304,
+          "pss": 79824896,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15566848,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96414720,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65212416,
+          "cpu": 3.09,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 78,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166498304,
+          "pss": 79825920,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15491072,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 96403456,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65191936,
+          "cpu": 3.09,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 79,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166498304,
+          "pss": 81847296,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15411200,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 98458624,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65191936,
+          "cpu": 3.1,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 80,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166498304,
+          "pss": 82010112,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15569920,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 98613248,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65192960,
+          "cpu": 3.1,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 81,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166498304,
+          "pss": 82021376,
+          "cpu": 1.1400000000000001,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15581184,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182296576,
+          "pss": 98614272,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65192960,
+          "cpu": 3.11,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 82,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166432768,
+          "pss": 79609856,
+          "cpu": 1.15,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15400960,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182185984,
+          "pss": 96205824,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65190912,
+          "cpu": 3.12,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 83,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 166432768,
+          "pss": 79597568,
+          "cpu": 1.15,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37871616,
+          "pss": 15424512,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 182185984,
+          "pss": 96196608,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65191936,
+          "cpu": 3.12,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 84,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 165728256,
+          "pss": 79308800,
+          "cpu": 1.15,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37863424,
+          "pss": 15421440,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 181846016,
+          "pss": 96078848,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65191936,
+          "cpu": 3.13,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 85,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 165728256,
+          "pss": 79308800,
+          "cpu": 1.15,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37863424,
+          "pss": 15421440,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 181846016,
+          "pss": 96078848,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65191936,
+          "cpu": 3.13,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 86,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 165728256,
+          "pss": 79313920,
+          "cpu": 1.15,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37863424,
+          "pss": 15421440,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 181846016,
+          "pss": 96082944,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65191936,
+          "cpu": 3.13,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 87,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 165728256,
+          "pss": 79387648,
+          "cpu": 1.15,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37863424,
+          "pss": 15416320,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 181846016,
+          "pss": 96133120,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65191936,
+          "cpu": 3.1399999999999997,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 88,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 165728256,
+          "pss": 79392768,
+          "cpu": 1.16,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37863424,
+          "pss": 15416320,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 181846016,
+          "pss": 96198656,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65191936,
+          "cpu": 3.1399999999999997,
+          "fds": 17
+        }
+      ]
+    },
+    {
+      "second": 89,
+      "processes": [
+        {
+          "pid": 315780,
+          "name": "reelforge-studio",
+          "rss": 165728256,
+          "pss": 79865856,
+          "cpu": 1.16,
+          "fds": 38
+        },
+        {
+          "pid": 315863,
+          "name": "WebKitNetworkProcess",
+          "rss": 37863424,
+          "pss": 15704064,
+          "cpu": 0.29000000000000004,
+          "fds": 25
+        },
+        {
+          "pid": 315908,
+          "name": "WebKitWebProcess",
+          "rss": 181846016,
+          "pss": 96610304,
+          "cpu": 1.17,
+          "fds": 31
+        },
+        {
+          "pid": 315909,
+          "name": "reelforge",
+          "rss": 90787840,
+          "pss": 65192960,
+          "cpu": 3.1399999999999997,
+          "fds": 17
+        }
+      ]
+    }
+  ],
+  "remaining": [],
+  "scope": "foreground idle desktop, warmup first 20s; other GPU workload concurrent"
+}

@@ -82,7 +82,9 @@ def doctor() -> dict:
 def main() -> None:
     os.umask(0o077)
     parser = argparse.ArgumentParser(prog="reelforge")
-    parser.add_argument("--root", type=Path, default=Path(".reelforge"))
+    parser.add_argument(
+        "--root", type=Path, default=Path(os.environ.get("REELFORGE_WORKSPACE", ".reelforge"))
+    )
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor")
     hw_cmd = commands.add_parser("hardware")
@@ -244,6 +246,11 @@ def main() -> None:
         cmd.add_argument("--allow-remote-api", action="store_true")
         cmd.add_argument("--quality", choices=["fast", "balanced", "maximum"], default=None)
         cmd.add_argument("--fallback-policy", choices=["deterministic", "strict"], default=None)
+        cmd.add_argument(
+            "--director-correction",
+            action="store_true",
+            help="Allow one corrective attempt within the same total time/token budget",
+        )
         cmd.add_argument("--no-director", action="store_true", help="Disable AI Director stage")
         cmd.add_argument(
             "--allow-remote",
@@ -271,6 +278,13 @@ def main() -> None:
         elif args.command == "studio":
             if args.host not in {"127.0.0.1", "localhost", "::1"}:
                 raise ForgeError("Studio API binds strictly to loopback hosts by default")
+            import tempfile
+
+            scratch = args.root.expanduser().resolve() / "tmp"
+            if scratch.is_symlink():
+                raise ForgeError("Workspace tmp directory must not be a symlink")
+            scratch.mkdir(parents=True, exist_ok=True, mode=0o700)
+            tempfile.tempdir = str(scratch)
             try:
                 import uvicorn
 
