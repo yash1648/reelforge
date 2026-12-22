@@ -1,0 +1,122 @@
+{
+  "models_root": "/home/grim/Projects/reelforge/evidence/models",
+  "models": [
+    {
+      "name": "small.en",
+      "category": "asr",
+      "interface_available": true,
+      "weights_installed": true,
+      "inference_verified": true,
+      "quality_validated": false,
+      "local_path": "/home/grim/Projects/reelforge/evidence/models/small.en",
+      "size_bytes": 486103258,
+      "license": "MIT",
+      "notes": "Systran/faster-whisper-small.en"
+    },
+    {
+      "name": "haar",
+      "category": "face_detector",
+      "interface_available": true,
+      "weights_installed": true,
+      "inference_verified": true,
+      "quality_validated": false,
+      "local_path": "bundled:opencv-python-headless",
+      "size_bytes": 0,
+      "license": "Apache-2.0 / BSD-3-Clause",
+      "notes": "Zero-download fallback; weaker on profile, occluded, and low-light faces."
+    },
+    {
+      "name": "yunet",
+      "category": "face_detector",
+      "interface_available": true,
+      "weights_installed": false,
+      "inference_verified": false,
+      "quality_validated": false,
+      "local_path": null,
+      "size_bytes": 0,
+      "license": "MIT",
+      "notes": "Preferred lightweight CPU detector for frontal/profile/small/low-light faces."
+    },
+    {
+      "name": "bge-small-en-v1.5",
+      "category": "embedding",
+      "interface_available": true,
+      "weights_installed": false,
+      "inference_verified": false,
+      "quality_validated": false,
+      "local_path": null,
+      "size_bytes": 0,
+      "license": "MIT",
+      "notes": "BAAI/bge-small-en-v1.5 (~33 MB int8)"
+    },
+    {
+      "name": "e5-small-v2",
+      "category": "embedding",
+      "interface_available": true,
+      "weights_installed": false,
+      "inference_verified": false,
+      "quality_validated": false,
+      "local_path": null,
+      "size_bytes": 0,
+      "license": "MIT",
+      "notes": "intfloat/e5-small-v2 (~33 MB int8)"
+    },
+    {
+      "name": "all-MiniLM-L6-v2",
+      "category": "embedding",
+      "interface_available": true,
+      "weights_installed": false,
+      "inference_verified": false,
+      "quality_validated": false,
+      "local_path": null,
+      "size_bytes": 0,
+      "license": "Apache-2.0",
+      "notes": "sentence-transformers/all-MiniLM-L6-v2 (~23 MB int8)"
+    },
+    {
+      "name": "talknet",
+      "category": "active_speaker",
+      "interface_available": true,
+      "weights_installed": false,
+      "inference_verified": false,
+      "quality_validated": false,
+      "local_path": null,
+      "size_bytes": 0,
+      "license": "MIT (code); pretrained weights terms require review before redistribution",
+      "notes": "requires_local_weights_and_torch"
+    },
+    {
+      "name": "lr-asd",
+      "category": "active_speaker",
+      "interface_available": true,
+      "weights_installed": false,
+      "inference_verified": false,
+      "quality_validated": false,
+      "local_path": null,
+      "size_bytes": 0,
+      "license": "MIT (code); pretrained weights terms require review before redistribution",
+      "notes": "requires_local_weights_and_onnx_or_torch"
+    }
+  ],
+  "ollama_recommended_4gb_vram": [
+    "qwen2.5:3b",
+    "llama3.2:3b",
+    "phi3.5:3.8b",
+    "gemma2:2b"
+  ],
+  "diarization_feasibility": {
+    "pyannote-audio": {
+      "license": "MIT (library); speaker-diarization-3.1 weights are gated on Hugging Face",
+      "vram_estimate_mib": 1200,
+      "feasibility_4gb_gpu": "feasible sequentially (after ASR unload), gated token required",
+      "status": "optional_deferred"
+    },
+    "sherpa-onnx": {
+      "license": "Apache-2.0",
+      "vram_estimate_mib": 0,
+      "feasibility_4gb_gpu": "CPU-friendly ONNX segmentation + embedding clustering",
+      "status": "recommended_local_candidate"
+    }
+  },
+  "policy": "No models are downloaded automatically at runtime."
+}
