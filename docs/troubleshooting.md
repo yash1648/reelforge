@@ -61,3 +61,11 @@ a free port automatically.
 ## A job was interrupted
 `reelforge recover JOB_ID` marks it interrupted after verifying no worker holds the lock;
 `reelforge restart JOB_ID` creates a new immutable job and reuses validated ASR cache.
+
+## YouTube download fails (`JS challenge solver unavailable`, `HTTP 403`, or `unavailable`)
+Run `reelforge doctor` and inspect `youtube_runtime`. YouTube extraction requires
+`yt-dlp` + `yt-dlp-ejs` (bundled via `yt-dlp[default]`) and an external JavaScript
+runtime (**Deno >= 2.3** or **Node.js >= 22** on `PATH`). Private, age-restricted,
+bot-checked, geo-blocked, or DRM videos are not bypassed; download or export your
+permitted footage locally and use Studio's **Local File** import instead. Expand
+**Diagnostic details** on the failed job in Studio for sanitized `yt-dlp` messages.

@@ -58,11 +58,17 @@ def doctor() -> dict:
                 "agy",
                 "opencode",
                 "ollama",
+                "yt-dlp",
+                "node",
+                "deno",
             ]
         },
         "encoders": {x: encoder_works(x) for x in ["libx264", "h264_nvenc"]},
         "vaapi_devices": [str(x) for x in Path("/dev/dri").glob("renderD*")],
     }
+    from .ingest_remote import check_youtube_runtime
+
+    result["youtube_runtime"] = check_youtube_runtime()
     for name, command in {
         "ffmpeg": ["ffmpeg", "-version"],
         "gpu": [

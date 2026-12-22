@@ -48,6 +48,7 @@ export interface JobSummary {
   config: Record<string, unknown>;
   reel_count?: number;
   job_qa_issues?: string[];
+  diagnostics?: { error: string; diagnostic: string } | null;
 }
 
 export interface QualityFinding {

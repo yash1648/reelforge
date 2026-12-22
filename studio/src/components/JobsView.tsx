@@ -117,7 +117,19 @@ export function JobsView() {
             })}
           </div>
           {runningJob.error && (
-            <p className="mt-3 text-xs text-red-400">Error: {runningJob.error}</p>
+            <div className="mt-3 space-y-2">
+              <p className="text-xs text-red-400">Error: {runningJob.error}</p>
+              {runningJob.diagnostics?.diagnostic && (
+                <details className="rounded-lg border border-[var(--rf-border)] bg-[var(--rf-elevated)] p-2.5 text-xs text-[var(--rf-muted)]">
+                  <summary className="cursor-pointer font-medium text-[var(--rf-text)]">
+                    Diagnostic details
+                  </summary>
+                  <pre className="mt-2 overflow-x-auto whitespace-pre-wrap font-mono text-[11px]">
+                    {runningJob.diagnostics.diagnostic}
+                  </pre>
+                </details>
+              )}
+            </div>
           )}
           {liveEvents.length > 0 && (
             <div className="tnum mt-3 space-y-1 rounded-lg bg-[var(--rf-elevated)] p-3 text-xs text-[var(--rf-muted)]">

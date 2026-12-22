@@ -625,6 +625,12 @@ def execute(store: Store, source: str, config: dict, analyze: bool = False) -> s
             store.update(ident, "cancelled", stage, "Cancellation requested")
         except Exception as exc:
             # Never persist external text, tracebacks, URLs, or secrets.
+            diag = getattr(exc, "diagnostic", "")
+            if diag:
+                write_json(
+                    directory / "ingest_diagnostics.json",
+                    {"error": str(exc), "diagnostic": diag},
+                )
             message = str(exc) if isinstance(exc, ForgeError) else type(exc).__name__
             store.update(ident, "failed", stage, message)
         finally:

@@ -3,7 +3,24 @@
 All notable changes to ReelForge. Versions are local development checkpoints; nothing
 here has been published to a package index or a public release page.
 
-## [0.9.1-alpha.0] — 2026-12-22 (local, unpublished)
+## [0.9.2-alpha.0] — 2026-12-22 (local, unpublished)
+
+### Added
+- Project-local `yt-dlp[default]>=2026.12` (including `yt-dlp-ejs==0.9.0`) in
+  `pyproject.toml` and `uv.lock`.
+- `reelforge doctor` now reports `youtube_runtime` (`yt-dlp` path/version,
+  `yt-dlp-ejs`, and detected Deno/Node.js runtime).
+- Explicit JS runtime wiring (`--js-runtimes deno:...` or `node:...` for Node >=22)
+  under `--no-config --no-config-locations` so YouTube EJS challenge solving works
+  reproducibly without reading global `/etc/yt-dlp.conf`.
+- Documented `--print after_move:filepath` post-merge file detection and `<=1080p`
+  preferred format selector.
+- Classified `RemoteIngestError` error reporting (`ingest_diagnostics.json`) with
+  sanitized diagnostic details expandable in Studio `JobsView`.
+- Targeted tests for JS runtime detection, error classification, diagnostic
+  sanitization, and Studio diagnostics exposure (`tests/test_youtube_studio.py`).
+
+## [0.9.1-alpha.0] — 2026-12-22 (GitHub pre-release)
 
 ### Added
 - Minimal YouTube URL-to-reels workflow in Studio (`ImportView` **YouTube URL** tab

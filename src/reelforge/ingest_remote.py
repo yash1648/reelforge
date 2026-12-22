@@ -2,12 +2,16 @@
 
 import asyncio
 import hashlib
+import importlib.metadata
+import importlib.util
 import ipaddress
 import json
 import os
 import re
 import shutil
 import socket
+import subprocess
+import sys
 import threading
 import time
 import uuid
@@ -19,6 +23,161 @@ from .core import US, Cancelled, ForgeError
 from .media import probe
 from .process import run
 from .storage import require_space
+
+
+class RemoteIngestError(ForgeError):
+    """Classified remote ingestion error carrying sanitized diagnostic lines."""
+
+    def __init__(self, message: str, diagnostic: str = "") -> None:
+        super().__init__(message)
+        self.diagnostic = diagnostic
+
+
+def find_ytdlp() -> str | None:
+    """Prefer the project venv yt-dlp executable, falling back to PATH."""
+    venv_bin = Path(sys.executable).parent / "yt-dlp"
+    if venv_bin.is_file() and os.access(venv_bin, os.X_OK):
+        return str(venv_bin)
+    return shutil.which("yt-dlp")
+
+
+def _parse_major_version(text: str) -> int | None:
+    match = re.search(r"(\d+)", text)
+    return int(match.group(1)) if match else None
+
+
+def detect_js_runtime() -> dict[str, object]:
+    """Detect a supported external JavaScript runtime (Deno >=2.3 or Node.js >=22)."""
+    for candidate in ("deno", "node"):
+        path = shutil.which(candidate)
+        if not path:
+            continue
+        try:
+            proc = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=5)
+            ver = (proc.stdout or proc.stderr).strip().splitlines()[0].strip()
+        except (OSError, subprocess.SubprocessError, IndexError):
+            ver = ""
+        major = _parse_major_version(ver)
+        supported = (candidate == "deno" and (major is None or major >= 2)) or (
+            candidate == "node" and major is not None and major >= 22
+        )
+        if supported:
+            return {"name": candidate, "path": path, "version": ver, "supported": True}
+    return {"name": None, "path": None, "version": None, "supported": False}
+
+
+def check_youtube_runtime() -> dict[str, object]:
+    """Return project yt-dlp, yt-dlp-ejs, and JS runtime readiness for diagnostics."""
+    ytdlp_path = find_ytdlp()
+    ytdlp_ver: str | None = None
+    if ytdlp_path:
+        try:
+            ytdlp_ver = run([ytdlp_path, "--version"], timeout=5).strip()
+        except ForgeError:
+            ytdlp_ver = None
+    ejs_spec = importlib.util.find_spec("yt_dlp_ejs")
+    ejs_ver: str | None = None
+    if ejs_spec is not None:
+        try:
+            ejs_ver = importlib.metadata.version("yt-dlp-ejs")
+        except importlib.metadata.PackageNotFoundError:
+            ejs_ver = "installed"
+    js = detect_js_runtime()
+    return {
+        "ytdlp_path": ytdlp_path,
+        "ytdlp_version": ytdlp_ver,
+        "yt_dlp_ejs": ejs_ver,
+        "js_runtime": js,
+    }
+
+
+def sanitize_diagnostic(raw: str, *, limit: int = 800) -> str:
+    """Strip URLs, tokens, cookies, and local paths from yt-dlp diagnostic output."""
+    kept: list[str] = []
+    for line in raw.splitlines():
+        s = re.sub(r"[\x00-\x1f\x7f]", " ", line).strip()
+        if not s or s.startswith("download:"):
+            continue
+        if re.match(r"^\d+\.\d+%\s", s):
+            continue
+        s = re.sub(r"https?://\S+", "[url]", s)
+        s = re.sub(r"/(?:tmp|home|var)/[^\s'\"]+", "[path]", s)
+        s = re.sub(r"(?i)(token|cookie|sig|key|signature)=[^\s&'\"]+", r"\1=[redacted]", s)
+        if s not in kept:
+            kept.append(s[:220])
+        if sum(len(x) + 1 for x in kept) >= limit:
+            break
+    return "\n".join(kept)[:limit]
+
+
+def classify_ytdlp_error(raw: str, exit_code: int, *, blocked: bool = False) -> tuple[str, str]:
+    """Map yt-dlp output to a concise user-facing error and sanitized diagnostics."""
+    diag = sanitize_diagnostic(raw)
+    low = raw.lower()
+    if blocked:
+        return ("Proxy rejected remote request: non-public or non-HTTPS egress blocked", diag)
+    if (
+        "no supported javascript runtime" in low
+        or "yt-dlp-ejs" in low
+        or "challenge solving failed" in low
+    ):
+        return (
+            "YouTube JS challenge solver unavailable (requires Deno >=2.3 or Node.js >=22 and yt-dlp-ejs)",
+            diag,
+        )
+    if "file is larger than max-filesize" in low:
+        return ("Downloaded media exceeds maximum size limit", diag)
+    if "no space left on device" in low or "enospc" in low:
+        return ("Insufficient workspace storage during download", diag)
+    if (
+        "sign in to confirm" in low
+        or "age-restricted" in low
+        or "members-only" in low
+        or "drm" in low
+    ):
+        return ("Video requires authentication, age verification, or is access-restricted", diag)
+    if "not available in your country" in low or ("geo" in low and "blocked" in low):
+        return ("Video is geo-restricted or blocked in this region", diag)
+    if (
+        "video unavailable" in low
+        or "this video is unavailable" in low
+        or "private video" in low
+        or "has been removed" in low
+        or "does not exist" in low
+    ):
+        return ("Video is unavailable, private, or removed", diag)
+    if "requested format is not available" in low or "only images are available" in low:
+        return ("No compatible video/audio formats available for this URL", diag)
+    if "does not pass filter" in low:
+        return ("Video is a live stream or exceeds duration limit", diag)
+    if "http error 403" in low:
+        return ("YouTube returned HTTP 403 Forbidden (access or stream challenge rejected)", diag)
+    if "http error 429" in low or "too many requests" in low:
+        return ("YouTube rate-limited requests (HTTP 429); try again later", diag)
+    if re.search(r"http error (404|5\d\d)", low):
+        return ("Remote server returned an HTTP error during download", diag)
+    if "timed out" in low or "timeout" in low:
+        return ("Download timed out waiting for remote server", diag)
+    if any(
+        k in low
+        for k in (
+            "name resolution",
+            "failed to resolve",
+            "connection refused",
+            "network is unreachable",
+            "dns",
+        )
+    ):
+        return ("Network or DNS failure while contacting YouTube", diag)
+    if any(k in low for k in ("merger", "postprocessing", "ffmpeg", "ffprobe")):
+        return ("FFmpeg failed while merging downloaded video and audio streams", diag)
+    if "unable to extract" in low or "extractorerror" in low:
+        return ("YouTube extractor failed to parse video metadata", diag)
+    err_lines = [ln for ln in diag.splitlines() if "error:" in ln.lower()]
+    tail = err_lines[-1] if err_lines else (diag.splitlines()[-1] if diag else "")
+    msg = f"yt-dlp failed (exit {exit_code})" + (f": {tail}" if tail else "")
+    return msg[:240], diag
+
 
 ALLOWED_HOSTS = frozenset({"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"})
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
@@ -259,8 +418,13 @@ def ingest_youtube(
 ) -> tuple[Path, str, dict]:
     """Download an authorized YouTube video via isolated yt-dlp + DNS-pinned public-IP proxy."""
     video_id, canonical_url = validate_youtube_url(url)
-    if shutil.which("yt-dlp") is None:
-        raise ForgeError("Missing executable: yt-dlp")
+    ytdlp_bin = find_ytdlp()
+    if ytdlp_bin is None:
+        raise RemoteIngestError("Missing executable: yt-dlp")
+    if shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None:
+        raise RemoteIngestError(
+            "Missing executable: ffmpeg/ffprobe required for merging and validation"
+        )
     require_space(directory, min(max_bytes, 512 * 1024**2))
 
     # Check safe download cache keyed by video_id if provided.
@@ -304,8 +468,11 @@ def ingest_youtube(
             if cleaned.startswith("download:"):
                 on_progress("download " + cleaned.removeprefix("download:").strip())
 
+    js_rt = detect_js_runtime()
     proxy = PublicIPProxy(max_bytes=max_bytes * 2)
     port = proxy.start()
+    error_sink: list[str] = []
+    yt_stdout = ""
     try:
         if on_progress is not None:
             on_progress("download starting")
@@ -321,7 +488,7 @@ def ingest_youtube(
             "ALL_PROXY": proxy_url,
         }
         cmd = [
-            "yt-dlp",
+            ytdlp_bin,
             "--no-config",
             "--no-config-locations",
             "--no-cache-dir",
@@ -342,24 +509,48 @@ def ingest_youtube(
             "--match-filter",
             f"!is_live & duration <= {int(max_duration)}",
             "--format",
-            "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b",
+            "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[height<=1080]+ba/b[height<=1080][ext=mp4]/b[ext=mp4]/bv*+ba/b",
             "--merge-output-format",
             "mp4",
             "--restrict-filenames",
             "--write-info-json",
+            "--print",
+            "after_move:filepath",
             "--newline",
             "--progress",
             "--progress-template",
             "download:%(progress._percent_str)s %(progress._speed_str)s ETA %(progress._eta_str)s",
-            "--no-warnings",
             "--paths",
             str(dl_dir),
             "-o",
             "%(id)s.%(ext)s",
-            "--",
-            canonical_url,
         ]
-        run(cmd, env=clean_env, timeout=timeout, on_progress=_report, **kwargs)
+        if js_rt["supported"] and js_rt["name"] and js_rt["path"]:
+            cmd += ["--js-runtimes", f"{js_rt['name']}:{js_rt['path']}"]
+        cmd += ["--", canonical_url]
+        try:
+            yt_stdout = run(
+                cmd,
+                env=clean_env,
+                timeout=timeout,
+                on_progress=_report,
+                error_sink=error_sink,
+                **kwargs,
+            )
+        except Cancelled:
+            raise
+        except ForgeError as exc:
+            if "Process timeout" in str(exc):
+                raise RemoteIngestError("Download timed out waiting for remote server") from exc
+            if "Process memory limit exceeded" in str(exc):
+                raise RemoteIngestError("yt-dlp exceeded process memory limit") from exc
+            if "Process log limit exceeded" in str(exc):
+                raise RemoteIngestError("yt-dlp exceeded log output limit") from exc
+            exit_m = re.search(r"exit (\d+)", str(exc))
+            code = int(exit_m.group(1)) if exit_m else 1
+            raw_out = "\n".join(error_sink)
+            msg, diag = classify_ytdlp_error(raw_out, code, blocked=bool(proxy.blocked_requests))
+            raise RemoteIngestError(msg, diag) from exc
     except BaseException:
         shutil.rmtree(dl_dir, ignore_errors=True)
         raise
@@ -369,22 +560,50 @@ def ingest_youtube(
 
     if proxy.blocked_requests:
         shutil.rmtree(dl_dir, ignore_errors=True)
-        raise ForgeError("Remote download attempted blocked non-public or non-HTTPS egress")
+        raise RemoteIngestError(
+            "Remote download attempted blocked non-public or non-HTTPS egress",
+            "; ".join(proxy.blocked_requests[:5]),
+        )
 
-    # Locate downloaded media file (ignore .info.json, reject symlinks).
-    media_files = [
-        p
-        for p in dl_dir.iterdir()
-        if p.is_file() and not p.is_symlink() and not p.name.endswith(".info.json")
-    ]
-    if len(media_files) != 1:
+    # Prefer documented yt-dlp post-merge filepath (`--print after_move:filepath`).
+    downloaded: Path | None = None
+    dl_root = dl_dir.resolve()
+    for line in reversed(yt_stdout.splitlines()):
+        cand_str = line.strip()
+        if not cand_str or cand_str.startswith("download:"):
+            continue
+        cand = Path(cand_str)
+        if not cand.is_symlink() and cand.is_file() and cand.resolve().parent == dl_root:
+            downloaded = cand
+            break
+
+    if downloaded is None:
+        media_files = [
+            p
+            for p in dl_dir.iterdir()
+            if p.is_file()
+            and not p.is_symlink()
+            and not p.name.endswith((".info.json", ".part", ".ytdl"))
+        ]
+        if len(media_files) == 1:
+            downloaded = media_files[0]
+
+    if downloaded is None:
+        has_part = any(p.name.endswith(".part") for p in dl_dir.iterdir())
         shutil.rmtree(dl_dir, ignore_errors=True)
-        raise ForgeError("YouTube download produced no valid single media file")
+        if has_part:
+            raise RemoteIngestError(
+                "Download incomplete or aborted (file size limit or interrupted stream)",
+                sanitize_diagnostic(yt_stdout),
+            )
+        raise RemoteIngestError(
+            "Video did not produce a valid media file (live stream, duration filter, or size limit)",
+            sanitize_diagnostic(yt_stdout),
+        )
 
-    downloaded = media_files[0]
     if downloaded.stat().st_size > max_bytes:
         shutil.rmtree(dl_dir, ignore_errors=True)
-        raise ForgeError("Downloaded media exceeds size limit")
+        raise RemoteIngestError("Downloaded media exceeds size limit")
 
     # Parse provenance safely if present.
     provenance: dict[str, object] = {

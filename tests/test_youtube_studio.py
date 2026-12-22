@@ -112,3 +112,94 @@ def test_ingest_youtube_insufficient_space_error(tmp_path, monkeypatch):
             max_bytes=10 * 1024 * 1024,
             max_duration=120,
         )
+
+
+def test_classify_ytdlp_error_and_sanitize_diagnostic():
+    samples = [
+        (
+            "WARNING: [youtube] No supported JavaScript runtime could be found",
+            False,
+            "JS challenge",
+        ),
+        ("ERROR: [youtube] aaaaaaaaaaa: This video is unavailable", False, "unavailable"),
+        ("ERROR: Sign in to confirm you’re not a bot", False, "authentication"),
+        ("ERROR: Requested format is not available", False, "No compatible"),
+        ("ERROR: HTTP Error 403: Forbidden", False, "403 Forbidden"),
+        ("ERROR: File is larger than max-filesize", False, "size limit"),
+        ("ERROR: Merger failed during ffmpeg postprocessing", False, "FFmpeg failed"),
+        ("anything", True, "Proxy rejected"),
+    ]
+    for raw, blocked, expected in samples:
+        msg, _ = ingest_remote.classify_ytdlp_error(raw, 1, blocked=blocked)
+        assert expected.lower() in msg.lower(), (raw, msg)
+
+    sanitized = ingest_remote.sanitize_diagnostic(
+        "ERROR: failed fetching https://secret.example/watch?token=abc123&sig=xyz in /tmp/work/dir"
+    )
+    assert "secret.example" not in sanitized
+    assert "abc123" not in sanitized
+    assert "xyz" not in sanitized
+    assert "[url]" in sanitized and "[path]" in sanitized
+
+
+def test_detect_js_runtime_and_node_flag(tmp_path, monkeypatch):
+    monkeypatch.setattr(ingest_remote, "find_ytdlp", lambda: "/venv/bin/yt-dlp")
+    monkeypatch.setattr(
+        ingest_remote.shutil,
+        "which",
+        lambda n: (
+            "/usr/bin/node"
+            if n == "node"
+            else ("/usr/bin/ffmpeg" if n in {"ffmpeg", "ffprobe"} else None)
+        ),
+    )
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(
+        ingest_remote.subprocess,
+        "run",
+        lambda *a, **kw: SimpleNamespace(stdout="v24.24.0\n", stderr=""),
+    )
+    rt = ingest_remote.detect_js_runtime()
+    assert rt == {"name": "node", "path": "/usr/bin/node", "version": "v24.24.0", "supported": True}
+
+    seen_cmd: list[list[str]] = []
+
+    def fake_run(cmd, env=None, timeout=None, on_progress=None, error_sink=None, **kwargs):
+        seen_cmd.append(cmd)
+        if error_sink is not None:
+            error_sink.append("ERROR: [youtube] aaaaaaaaaaa: This video is unavailable")
+        raise ForgeError("yt-dlp failed (exit 1)")
+
+    monkeypatch.setattr(ingest_remote, "run", fake_run)
+    with pytest.raises(ingest_remote.RemoteIngestError, match="unavailable"):
+        ingest_remote.ingest_youtube(
+            "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+            tmp_path,
+            max_bytes=10 * 1024 * 1024,
+            max_duration=120,
+        )
+    assert "--js-runtimes" in seen_cmd[0]
+    idx = seen_cmd[0].index("--js-runtimes")
+    assert seen_cmd[0][idx + 1] == "node:/usr/bin/node"
+    assert "--print" in seen_cmd[0] and "after_move:filepath" in seen_cmd[0]
+
+
+def test_studio_exposes_sanitized_ingest_diagnostics(tmp_path):
+    from reelforge.core import write_json
+    from reelforge.store import Store
+
+    client, headers = _client(tmp_path)
+    store = Store(tmp_path / "root")
+    ident = store.create({"source": "remote"})
+    write_json(
+        store.path(ident) / "ingest_diagnostics.json",
+        {
+            "error": "Video is unavailable, private, or removed",
+            "diagnostic": "ERROR: [youtube] [url] unavailable",
+        },
+    )
+    store.update(ident, "failed", "ingest", "Video is unavailable, private, or removed")
+    r = client.get(f"/api/v1/jobs/{ident}", headers=headers)
+    assert r.status_code == 200
+    assert r.json()["diagnostics"]["diagnostic"] == "ERROR: [youtube] [url] unavailable"

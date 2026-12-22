@@ -410,6 +410,7 @@ def create_app(
                     "job_qa_issues": manifest.get("job_qa_issues", [])
                     if isinstance(manifest, dict)
                     else [],
+                    "diagnostics": _read_json_if(jdir / "ingest_diagnostics.json"),
                 }
             )
         return out
@@ -493,6 +494,7 @@ def create_app(
             "manifest": _read_json_if(jdir / "manifest.json"),
             "metrics": _read_json_if(jdir / "metrics.json"),
             "review_queue": _read_json_if(jdir / "review_queue.json"),
+            "diagnostics": _read_json_if(jdir / "ingest_diagnostics.json"),
         }
 
     @app.post("/api/v1/jobs/{job_id}/cancel", dependencies=[Depends(auth_dep)])

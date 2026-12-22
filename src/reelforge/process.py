@@ -26,6 +26,7 @@ def run(
     memory_mb: int = 6144,
     output_limit: int = 8_000_000,
     on_progress: Callable[[str], None] | None = None,
+    error_sink: list[str] | None = None,
 ) -> str:
     parent = os.getpid()
 
@@ -95,6 +96,9 @@ def run(
             err.seek(0)
             errors = err.read(output_limit).decode(errors="replace")
             if proc.returncode:
+                if error_sink is not None:
+                    error_sink.append(result)
+                    error_sink.append(errors)
                 # Do not persist command arguments, URLs, credentials or stderr.
                 raise ForgeError(f"{Path(args[0]).name} failed (exit {proc.returncode})")
             if "Glyph 0x" in errors and "not found" in errors:

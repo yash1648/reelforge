@@ -9,7 +9,7 @@ ReelForge transcribes, ranks and cuts complete thoughts out of long recordings, 
 them to 9:16, captions them, renders them, inspects the result and repairs bounded defects
 — on your machine, without a paid API in the default path.
 
-**Status: `0.9.1-alpha.0` (early-access local-first pre-release).** Core local
+**Status: `0.9.2-alpha.0` (local pre-release preparation).** Core local
 generation, opt-in Studio YouTube URL-to-reels import, the web Studio (primary
 supported interface) and an experimental Tauri v2 desktop shell are implemented and
 locally verified, including a 60.17-minute sustained workload soak (367 jobs, 0
@@ -107,7 +107,7 @@ From a built wheel (Studio assets are included):
 ```sh
 uv build
 uv venv /tmp/reelforge-env
-uv pip install --python /tmp/reelforge-env/bin/python 'dist/reelforge-0.9.1a0-py3-none-any.whl[studio]'
+uv pip install --python /tmp/reelforge-env/bin/python 'dist/reelforge-0.9.2a0-py3-none-any.whl[studio]'
 /tmp/reelforge-env/bin/reelforge doctor
 ```
 
@@ -221,7 +221,7 @@ Benchmarks are hardware-specific and predominantly synthetic. Details and method
 ## Release readiness
 
 See [RELEASE.md](RELEASE.md) for the acceptance matrix and [AUDIT.md](AUDIT.md) for the
-independent audit. Version: **`0.9.1-alpha.0`** (`0.9.1a0` PEP 440); release verdict:
+independent audit. Version: **`0.9.2-alpha.0`** (`0.9.2a0` PEP 440); release verdict:
 **NO-GO for stable `v1.0.0`**, **GO for a labelled public alpha pre-release**.
 
 ## Roadmap
