@@ -1,0 +1,25 @@
+{
+  "source_sha256": "5e2545ad09d4f7fb79073a1d744052bdce8d0dc7c3689ce27e5d8d9f5439b749",
+  "source_duration": 14700000,
+  "clips": [
+    {
+      "start": 0,
+      "end": 9933333,
+      "score": 4.4624,
+      "reasons": [
+        "semantic completeness",
+        "hook 1.00",
+        "payoff 0.40",
+        "topic coherence 0.73",
+        "info density 0.95"
+      ],
+      "text": "Why does voice activity detection matter when background noise is present? Noise can confuse naive silence detectors into thinking someone is speaking continuously."
+    }
+  ],
+  "framing": "smart",
+  "caption_preset": "podcast_highlight",
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

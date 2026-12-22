@@ -1,0 +1,222 @@
+{
+  "src_width": 1280,
+  "src_height": 720,
+  "crop_width": 404,
+  "crop_height": 720,
+  "layout": "dynamic_crop",
+  "keyframes": [
+    {
+      "time_s": 0.0,
+      "x": 78,
+      "layout": "crop"
+    },
+    {
+      "time_s": 0.8,
+      "x": 94,
+      "layout": "crop"
+    },
+    {
+      "time_s": 1.0,
+      "x": 110,
+      "layout": "crop"
+    },
+    {
+      "time_s": 1.2,
+      "x": 126,
+      "layout": "crop"
+    },
+    {
+      "time_s": 1.4,
+      "x": 142,
+      "layout": "crop"
+    },
+    {
+      "time_s": 1.6,
+      "x": 158,
+      "layout": "crop"
+    },
+    {
+      "time_s": 1.8,
+      "x": 174,
+      "layout": "crop"
+    },
+    {
+      "time_s": 2.0,
+      "x": 192,
+      "layout": "crop"
+    },
+    {
+      "time_s": 2.2,
+      "x": 208,
+      "layout": "crop"
+    },
+    {
+      "time_s": 2.4,
+      "x": 226,
+      "layout": "crop"
+    },
+    {
+      "time_s": 2.6,
+      "x": 242,
+      "layout": "crop"
+    },
+    {
+      "time_s": 2.8,
+      "x": 260,
+      "layout": "crop"
+    },
+    {
+      "time_s": 3.0,
+      "x": 276,
+      "layout": "crop"
+    },
+    {
+      "time_s": 3.2,
+      "x": 294,
+      "layout": "crop"
+    },
+    {
+      "time_s": 3.4,
+      "x": 310,
+      "layout": "crop"
+    },
+    {
+      "time_s": 3.6,
+      "x": 328,
+      "layout": "crop"
+    },
+    {
+      "time_s": 3.8,
+      "x": 344,
+      "layout": "crop"
+    },
+    {
+      "time_s": 4.0,
+      "x": 362,
+      "layout": "crop"
+    },
+    {
+      "time_s": 4.2,
+      "x": 378,
+      "layout": "crop"
+    },
+    {
+      "time_s": 4.4,
+      "x": 394,
+      "layout": "crop"
+    },
+    {
+      "time_s": 4.6,
+      "x": 412,
+      "layout": "crop"
+    },
+    {
+      "time_s": 4.8,
+      "x": 428,
+      "layout": "crop"
+    },
+    {
+      "time_s": 5.0,
+      "x": 446,
+      "layout": "crop"
+    },
+    {
+      "time_s": 5.2,
+      "x": 462,
+      "layout": "crop"
+    },
+    {
+      "time_s": 5.4,
+      "x": 480,
+      "layout": "crop"
+    },
+    {
+      "time_s": 5.6,
+      "x": 496,
+      "layout": "crop"
+    },
+    {
+      "time_s": 5.8,
+      "x": 514,
+      "layout": "crop"
+    },
+    {
+      "time_s": 6.0,
+      "x": 530,
+      "layout": "crop"
+    },
+    {
+      "time_s": 6.2,
+      "x": 548,
+      "layout": "crop"
+    },
+    {
+      "time_s": 6.4,
+      "x": 564,
+      "layout": "crop"
+    },
+    {
+      "time_s": 6.6,
+      "x": 582,
+      "layout": "crop"
+    },
+    {
+      "time_s": 6.8,
+      "x": 598,
+      "layout": "crop"
+    },
+    {
+      "time_s": 7.0,
+      "x": 614,
+      "layout": "crop"
+    },
+    {
+      "time_s": 7.2,
+      "x": 632,
+      "layout": "crop"
+    },
+    {
+      "time_s": 7.4,
+      "x": 648,
+      "layout": "crop"
+    },
+    {
+      "time_s": 7.6,
+      "x": 664,
+      "layout": "crop"
+    },
+    {
+      "time_s": 7.8,
+      "x": 682,
+      "layout": "crop"
+    },
+    {
+      "time_s": 8.0,
+      "x": 698,
+      "layout": "crop"
+    },
+    {
+      "time_s": 8.2,
+      "x": 716,
+      "layout": "crop"
+    },
+    {
+      "time_s": 8.4,
+      "x": 732,
+      "layout": "crop"
+    },
+    {
+      "time_s": 8.6,
+      "x": 716,
+      "layout": "crop"
+    }
+  ],
+  "scene_cuts_s": [
+    8.6
+  ],
+  "tracks_observed": 2,
+  "no_face_samples": 0,
+  "total_samples": 63,
+  "multi_face_wide_samples": 0,
+  "note": "Primary subject uses persistence/size/centrality; not audio-visual active-speaker"
+}

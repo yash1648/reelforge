@@ -1,0 +1,170 @@
+{
+  "source_duration_s": 36.688,
+  "source_width": 1280,
+  "source_height": 720,
+  "language": "en",
+  "topic": "",
+  "candidates": [
+    {
+      "id": 0,
+      "start_s": 3.4,
+      "end_s": 17.6,
+      "duration_s": 14.2,
+      "baseline_score": 4.9815,
+      "reasons": [
+        "embedder:tfidf-lsa-v1",
+        "hook:question 0.65",
+        "completeness 1.00",
+        "payoff 1.00",
+        "topic coherence 0.41",
+        "info density 0.95",
+        "narrative:question_answer,claim_explanation"
+      ],
+      "text": "Why do short tutorials work best when they focus on one clear problem? Because viewers decide within three seconds whether your explanation is worth their time. Start with the exact outcome, remove unnecessary setup, and show the result clearly.",
+      "context_before": "And before we start, let me check the microphone level.",
+      "context_after": "Why do short tutorials work best",
+      "evidence_segment_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": 1,
+      "start_s": 19.533,
+      "end_s": 26.333,
+      "duration_s": 6.8,
+      "baseline_score": 4.814,
+      "reasons": [
+        "embedder:tfidf-lsa-v1",
+        "hook:question 1.00",
+        "completeness 1.00",
+        "payoff 0.60",
+        "topic coherence 0.58",
+        "info density 0.96",
+        "narrative:question_answer,claim_explanation",
+        "penalty:mid_sentence_start"
+      ],
+      "text": "when they stay focused on a single problem? Because viewers decide quickly whether an explanation respects their time.",
+      "context_before": "and show the result clearly.",
+      "context_after": "Finally, how can you verify",
+      "evidence_segment_indices": [
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "segments_summary": [
+    {
+      "idx": 0,
+      "start_s": 0.0,
+      "end_s": 3.28,
+      "text": "And before we start, let me check the microphone level."
+    },
+    {
+      "idx": 1,
+      "start_s": 3.54,
+      "end_s": 5.18,
+      "text": "Why do short tutorials work best"
+    },
+    {
+      "idx": 2,
+      "start_s": 5.18,
+      "end_s": 7.28,
+      "text": "when they focus on one clear problem?"
+    },
+    {
+      "idx": 3,
+      "start_s": 7.5,
+      "end_s": 9.64,
+      "text": "Because viewers decide within three seconds"
+    },
+    {
+      "idx": 4,
+      "start_s": 9.64,
+      "end_s": 11.86,
+      "text": "whether your explanation is worth their time."
+    },
+    {
+      "idx": 5,
+      "start_s": 12.18,
+      "end_s": 15.74,
+      "text": "Start with the exact outcome, remove unnecessary setup,"
+    },
+    {
+      "idx": 6,
+      "start_s": 16.04,
+      "end_s": 17.4,
+      "text": "and show the result clearly."
+    },
+    {
+      "idx": 7,
+      "start_s": 17.68,
+      "end_s": 19.68,
+      "text": "Why do short tutorials work best"
+    },
+    {
+      "idx": 8,
+      "start_s": 19.68,
+      "end_s": 22.0,
+      "text": "when they stay focused on a single problem?"
+    },
+    {
+      "idx": 9,
+      "start_s": 22.22,
+      "end_s": 23.8,
+      "text": "Because viewers decide quickly"
+    },
+    {
+      "idx": 10,
+      "start_s": 23.8,
+      "end_s": 26.14,
+      "text": "whether an explanation respects their time."
+    },
+    {
+      "idx": 11,
+      "start_s": 26.4,
+      "end_s": 28.08,
+      "text": "Finally, how can you verify"
+    },
+    {
+      "idx": 12,
+      "start_s": 28.08,
+      "end_s": 33.46,
+      "text": "that your edit actually communicates clearly, watch the final export without sound and check"
+    },
+    {
+      "idx": 13,
+      "start_s": 33.46,
+      "end_s": 36.32,
+      "text": "that every caption is readable and complete."
+    }
+  ],
+  "vision_summaries": [
+    {
+      "candidate_id": 0,
+      "recommended_layout": "dynamic_crop",
+      "scene_cuts_s": [],
+      "tracks_observed": 1,
+      "no_face_ratio": 0.0,
+      "wide_multi_face_ratio": 0.0
+    },
+    {
+      "candidate_id": 1,
+      "recommended_layout": "dynamic_crop",
+      "scene_cuts_s": [],
+      "tracks_observed": 1,
+      "no_face_ratio": 0.0,
+      "wide_multi_face_ratio": 0.0
+    }
+  ],
+  "warnings": [
+    "Unreliable word alignment; segment captions used"
+  ],
+  "char_count": 3250
+}

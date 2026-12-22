@@ -1,0 +1,2 @@
+# ADR 003 — Same-model fallback and conservative framing
+Accepted 2026-12-22. Model selection is explicit, default small.en; no automatic quality downgrade to tiny based on hardware. GPU FP32 supported when available; CPU INT8 fallback documented as a numerical change. Default fit/blur preserves all source pixels; center crop is opt-in. Detect real encoder operation, not just FFmpeg's compiled encoder list. NVENC CQ18 and x264 CRF18 are not equivalent quality scales; benchmark speed does not establish visual parity. Face tracking requires a later quality gate.

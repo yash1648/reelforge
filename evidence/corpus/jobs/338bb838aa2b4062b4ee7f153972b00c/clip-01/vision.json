@@ -1,0 +1,162 @@
+{
+  "src_width": 1280,
+  "src_height": 720,
+  "crop_width": 404,
+  "crop_height": 720,
+  "layout": "dynamic_crop",
+  "keyframes": [
+    {
+      "time_s": 0.0,
+      "x": 276,
+      "layout": "crop"
+    },
+    {
+      "time_s": 0.8,
+      "x": 292,
+      "layout": "crop"
+    },
+    {
+      "time_s": 1.0,
+      "x": 308,
+      "layout": "crop"
+    },
+    {
+      "time_s": 1.2,
+      "x": 326,
+      "layout": "crop"
+    },
+    {
+      "time_s": 1.4,
+      "x": 342,
+      "layout": "crop"
+    },
+    {
+      "time_s": 1.6,
+      "x": 358,
+      "layout": "crop"
+    },
+    {
+      "time_s": 1.8,
+      "x": 374,
+      "layout": "crop"
+    },
+    {
+      "time_s": 2.0,
+      "x": 392,
+      "layout": "crop"
+    },
+    {
+      "time_s": 2.2,
+      "x": 408,
+      "layout": "crop"
+    },
+    {
+      "time_s": 2.4,
+      "x": 424,
+      "layout": "crop"
+    },
+    {
+      "time_s": 2.6,
+      "x": 442,
+      "layout": "crop"
+    },
+    {
+      "time_s": 2.8,
+      "x": 458,
+      "layout": "crop"
+    },
+    {
+      "time_s": 3.0,
+      "x": 474,
+      "layout": "crop"
+    },
+    {
+      "time_s": 3.2,
+      "x": 492,
+      "layout": "crop"
+    },
+    {
+      "time_s": 3.4,
+      "x": 508,
+      "layout": "crop"
+    },
+    {
+      "time_s": 3.6,
+      "x": 526,
+      "layout": "crop"
+    },
+    {
+      "time_s": 3.8,
+      "x": 542,
+      "layout": "crop"
+    },
+    {
+      "time_s": 4.0,
+      "x": 558,
+      "layout": "crop"
+    },
+    {
+      "time_s": 4.2,
+      "x": 576,
+      "layout": "crop"
+    },
+    {
+      "time_s": 4.4,
+      "x": 592,
+      "layout": "crop"
+    },
+    {
+      "time_s": 4.6,
+      "x": 608,
+      "layout": "crop"
+    },
+    {
+      "time_s": 4.8,
+      "x": 626,
+      "layout": "crop"
+    },
+    {
+      "time_s": 5.0,
+      "x": 642,
+      "layout": "crop"
+    },
+    {
+      "time_s": 5.2,
+      "x": 658,
+      "layout": "crop"
+    },
+    {
+      "time_s": 5.4,
+      "x": 674,
+      "layout": "crop"
+    },
+    {
+      "time_s": 5.6,
+      "x": 692,
+      "layout": "crop"
+    },
+    {
+      "time_s": 5.8,
+      "x": 708,
+      "layout": "crop"
+    },
+    {
+      "time_s": 6.0,
+      "x": 726,
+      "layout": "crop"
+    },
+    {
+      "time_s": 6.2,
+      "x": 716,
+      "layout": "crop"
+    }
+  ],
+  "scene_cuts_s": [
+    6.2
+  ],
+  "tracks_observed": 2,
+  "no_face_samples": 0,
+  "total_samples": 53,
+  "multi_face_wide_samples": 0,
+  "note": "Primary subject uses persistence/size/centrality; not audio-visual active-speaker"
+}

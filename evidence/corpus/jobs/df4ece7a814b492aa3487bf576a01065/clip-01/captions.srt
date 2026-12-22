@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:01,080
+How should a two -person
+
+2
+00:00:01,080 --> 00:00:02,380
+interview be framed for
+
+3
+00:00:02,380 --> 00:00:03,180
+vertical video?
+
+4
+00:00:03,460 --> 00:00:05,100
+When both speakers sit far
+
+5
+00:00:05,100 --> 00:00:06,660
+apart in a wide shot,
+
+6
+00:00:07,260 --> 00:00:08,540
+cropping blindly cuts one
+
+7
+00:00:08,540 --> 00:00:09,320
+person out.

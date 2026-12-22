@@ -1,0 +1,44 @@
+{
+  "source_sha256": "f344249cd3b6dc7d86dfc341a9083abfd7130fa57d87eff2cb7e1d9efb3f89a3",
+  "source_duration": 36687528,
+  "clips": [
+    {
+      "start": 3400000,
+      "end": 17566667,
+      "score": 5.8081,
+      "reasons": [
+        "embedder:tfidf-lsa-v1",
+        "hook:question 1.00",
+        "completeness 1.00",
+        "payoff 1.00",
+        "topic coherence 0.58",
+        "info density 0.95",
+        "narrative:question_answer,claim_explanation",
+        "acoustic 0.78"
+      ],
+      "text": "Why do short tutorials work best when they focus on one clear problem? Because viewers decide within three seconds whether your explanation is worth their time. Start with the exact outcome, remove unnecessary setup, and show the result clearly."
+    },
+    {
+      "start": 26000000,
+      "end": 36500000,
+      "score": 5.6523,
+      "reasons": [
+        "embedder:tfidf-lsa-v1",
+        "hook:question 1.00",
+        "completeness 1.00",
+        "payoff 0.60",
+        "topic coherence 0.72",
+        "info density 0.94",
+        "narrative:question_answer",
+        "acoustic 0.77"
+      ],
+      "text": "Finally, how can you verify that your edit actually communicates clearly? Watch the final export without sound and check that every caption is readable and complete."
+    }
+  ],
+  "framing": "smart",
+  "caption_preset": "bold_kinetic",
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

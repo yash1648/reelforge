@@ -1,0 +1,39 @@
+{
+  "source_sha256": "bd3604430ee1321c6a9a9131c7762a292d1872e5ce1a9fd0b2725aa2483d4c70",
+  "source_duration": 16950567,
+  "clips": [
+    {
+      "start": 0,
+      "end": 12433333,
+      "score": 4.1989,
+      "reasons": [
+        "semantic completeness",
+        "hook 1.00",
+        "payoff 0.40",
+        "topic coherence 0.43",
+        "info density 0.98"
+      ],
+      "text": "What happens when a subject moves across the frame and the camera cuts to a new angle? A smooth tracker follows gradual motion without jitter while scene boundary detection resets the crop immediately on a hard cut."
+    },
+    {
+      "start": 10133333,
+      "end": 16766667,
+      "score": 3.1021,
+      "reasons": [
+        "semantic completeness",
+        "hook 0.00",
+        "payoff 0.40",
+        "topic coherence 0.71",
+        "info density 0.96",
+        "context-dependent opening penalty -0.25"
+      ],
+      "text": "the crop immediately on a hard cut. This keeps the subject centered without sluggish panning across cuts."
+    }
+  ],
+  "framing": "face",
+  "caption_preset": "bold_kinetic",
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

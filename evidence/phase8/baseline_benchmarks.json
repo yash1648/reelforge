@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "hardware": {
+    "cpu_model": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "cpu_logical_cores": 16,
+    "ram_total_mib": 15390,
+    "ram_available_mib": 7609,
+    "nvidia_gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce GTX 1650 Ti",
+      "total_mib": 4096,
+      "used_mib": 42,
+      "free_mib": 3688,
+      "utilization_pct": 38
+    },
+    "dri_nodes": [
+      {
+        "path": "/dev/dri/renderD128",
+        "vendor_id": "0x10de",
+        "device_id": "0x1f95",
+        "vendor_name": "nvidia"
+      },
+      {
+        "path": "/dev/dri/renderD129",
+        "vendor_id": "0x1002",
+        "device_id": "0x1636",
+        "vendor_name": "amd"
+      }
+    ],
+    "ffmpeg_version": "ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "hw_encoders": {
+      "libx264": true,
+      "h264_nvenc": true,
+      "h264_vaapi": true
+    },
+    "hw_decoders": {
+      "cuda": true
+    },
+    "vaapi_device": "/dev/dri/renderD129",
+    "ct2_cuda_compute_types": [
+      "float16",
+      "float32",
+      "int8",
+      "int8_float16",
+      "int8_float32"
+    ],
+    "ort_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "opencv_version": "4.14.0"
+  },
+  "asr_benchmarks": [
+    {
+      "backend": "cuda",
+      "compute_type": "float32",
+      "cpu_threads": 4,
+      "audio_duration_s": 36.688,
+      "load_s": 1.79,
+      "transcribe_s": 2.697,
+      "total_s": 4.487,
+      "rtf": 0.122,
+      "peak_rss_mb": 1483.5,
+      "segment_count": 12,
+      "word_count": 99,
+      "text_preview": "And before we start, let me check the microphone level. Why do short tutorials work best when they focus on one clear problem? Because viewe",
+      "wall_s": 6.007
+    },
+    {
+      "backend": "cuda",
+      "compute_type": "float16",
+      "cpu_threads": 4,
+      "audio_duration_s": 36.688,
+      "load_s": 0.644,
+      "transcribe_s": 5.722,
+      "total_s": 6.366,
+      "rtf": 0.174,
+      "peak_rss_mb": 972.2,
+      "segment_count": 12,
+      "word_count": 99,
+      "text_preview": "And before we start, let me check the microphone level. Why do short tutorials work best when they focus on one clear problem? Because viewe",
+      "wall_s": 6.92
+    },
+    {
+      "backend": "cuda",
+      "compute_type": "int8_float16",
+      "cpu_threads": 4,
+      "audio_duration_s": 36.688,
+      "load_s": 1.137,
+      "transcribe_s": 2.079,
+      "total_s": 3.216,
+      "rtf": 0.088,
+      "peak_rss_mb": 1038.7,
+      "segment_count": 12,
+      "word_count": 99,
+      "text_preview": "And before we start, let me check the microphone level. Why do short tutorials work best when they focus on one clear problem? Because viewe",
+      "wall_s": 3.777
+    },
+    {
+      "backend": "cuda",
+      "compute_type": "int8",
+      "cpu_threads": 4,
+      "audio_duration_s": 36.688,
+      "load_s": 1.144,
+      "transcribe_s": 2.08,
+      "total_s": 3.225,
+      "rtf": 0.088,
+      "peak_rss_mb": 1038.6,
+      "segment_count": 12,
+      "word_count": 99,
+      "text_preview": "And before we start, let me check the microphone level. Why do short tutorials work best when they focus on one clear problem? Because viewe",
+      "wall_s": 3.814
+    },
+    {
+      "backend": "cpu",
+      "compute_type": "int8",
+      "cpu_threads": 4,
+      "audio_duration_s": 36.688,
+      "load_s": 0.986,
+      "transcribe_s": 9.657,
+      "total_s": 10.643,
+      "rtf": 0.29,
+      "peak_rss_mb": 913.0,
+      "segment_count": 8,
+      "word_count": 99,
+      "text_preview": "And before we start, let me check the microphone level. Why do short tutorials work best when they focus on one clear problem? Because viewe",
+      "wall_s": 11.134
+    },
+    {
+      "backend": "cpu",
+      "compute_type": "int8",
+      "cpu_threads": 8,
+      "audio_duration_s": 36.688,
+      "load_s": 1.039,
+      "transcribe_s": 8.943,
+      "total_s": 9.982,
+      "rtf": 0.272,
+      "peak_rss_mb": 914.7,
+      "segment_count": 8,
+      "word_count": 99,
+      "text_preview": "And before we start, let me check the microphone level. Why do short tutorials work best when they focus on one clear problem? Because viewe",
+      "wall_s": 10.994
+    }
+  ],
+  "render_benchmarks": [
+    {
+      "label": "cpu_libx264",
+      "elapsed_s": 2.255,
+      "size_kb": 186.5
+    },
+    {
+      "label": "cpu_nvenc",
+      "elapsed_s": 1.516,
+      "size_kb": 289.5
+    },
+    {
+      "label": "nvdec_nvenc",
+      "elapsed_s": 1.342,
+      "size_kb": 285.9
+    },
+    {
+      "label": "cpu_vaapi_amd",
+      "elapsed_s": 1.645,
+      "size_kb": 197.1
+    }
+  ],
+  "ollama_benchmark": {
+    "cold_or_first": {
+      "wall_s": 6.91,
+      "load_ms": 5967.6,
+      "prompt_eval_count": 49,
+      "prompt_eval_ms": 465.1,
+      "eval_count": 23,
+      "gen_tok_per_s": 52.3,
+      "vram_used_mib": 2183
+    },
+    "warm_second": {
+      "wall_s": 0.376,
+      "load_ms": 1.1,
+      "prompt_eval_count": 49,
+      "prompt_eval_ms": 35.8,
+      "eval_count": 19,
+      "gen_tok_per_s": 56.7,
+      "vram_used_mib": 2183
+    },
+    "vram_before_mib": 45,
+    "vram_after_unload_mib": 45
+  },
+  "long_form_wav_scalability": [
+    {
+      "duration_min": 5,
+      "wav_size_mb": 9.16,
+      "full_float32_ram_mb": 18.32,
+      "windowed_15s_read_mb": 0.92,
+      "windowed_read_ms": 0.675,
+      "note": "Synthetic silence WAV scalability fixture (memory/IO bound proof)."
+    },
+    {
+      "duration_min": 15,
+      "wav_size_mb": 27.47,
+      "full_float32_ram_mb": 54.94,
+      "windowed_15s_read_mb": 0.92,
+      "windowed_read_ms": 0.525,
+      "note": "Synthetic silence WAV scalability fixture (memory/IO bound proof)."
+    },
+    {
+      "duration_min": 30,
+      "wav_size_mb": 54.93,
+      "full_float32_ram_mb": 109.86,
+      "windowed_15s_read_mb": 0.92,
+      "windowed_read_ms": 0.39,
+      "note": "Synthetic silence WAV scalability fixture (memory/IO bound proof)."
+    },
+    {
+      "duration_min": 60,
+      "wav_size_mb": 109.86,
+      "full_float32_ram_mb": 219.72,
+      "windowed_15s_read_mb": 0.92,
+      "windowed_read_ms": 0.212,
+      "note": "Synthetic silence WAV scalability fixture (memory/IO bound proof)."
+    }
+  ],
+  "driver_rss_mb": 541.5
+}

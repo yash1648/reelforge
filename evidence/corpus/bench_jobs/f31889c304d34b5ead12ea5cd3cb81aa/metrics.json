@@ -1,0 +1,41 @@
+{
+  "wall_seconds": 15.587166514000273,
+  "processes": [
+    {
+      "executable": "ffprobe",
+      "wall_seconds": 0.18237992899958044,
+      "sampled_peak_rss_bytes": 15458304,
+      "sampled_cpu_seconds": 0.08,
+      "sampled_cpu_percent": 43.86447589865222,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "ffprobe",
+      "wall_seconds": 0.1552874069993777,
+      "sampled_peak_rss_bytes": 14307328,
+      "sampled_cpu_seconds": 0.08,
+      "sampled_cpu_percent": 51.517377710042254,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "reelforge.vision",
+      "wall_seconds": 1.8280672419996336,
+      "layout": "fit",
+      "scene_cuts": 0,
+      "tracks_observed": 0
+    },
+    {
+      "executable": "ffmpeg",
+      "wall_seconds": 12.658146912999655,
+      "sampled_peak_rss_bytes": 602767360,
+      "sampled_cpu_seconds": 19.59,
+      "sampled_cpu_percent": 154.7619895285105,
+      "gpu_utilization": null,
+      "exit_code": 0
+    }
+  ],
+  "gpu_utilization": null,
+  "measurement": "50ms sampled process-tree RSS and CPU; GPU not sampled"
+}

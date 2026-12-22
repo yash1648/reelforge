@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "job_id": "3399ecb75d3d43df9f230865ced4bbf3",
+  "profile": "educational",
+  "profile_reason": "Educational discourse markers (edu_hits=4)",
+  "reel_count": 2,
+  "job_qa_issues": [],
+  "reels": [
+    {
+      "reel_index": 1,
+      "bundle_path": "clip-01/bundle.json",
+      "video_path": "clip-01/reel.mp4",
+      "title": "Why do short tutorials work best when they focus",
+      "duration_s": 14.167,
+      "qc_passed": true,
+      "classification": "verified",
+      "quality_index": 98.8
+    },
+    {
+      "reel_index": 2,
+      "bundle_path": "clip-02/bundle.json",
+      "video_path": "clip-02/reel.mp4",
+      "title": "Finally, how can you verify that your edit actually",
+      "duration_s": 10.5,
+      "qc_passed": true,
+      "classification": "verified",
+      "quality_index": 98.8
+    }
+  ]
+}

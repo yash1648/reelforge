@@ -1,0 +1,43 @@
+{
+  "source_sha256": "f344249cd3b6dc7d86dfc341a9083abfd7130fa57d87eff2cb7e1d9efb3f89a3",
+  "source_duration": 36687528,
+  "clips": [
+    {
+      "start": 3400000,
+      "end": 17600000,
+      "score": 4.9815,
+      "reasons": [
+        "embedder:tfidf-lsa-v1",
+        "hook:question 0.65",
+        "completeness 1.00",
+        "payoff 1.00",
+        "topic coherence 0.41",
+        "info density 0.95",
+        "narrative:question_answer,claim_explanation"
+      ],
+      "text": "Why do short tutorials work best when they focus on one clear problem? Because viewers decide within three seconds whether your explanation is worth their time. Start with the exact outcome, remove unnecessary setup, and show the result clearly."
+    },
+    {
+      "start": 19533333,
+      "end": 26333333,
+      "score": 4.814,
+      "reasons": [
+        "embedder:tfidf-lsa-v1",
+        "hook:question 1.00",
+        "completeness 1.00",
+        "payoff 0.60",
+        "topic coherence 0.58",
+        "info density 0.96",
+        "narrative:question_answer,claim_explanation",
+        "penalty:mid_sentence_start"
+      ],
+      "text": "when they stay focused on a single problem? Because viewers decide quickly whether an explanation respects their time."
+    }
+  ],
+  "framing": "smart",
+  "caption_preset": "bold_kinetic",
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

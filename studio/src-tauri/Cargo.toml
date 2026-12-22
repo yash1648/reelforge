@@ -1,0 +1,11 @@
+[package]
+name = "reelforge-studio"
+version = "0.1.0"
+edition = "2021"
+description = "Optional Tauri v2 desktop wrapper for ReelForge Studio"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

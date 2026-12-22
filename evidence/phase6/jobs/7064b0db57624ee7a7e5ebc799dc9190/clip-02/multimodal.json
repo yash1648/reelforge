@@ -1,0 +1,19 @@
+{
+  "audio": {
+    "rms_energy": 0.779,
+    "energy_variation": 0.721,
+    "pitch_variation_proxy": 0.736,
+    "silence_ratio": 0.118,
+    "pause_count": 0,
+    "longest_pause_s": 0.12,
+    "energy_burst_candidates": 2
+  },
+  "visual_suitability": 1.0,
+  "face_presence_ratio": 1.0,
+  "scene_cuts": 0,
+  "active_speaker_probe": {
+    "correlation": -0.241,
+    "status": "proxy_measured",
+    "note": "Lip-region motion vs audio RMS proxy only; NOT verified speaker identity. Dedicated TalkNet/LR-ASD model required for true active-speaker detection (Phase 4)."
+  }
+}

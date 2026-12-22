@@ -1,0 +1,47 @@
+1
+00:00:00,147 --> 00:00:01,367
+when they focus on one
+
+2
+00:00:01,367 --> 00:00:02,247
+clear problem?
+
+3
+00:00:02,467 --> 00:00:03,567
+Because viewers decide
+
+4
+00:00:03,567 --> 00:00:04,607
+within three seconds
+
+5
+00:00:04,607 --> 00:00:05,107
+whether your
+
+6
+00:00:05,107 --> 00:00:06,147
+explanation is worth
+
+7
+00:00:06,147 --> 00:00:06,827
+their time.
+
+8
+00:00:07,147 --> 00:00:08,047
+Start with the exact
+
+9
+00:00:08,047 --> 00:00:09,367
+outcome, remove
+
+10
+00:00:09,367 --> 00:00:10,707
+unnecessary setup,
+
+11
+00:00:11,007 --> 00:00:11,827
+and show the result
+
+12
+00:00:11,827 --> 00:00:12,367
+clearly.

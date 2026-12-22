@@ -1,0 +1,368 @@
+[
+  {
+    "encoder_requested": "h264_nvenc",
+    "wall_seconds_including_cli": 23.570608559999982,
+    "returncode": 0,
+    "job": {
+      "id": "38cbc582fc8a4131abcd813b69573917",
+      "state": "completed",
+      "stage": "complete",
+      "created": 1797925954.3645523,
+      "updated": 1797925977.7253613,
+      "cancel": 0,
+      "error": null,
+      "config": "{\"model\": \"/home/grim/Projects/reelforge/evidence/models/small.en\", \"device\": \"cpu\", \"transcript\": null, \"minimum\": 8.0, \"maximum\": 18.0, \"count\": 1, \"topic\": \"\", \"framing\": \"fit\", \"encoder\": \"h264_nvenc\", \"max_bytes\": 4294967296, \"max_duration\": 7200, \"memory_mb\": 6144, \"asr_timeout\": 3600, \"provider_url\": null, \"provider_model\": \"\", \"source\": \"/home/grim/Projects/reelforge/evidence/fixture.mp4\", \"analyze\": false}"
+    },
+    "gpu_samples": [
+      {
+        "monotonic": 2872.067251768,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2872.623487386,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2873.16777512,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2873.736309238,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2874.28456312,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2874.833666079,
+        "gpu_percent": 37,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2875.388122258,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2875.943315625,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2876.498124651,
+        "gpu_percent": 36,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2877.053103535,
+        "gpu_percent": 36,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2877.610531099,
+        "gpu_percent": 37,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2878.160346111,
+        "gpu_percent": 37,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2878.713144376,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2879.26239248,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2879.817524256,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2880.365382286,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2880.920341834,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2881.491645507,
+        "gpu_percent": 36,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2882.059530811,
+        "gpu_percent": 36,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2882.616239079,
+        "gpu_percent": 37,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2883.172300957,
+        "gpu_percent": 37,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2883.740166988,
+        "gpu_percent": 36,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2884.296327626,
+        "gpu_percent": 36,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2884.841846572,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2885.39458472,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2885.944597335,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 103
+      },
+      {
+        "monotonic": 2886.48651765,
+        "gpu_percent": 24,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2887.024391431,
+        "gpu_percent": 24,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2887.565044805,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2888.101803064,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2888.637444682,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2889.172295405,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2889.710126867,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2890.256646879,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2890.79639587,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2891.333064949,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2891.882914356,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2892.42818978,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2892.972555786,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2893.514068168,
+        "gpu_percent": 13,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2894.052261844,
+        "gpu_percent": 13,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2894.593716818,
+        "gpu_percent": 13,
+        "gpu_memory_mib": 247
+      },
+      {
+        "monotonic": 2895.131315299,
+        "gpu_percent": 13,
+        "gpu_memory_mib": 157
+      }
+    ],
+    "gpu_scope": "whole device including other applications; 500ms samples"
+  },
+  {
+    "encoder_requested": "libx264",
+    "wall_seconds_including_cli": 12.400856979999844,
+    "returncode": 0,
+    "job": {
+      "id": "0643e2110e3847b991ade5a06d36ae49",
+      "state": "completed",
+      "stage": "complete",
+      "created": 1797925977.9293826,
+      "updated": 1797925990.1274672,
+      "cancel": 0,
+      "error": null,
+      "config": "{\"model\": \"/home/grim/Projects/reelforge/evidence/models/small.en\", \"device\": \"cpu\", \"transcript\": null, \"minimum\": 8.0, \"maximum\": 18.0, \"count\": 1, \"topic\": \"\", \"framing\": \"fit\", \"encoder\": \"libx264\", \"max_bytes\": 4294967296, \"max_duration\": 7200, \"memory_mb\": 6144, \"asr_timeout\": 3600, \"provider_url\": null, \"provider_model\": \"\", \"source\": \"/home/grim/Projects/reelforge/evidence/fixture.mp4\", \"analyze\": false}"
+    },
+    "gpu_samples": [
+      {
+        "monotonic": 2895.620443916,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2896.167167743,
+        "gpu_percent": 12,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2896.723826878,
+        "gpu_percent": 9,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2897.274351956,
+        "gpu_percent": 9,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2897.824660383,
+        "gpu_percent": 14,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2898.377619476,
+        "gpu_percent": 14,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2898.92441392,
+        "gpu_percent": 32,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2899.472344494,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2900.032319759,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2900.589217765,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2901.134034763,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2901.683666566,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2902.245186544,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2902.79465373,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2903.34338883,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2903.89553839,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2904.443932731,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2905.000501649,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2905.550238225,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2906.103864122,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2906.658836305,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2907.223249731,
+        "gpu_percent": 38,
+        "gpu_memory_mib": 42
+      },
+      {
+        "monotonic": 2907.767973575,
+        "gpu_percent": 37,
+        "gpu_memory_mib": 42
+      }
+    ],
+    "gpu_scope": "whole device including other applications; 500ms samples"
+  }
+]

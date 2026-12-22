@@ -1,0 +1,40 @@
+{
+  "source_sha256": "fe82b8774b2ea79786138b9e8bef7c905fdc6176d1f238ec875f427afcf0fb43",
+  "source_duration": 17300000,
+  "clips": [
+    {
+      "start": 2433333,
+      "end": 12866667,
+      "score": 3.358,
+      "reasons": [
+        "semantic completeness",
+        "hook 1.00",
+        "payoff 0.40",
+        "topic coherence 0.50",
+        "info density 0.97",
+        "context-dependent opening penalty -0.90"
+      ],
+      "text": "and the camera cuts to a new angle? A smooth tracker follows gradual motion without jitter while scene boundary detection resets the crop immediately on a hard cut."
+    },
+    {
+      "start": 10933333,
+      "end": 17100000,
+      "score": 2.9649,
+      "reasons": [
+        "semantic completeness",
+        "hook 0.00",
+        "payoff 0.40",
+        "topic coherence 0.58",
+        "info density 0.95",
+        "context-dependent opening penalty -0.25"
+      ],
+      "text": "immediately on a hard cut. This keeps the subject centered without sluggish panning the cross cuts."
+    }
+  ],
+  "framing": "face",
+  "caption_preset": "bold_kinetic",
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

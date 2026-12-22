@@ -1,0 +1,38 @@
+{
+  "source_sha256": "cfe8c6774d2493b449f41a7332542b4520736a22e35d71c808ce2d0a3643f159",
+  "source_duration": 18552744,
+  "clips": [
+    {
+      "start": 0,
+      "end": 9533333,
+      "score": 4.3184,
+      "reasons": [
+        "semantic completeness",
+        "hook 1.00",
+        "payoff 0.40",
+        "topic coherence 0.60",
+        "info density 0.94"
+      ],
+      "text": "How should a two -person interview be framed for vertical video? When both speakers sit far apart in a wide shot, cropping blindly cuts one person out."
+    },
+    {
+      "start": 7133333,
+      "end": 14766667,
+      "score": 3.3493,
+      "reasons": [
+        "semantic completeness",
+        "hook 0.00",
+        "payoff 0.40",
+        "topic coherence 0.71",
+        "info density 0.96"
+      ],
+      "text": "cropping blindly cuts one person out. Instead, preserve the full frame over a subtle background when both speakers matter."
+    }
+  ],
+  "framing": "smart",
+  "caption_preset": "podcast_highlight",
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "reel_index": 1,
+  "profile": "educational",
+  "artifacts": {
+    "video": "reel.mp4",
+    "subtitles_srt": "captions.srt",
+    "subtitles_ass": "captions.ass",
+    "creative_timeline": "creative.json",
+    "vision_plan": null,
+    "multimodal": "multimodal.json"
+  },
+  "source_interval_s": {
+    "start": 3.4,
+    "end": 17.6,
+    "duration": 14.2
+  },
+  "ranking": {
+    "score": 5.2545,
+    "reasons": [
+      "embedder:tfidf-lsa-v1",
+      "hook:question 0.65",
+      "completeness 1.00",
+      "payoff 1.00",
+      "topic coherence 0.41",
+      "info density 0.95",
+      "narrative:question_answer,claim_explanation",
+      "acoustic 0.78",
+      "director:Candidate 0 has the highest baseline score (5.2545) and contains the most relevant information to the topic of short tutorials focusing on one clear problem. The context before and after also aligns w"
+    ]
+  },
+  "publishing_metadata": {
+    "title": "Why do short tutorials work best when they focus",
+    "description": "The clip discusses why short tutorials work best when they focus on one clear problem, emphasizing that viewers decide within three seconds whether the explanation is worth their time. It also mention",
+    "hashtags": [
+      "#short",
+      "#tutorials",
+      "#work",
+      "#best",
+      "#focus"
+    ],
+    "auto_published": false
+  },
+  "director_decisions": {
+    "candidate_id": 0,
+    "start_us": 3400000,
+    "end_us": 17600000,
+    "evidence_segment_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "caption_preset": "bold_kinetic",
+    "emphasis_words": [],
+    "framing": "fit",
+    "dynamic_zoom": "none",
+    "trim_leading_silence_us": 0,
+    "pace": "normal",
+    "title": "",
+    "description": "The clip discusses why short tutorials work best when they focus on one clear problem, emphasizing that viewers decide within three seconds whether the explanation is worth their time. It also mention",
+    "rationale": "Candidate 0 has the highest baseline score (5.2545) and contains the most relevant information to the topic of short tutorials focusing on one clear problem. The context before and after also aligns w",
+    "unsupported_suggestions": [],
+    "requested_framing": "fit",
+    "override_reason": ""
+  },
+  "asset_provenance": [],
+  "qc_report": {
+    "passed": true,
+    "checks": {
+      "width": 1080,
+      "height": 1920,
+      "duration_s": 14.2,
+      "av_start_offset_s": 0.0,
+      "av_duration_diff_s": 0.0,
+      "black_seconds": 0.0,
+      "freeze_seconds": 0.0,
+      "loudness": {
+        "integrated_lufs": -14.05,
+        "true_peak_dbtp": -1.44,
+        "lra_lu": 0.8,
+        "target_lufs": -14.0,
+        "compliant": true
+      }
+    },
+    "issues": [],
+    "repair_applied": null
+  }
+}

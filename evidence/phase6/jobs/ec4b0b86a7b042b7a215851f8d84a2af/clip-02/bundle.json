@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "reel_index": 2,
+  "profile": "educational",
+  "artifacts": {
+    "video": "reel.mp4",
+    "subtitles_srt": "captions.srt",
+    "subtitles_ass": "captions.ass",
+    "creative_timeline": "creative.json",
+    "vision_plan": null,
+    "multimodal": "multimodal.json"
+  },
+  "source_interval_s": {
+    "start": 19.5,
+    "end": 26.333,
+    "duration": 6.833
+  },
+  "ranking": {
+    "score": 5.0765,
+    "reasons": [
+      "embedder:tfidf-lsa-v1",
+      "hook:question 1.00",
+      "completeness 1.00",
+      "payoff 0.60",
+      "topic coherence 0.58",
+      "info density 0.96",
+      "narrative:question_answer,claim_explanation",
+      "acoustic 0.75",
+      "penalty:mid_sentence_start",
+      "director:Candidate 1 has a slightly lower baseline score (5.0765) but still contains relevant information about short tutorials staying focused on a single problem and viewers deciding quickly whether an expla"
+    ]
+  },
+  "publishing_metadata": {
+    "title": "when they stay focused on a single problem? Because",
+    "description": "The clip discusses why short tutorials work best when they stay focused on a single problem, emphasizing that viewers decide quickly whether an explanation respects their time.",
+    "hashtags": [
+      "#stay",
+      "#focused",
+      "#single",
+      "#problem",
+      "#because"
+    ],
+    "auto_published": false
+  },
+  "director_decisions": {
+    "candidate_id": 1,
+    "start_us": 19500000,
+    "end_us": 26333333,
+    "evidence_segment_indices": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "caption_preset": "bold_kinetic",
+    "emphasis_words": [],
+    "framing": "fit",
+    "dynamic_zoom": "none",
+    "trim_leading_silence_us": 0,
+    "pace": "normal",
+    "title": "",
+    "description": "The clip discusses why short tutorials work best when they stay focused on a single problem, emphasizing that viewers decide quickly whether an explanation respects their time.",
+    "rationale": "Candidate 1 has a slightly lower baseline score (5.0765) but still contains relevant information about short tutorials staying focused on a single problem and viewers deciding quickly whether an expla",
+    "unsupported_suggestions": [],
+    "requested_framing": "fit",
+    "override_reason": ""
+  },
+  "asset_provenance": [],
+  "qc_report": {
+    "passed": true,
+    "checks": {
+      "width": 1080,
+      "height": 1920,
+      "duration_s": 6.833,
+      "av_start_offset_s": 0.0,
+      "av_duration_diff_s": 0.0,
+      "black_seconds": 0.0,
+      "freeze_seconds": 0.0,
+      "loudness": {
+        "integrated_lufs": -14.56,
+        "true_peak_dbtp": -1.49,
+        "lra_lu": 1.0,
+        "target_lufs": -14.0,
+        "compliant": true
+      }
+    },
+    "issues": [],
+    "repair_applied": null
+  }
+}

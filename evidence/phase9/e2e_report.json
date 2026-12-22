@@ -1,0 +1,19 @@
+{
+  "job_id": "3399ecb75d3d43df9f230865ced4bbf3",
+  "engine_generation_s": 19.894,
+  "screenshots": [
+    "01_dashboard.png",
+    "02_import.png",
+    "03_jobs.png",
+    "04_workspace.png",
+    "05_workspace_qa.png",
+    "06_hardware.png",
+    "07_export.png",
+    "08_settings.png",
+    "09_dashboard_narrow.png"
+  ],
+  "playwright_result": {
+    "ok": true,
+    "errors": []
+  }
+}

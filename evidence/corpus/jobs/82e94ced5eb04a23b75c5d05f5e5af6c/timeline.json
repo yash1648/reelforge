@@ -1,0 +1,38 @@
+{
+  "source_sha256": "c3abb6cd3abb12e5071225eb130c6e897b3613be7cc2cb93ec79e5b77ea9e21b",
+  "source_duration": 36500000,
+  "clips": [
+    {
+      "start": 5100000,
+      "end": 17766667,
+      "score": 4.6014,
+      "reasons": [
+        "semantic completeness",
+        "hook 1.00",
+        "payoff 1.00",
+        "topic coherence 0.46",
+        "info density 0.94"
+      ],
+      "text": "when they focus on one clear problem? Because viewers decide within three seconds whether your explanation is worth their time. Start with the exact outcome, remove unnecessary setup, and show the result clearly."
+    },
+    {
+      "start": 19700000,
+      "end": 26466667,
+      "score": 4.3246,
+      "reasons": [
+        "semantic completeness",
+        "hook 1.00",
+        "payoff 0.40",
+        "topic coherence 0.58",
+        "info density 0.96"
+      ],
+      "text": "when they stay focused on a single problem? Because viewers decide quickly whether an explanation respects their time."
+    }
+  ],
+  "framing": "smart",
+  "caption_preset": "bold_kinetic",
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

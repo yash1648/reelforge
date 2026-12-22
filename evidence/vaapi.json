@@ -1,0 +1,10 @@
+{
+  "/dev/dri/renderD128": {
+    "exit_code": 218,
+    "stderr": "[h264_vaapi @ 0x5570e72986c0] No usable encoding entrypoint found for profile VAProfileH264High (7).\n[vost#0:0/h264_vaapi @ 0x5570e72419c0] [enc:h264_vaapi @ 0x5570e7241f80] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.\n[vf#0:0 @ 0x5570e7244400] Error sending frames to consumers: Function not implemented\n[vf#0:0 @ 0x5570e7244400] Task finished with error: Function not implemented\n[vf#0:0 @ 0x5570e7244400] Terminating thread with error: Function not implemented\n[vost#0:0/h264_vaapi @ 0x5570e72419c0] [enc:h264_vaapi @ 0x5570e7241f80] Could not open encoder before EOF\n[vost#0:0/h264_vaapi @ 0x5570e72419c0] Task finished with error: Invalid argument\n[vost#0:0/h264_vaapi @ 0x5570e72419c0] Terminating thread with error: Invalid argument\n[out#0/null @ 0x5570e7241240] Nothing was written into output file, because at least one of its streams received no packets.\n"
+  },
+  "/dev/dri/renderD129": {
+    "exit_code": 0,
+    "stderr": ""
+  }
+}

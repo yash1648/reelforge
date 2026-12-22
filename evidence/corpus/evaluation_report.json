@@ -1,0 +1,1229 @@
+{
+  "total_eval_wall_s": 279.97,
+  "corpus": [
+    {
+      "name": "01_talking_head",
+      "category": "Single-speaker talking head",
+      "job_id": "9c6e66c3ceb64ae49bbcf1045b28f0f7",
+      "state": "completed",
+      "wall_seconds": 11.872,
+      "semantic_clips": [
+        {
+          "start": 5033333,
+          "end": 17600000,
+          "score": 4.5601,
+          "reasons": [
+            "semantic completeness",
+            "hook 1.00",
+            "payoff 1.00",
+            "topic coherence 0.41",
+            "info density 0.94"
+          ],
+          "text": "when they focus on one clear problem? Because viewers decide within three seconds whether your explanation is worth their time. Start with the exact outcome, remove unnecessary setup, and show the result clearly."
+        },
+        {
+          "start": 19533333,
+          "end": 26333333,
+          "score": 4.324,
+          "reasons": [
+            "semantic completeness",
+            "hook 1.00",
+            "payoff 0.40",
+            "topic coherence 0.58",
+            "info density 0.96"
+          ],
+          "text": "when they stay focused on a single problem? Because viewers decide quickly whether an explanation respects their time."
+        }
+      ],
+      "lexical_clip_texts": [
+        "Finally, how can you verify that your edit actually communicates clearly, watch the final export without sound and check that every caption is readable and complete.",
+        "Why do short tutorials work best when they stay focused on a single problem? Because viewers decide quickly whether an explanation respects their time."
+      ],
+      "vision": {
+        "src_width": 1280,
+        "src_height": 720,
+        "crop_width": 404,
+        "crop_height": 720,
+        "layout": "dynamic_crop",
+        "keyframes": [
+          {
+            "time_s": 0.0,
+            "x": 436,
+            "layout": "crop"
+          }
+        ],
+        "scene_cuts_s": [],
+        "tracks_observed": 1,
+        "no_face_samples": 0,
+        "total_samples": 63,
+        "multi_face_wide_samples": 0,
+        "note": "Primary subject uses persistence/size/centrality; not audio-visual active-speaker"
+      },
+      "output_meta": {
+        "duration": 12600000,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "level": 40,
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.640028",
+          "width": 1080,
+          "height": 1920,
+          "coded_width": 1080,
+          "coded_height": 1920,
+          "has_b_frames": 2,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "9:16",
+          "pix_fmt": "yuvj420p",
+          "color_range": "pc",
+          "color_space": "bt470bg",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "start_pts": 1024,
+          "start_time": "0.066667",
+          "duration_ts": 192512,
+          "duration": "12.533333",
+          "bit_rate": "423950",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "376",
+          "extradata_size": 62,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "encoder": "Lavc63.24.100 h264_nvenc"
+          }
+        },
+        "audio": {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "mime_codec_string": "mp4a.40.2",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 1,
+          "channel_layout": "mono",
+          "bits_per_sample": 0,
+          "initial_padding": 1024,
+          "seek_preroll": 1024,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 603200,
+          "duration": "12.566667",
+          "bit_rate": "190633",
+          "nb_frames": "591",
+          "extradata_size": 5,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler"
+          }
+        },
+        "format": {
+          "filename": "/home/grim/Projects/reelforge/evidence/corpus/jobs/9c6e66c3ceb64ae49bbcf1045b28f0f7/clip-01/partial.mp4",
+          "nb_streams": 2,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "12.600000",
+          "size": "979900",
+          "bit_rate": "622158",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf63.16.100"
+          }
+        }
+      },
+      "encoder": "h264_nvenc",
+      "contact_sheet": "evidence/corpus/01_talking_head_sheet.png"
+    },
+    {
+      "name": "02_two_person",
+      "category": "Two-person interview (wide two-shot)",
+      "job_id": "27a1df73706d4ad6bb64b6cf884cf1d9",
+      "state": "completed",
+      "wall_seconds": 14.259,
+      "semantic_clips": [
+        {
+          "start": 0,
+          "end": 9533333,
+          "score": 4.3184,
+          "reasons": [
+            "semantic completeness",
+            "hook 1.00",
+            "payoff 0.40",
+            "topic coherence 0.60",
+            "info density 0.94"
+          ],
+          "text": "How should a two -person interview be framed for vertical video? When both speakers sit far apart in a wide shot, cropping blindly cuts one person out."
+        },
+        {
+          "start": 7133333,
+          "end": 14766667,
+          "score": 3.3493,
+          "reasons": [
+            "semantic completeness",
+            "hook 0.00",
+            "payoff 0.40",
+            "topic coherence 0.71",
+            "info density 0.96"
+          ],
+          "text": "cropping blindly cuts one person out. Instead, preserve the full frame over a subtle background when both speakers matter."
+        }
+      ],
+      "lexical_clip_texts": [
+        "How should a two -person interview be framed for vertical video? When both speakers sit far apart in a wide shot, cropping blindly cuts one person out.",
+        "Instead, preserve the full frame over a subtle background when both speakers matter. That way, viewers see every reaction and gesture clearly."
+      ],
+      "vision": {
+        "src_width": 1280,
+        "src_height": 720,
+        "crop_width": 404,
+        "crop_height": 720,
+        "layout": "fit",
+        "keyframes": [
+          {
+            "time_s": 0.0,
+            "x": 438,
+            "layout": "fit"
+          }
+        ],
+        "scene_cuts_s": [],
+        "tracks_observed": 2,
+        "no_face_samples": 0,
+        "total_samples": 48,
+        "multi_face_wide_samples": 47,
+        "note": "Primary subject uses persistence/size/centrality; not audio-visual active-speaker"
+      },
+      "output_meta": {
+        "duration": 9533333,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "level": 40,
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.640028",
+          "width": 1080,
+          "height": 1920,
+          "coded_width": 1080,
+          "coded_height": 1920,
+          "has_b_frames": 2,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "9:16",
+          "pix_fmt": "yuvj420p",
+          "color_range": "pc",
+          "color_space": "bt470bg",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 146432,
+          "duration": "9.533333",
+          "bit_rate": "216695",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "286",
+          "extradata_size": 62,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "encoder": "Lavc63.24.100 h264_nvenc"
+          }
+        },
+        "audio": {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "mime_codec_string": "mp4a.40.2",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 1,
+          "channel_layout": "mono",
+          "bits_per_sample": 0,
+          "initial_padding": 1024,
+          "seek_preroll": 1024,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 457600,
+          "duration": "9.533333",
+          "bit_rate": "190622",
+          "nb_frames": "448",
+          "extradata_size": 5,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler"
+          }
+        },
+        "format": {
+          "filename": "/home/grim/Projects/reelforge/evidence/corpus/jobs/27a1df73706d4ad6bb64b6cf884cf1d9/clip-01/partial.mp4",
+          "nb_streams": 2,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "9.533333",
+          "size": "497871",
+          "bit_rate": "417793",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf63.16.100"
+          }
+        }
+      },
+      "encoder": "h264_nvenc",
+      "contact_sheet": "evidence/corpus/02_two_person_sheet.png"
+    },
+    {
+      "name": "03_educational_slides",
+      "category": "Educational content (no face)",
+      "job_id": "57a7187dd1e546139e4ec76f198245d2",
+      "state": "completed",
+      "wall_seconds": 12.679,
+      "semantic_clips": [
+        {
+          "start": 0,
+          "end": 16866667,
+          "score": 3.912,
+          "reasons": [
+            "semantic completeness",
+            "hook 0.60",
+            "payoff 1.00",
+            "topic coherence 0.24",
+            "info density 0.91"
+          ],
+          "text": "Here is how frame -accurate video timelines prevent audio drift. Store every edit boundary in integer microseconds, then quantize cleanly to the output frame grid. Therefore, video frames and audio samples remain aligned across every rendered clip."
+        }
+      ],
+      "lexical_clip_texts": [
+        "Here is how frame -accurate video timelines prevent audio drift. Store every edit boundary in integer microseconds, then quantize cleanly to the output frame grid. Therefore, video frames and audio samples remain aligned across every rendered clip."
+      ],
+      "vision": {
+        "src_width": 1280,
+        "src_height": 720,
+        "crop_width": 404,
+        "crop_height": 720,
+        "layout": "fit",
+        "keyframes": [
+          {
+            "time_s": 0.0,
+            "x": 438,
+            "layout": "fit"
+          }
+        ],
+        "scene_cuts_s": [],
+        "tracks_observed": 0,
+        "no_face_samples": 84,
+        "total_samples": 84,
+        "multi_face_wide_samples": 0,
+        "note": "Primary subject uses persistence/size/centrality; not audio-visual active-speaker"
+      },
+      "output_meta": {
+        "duration": 16866667,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "level": 40,
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.640028",
+          "width": 1080,
+          "height": 1920,
+          "coded_width": 1080,
+          "coded_height": 1920,
+          "has_b_frames": 2,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "9:16",
+          "pix_fmt": "yuvj420p",
+          "color_range": "pc",
+          "color_space": "bt470bg",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 258048,
+          "duration": "16.800000",
+          "bit_rate": "303760",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "504",
+          "extradata_size": 62,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "encoder": "Lavc63.24.100 h264_nvenc"
+          }
+        },
+        "audio": {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "mime_codec_string": "mp4a.40.2",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 1,
+          "channel_layout": "mono",
+          "bits_per_sample": 0,
+          "initial_padding": 1024,
+          "seek_preroll": 1024,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 809600,
+          "duration": "16.866667",
+          "bit_rate": "191852",
+          "nb_frames": "792",
+          "extradata_size": 5,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler"
+          }
+        },
+        "format": {
+          "filename": "/home/grim/Projects/reelforge/evidence/corpus/jobs/57a7187dd1e546139e4ec76f198245d2/clip-01/partial.mp4",
+          "nb_streams": 2,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "16.866667",
+          "size": "1063026",
+          "bit_rate": "504202",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf63.16.100"
+          }
+        }
+      },
+      "encoder": "h264_nvenc",
+      "contact_sheet": "evidence/corpus/03_educational_slides_sheet.png"
+    },
+    {
+      "name": "04_multi_scene_moving",
+      "category": "Multiple scene changes + moving subject",
+      "job_id": "338bb838aa2b4062b4ee7f153972b00c",
+      "state": "completed",
+      "wall_seconds": 9.64,
+      "semantic_clips": [
+        {
+          "start": 2433333,
+          "end": 12866667,
+          "score": 3.358,
+          "reasons": [
+            "semantic completeness",
+            "hook 1.00",
+            "payoff 0.40",
+            "topic coherence 0.50",
+            "info density 0.97",
+            "context-dependent opening penalty -0.90"
+          ],
+          "text": "and the camera cuts to a new angle? A smooth tracker follows gradual motion without jitter while scene boundary detection resets the crop immediately on a hard cut."
+        },
+        {
+          "start": 10933333,
+          "end": 17100000,
+          "score": 2.9649,
+          "reasons": [
+            "semantic completeness",
+            "hook 0.00",
+            "payoff 0.40",
+            "topic coherence 0.58",
+            "info density 0.95",
+            "context-dependent opening penalty -0.25"
+          ],
+          "text": "immediately on a hard cut. This keeps the subject centered without sluggish panning the cross cuts."
+        }
+      ],
+      "lexical_clip_texts": [
+        "What happens when a subject moves across the frame and the camera cuts to a new angle? A smooth tracker follows gradual motion without jitter while scene boundary detection resets the crop immediately on a hard cut.",
+        "immediately on a hard cut. This keeps the subject centered without sluggish panning the cross cuts."
+      ],
+      "vision": {
+        "src_width": 1280,
+        "src_height": 720,
+        "crop_width": 404,
+        "crop_height": 720,
+        "layout": "dynamic_crop",
+        "keyframes": [
+          {
+            "time_s": 0.0,
+            "x": 276,
+            "layout": "crop"
+          },
+          {
+            "time_s": 0.8,
+            "x": 292,
+            "layout": "crop"
+          },
+          {
+            "time_s": 1.0,
+            "x": 308,
+            "layout": "crop"
+          },
+          {
+            "time_s": 1.2,
+            "x": 326,
+            "layout": "crop"
+          },
+          {
+            "time_s": 1.4,
+            "x": 342,
+            "layout": "crop"
+          },
+          {
+            "time_s": 1.6,
+            "x": 358,
+            "layout": "crop"
+          },
+          {
+            "time_s": 1.8,
+            "x": 374,
+            "layout": "crop"
+          },
+          {
+            "time_s": 2.0,
+            "x": 392,
+            "layout": "crop"
+          },
+          {
+            "time_s": 2.2,
+            "x": 408,
+            "layout": "crop"
+          },
+          {
+            "time_s": 2.4,
+            "x": 424,
+            "layout": "crop"
+          },
+          {
+            "time_s": 2.6,
+            "x": 442,
+            "layout": "crop"
+          },
+          {
+            "time_s": 2.8,
+            "x": 458,
+            "layout": "crop"
+          },
+          {
+            "time_s": 3.0,
+            "x": 474,
+            "layout": "crop"
+          },
+          {
+            "time_s": 3.2,
+            "x": 492,
+            "layout": "crop"
+          },
+          {
+            "time_s": 3.4,
+            "x": 508,
+            "layout": "crop"
+          },
+          {
+            "time_s": 3.6,
+            "x": 526,
+            "layout": "crop"
+          },
+          {
+            "time_s": 3.8,
+            "x": 542,
+            "layout": "crop"
+          },
+          {
+            "time_s": 4.0,
+            "x": 558,
+            "layout": "crop"
+          },
+          {
+            "time_s": 4.2,
+            "x": 576,
+            "layout": "crop"
+          },
+          {
+            "time_s": 4.4,
+            "x": 592,
+            "layout": "crop"
+          },
+          {
+            "time_s": 4.6,
+            "x": 608,
+            "layout": "crop"
+          },
+          {
+            "time_s": 4.8,
+            "x": 626,
+            "layout": "crop"
+          },
+          {
+            "time_s": 5.0,
+            "x": 642,
+            "layout": "crop"
+          },
+          {
+            "time_s": 5.2,
+            "x": 658,
+            "layout": "crop"
+          },
+          {
+            "time_s": 5.4,
+            "x": 674,
+            "layout": "crop"
+          },
+          {
+            "time_s": 5.6,
+            "x": 692,
+            "layout": "crop"
+          },
+          {
+            "time_s": 5.8,
+            "x": 708,
+            "layout": "crop"
+          },
+          {
+            "time_s": 6.0,
+            "x": 726,
+            "layout": "crop"
+          },
+          {
+            "time_s": 6.2,
+            "x": 716,
+            "layout": "crop"
+          }
+        ],
+        "scene_cuts_s": [
+          6.2
+        ],
+        "tracks_observed": 2,
+        "no_face_samples": 0,
+        "total_samples": 53,
+        "multi_face_wide_samples": 0,
+        "note": "Primary subject uses persistence/size/centrality; not audio-visual active-speaker"
+      },
+      "output_meta": {
+        "duration": 10466667,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "level": 40,
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.640028",
+          "width": 1080,
+          "height": 1920,
+          "coded_width": 1080,
+          "coded_height": 1920,
+          "has_b_frames": 2,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "9:16",
+          "pix_fmt": "yuvj420p",
+          "color_range": "pc",
+          "color_space": "bt470bg",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "start_pts": 1024,
+          "start_time": "0.066667",
+          "duration_ts": 159744,
+          "duration": "10.400000",
+          "bit_rate": "1013566",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "312",
+          "extradata_size": 62,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "encoder": "Lavc63.24.100 h264_nvenc"
+          }
+        },
+        "audio": {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "mime_codec_string": "mp4a.40.2",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 1,
+          "channel_layout": "mono",
+          "bits_per_sample": 0,
+          "initial_padding": 1024,
+          "seek_preroll": 1024,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 500800,
+          "duration": "10.433333",
+          "bit_rate": "189684",
+          "nb_frames": "491",
+          "extradata_size": 5,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler"
+          }
+        },
+        "format": {
+          "filename": "/home/grim/Projects/reelforge/evidence/corpus/jobs/338bb838aa2b4062b4ee7f153972b00c/clip-01/partial.mp4",
+          "nb_streams": 2,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "10.466667",
+          "size": "1578916",
+          "bit_rate": "1206814",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf63.16.100"
+          }
+        }
+      },
+      "encoder": "h264_nvenc",
+      "contact_sheet": "evidence/corpus/04_multi_scene_moving_sheet.png"
+    },
+    {
+      "name": "05_noisy_background",
+      "category": "Background noise + talking head",
+      "job_id": "41f731ffd580492ca40f698b3a4bb5cb",
+      "state": "completed",
+      "wall_seconds": 7.56,
+      "semantic_clips": [
+        {
+          "start": 0,
+          "end": 9800000,
+          "score": 4.4641,
+          "reasons": [
+            "semantic completeness",
+            "hook 1.00",
+            "payoff 0.40",
+            "topic coherence 0.73",
+            "info density 0.95"
+          ],
+          "text": "Why does voice activity detection matter when background noise is present? Noise can confuse naive silence detectors into thinking someone is speaking continuously."
+        }
+      ],
+      "lexical_clip_texts": [
+        "Why does voice activity detection matter when background noise is present? Noise can confuse naive silence detectors into thinking someone is speaking continuously."
+      ],
+      "vision": {
+        "src_width": 1280,
+        "src_height": 720,
+        "crop_width": 404,
+        "crop_height": 720,
+        "layout": "dynamic_crop",
+        "keyframes": [
+          {
+            "time_s": 0.0,
+            "x": 436,
+            "layout": "crop"
+          }
+        ],
+        "scene_cuts_s": [],
+        "tracks_observed": 1,
+        "no_face_samples": 0,
+        "total_samples": 50,
+        "multi_face_wide_samples": 0,
+        "note": "Primary subject uses persistence/size/centrality; not audio-visual active-speaker"
+      },
+      "output_meta": {
+        "duration": 9800000,
+        "video": {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "level": 40,
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.640028",
+          "width": 1080,
+          "height": 1920,
+          "coded_width": 1080,
+          "coded_height": 1920,
+          "has_b_frames": 2,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "9:16",
+          "pix_fmt": "yuvj420p",
+          "color_range": "pc",
+          "color_space": "bt470bg",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 150528,
+          "duration": "9.800000",
+          "bit_rate": "317168",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "294",
+          "extradata_size": 62,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "encoder": "Lavc63.24.100 h264_nvenc"
+          }
+        },
+        "audio": {
+          "index": 1,
+          "codec_name": "aac",
+          "codec_long_name": "AAC (Advanced Audio Coding)",
+          "profile": "LC",
+          "codec_type": "audio",
+          "codec_tag_string": "mp4a",
+          "codec_tag": "0x6134706d",
+          "mime_codec_string": "mp4a.40.2",
+          "sample_fmt": "fltp",
+          "sample_rate": "48000",
+          "channels": 1,
+          "channel_layout": "mono",
+          "bits_per_sample": 0,
+          "initial_padding": 1024,
+          "seek_preroll": 1024,
+          "id": "0x2",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 470400,
+          "duration": "9.800000",
+          "bit_rate": "192101",
+          "nb_frames": "461",
+          "extradata_size": 5,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "SoundHandler"
+          }
+        },
+        "format": {
+          "filename": "/home/grim/Projects/reelforge/evidence/corpus/jobs/41f731ffd580492ca40f698b3a4bb5cb/clip-01/partial.mp4",
+          "nb_streams": 2,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "9.800000",
+          "size": "636897",
+          "bit_rate": "519915",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf63.16.100"
+          }
+        }
+      },
+      "encoder": "h264_nvenc",
+      "contact_sheet": "evidence/corpus/05_noisy_background_sheet.png"
+    }
+  ],
+  "benchmarks": {
+    "cpu_nvenc": {
+      "runs": [
+        {
+          "run": 0,
+          "cache": "cold",
+          "wall_seconds": 27.994,
+          "asr_seconds": 12.309,
+          "asr_rss_mib": 905.8,
+          "vision_seconds": 1.822,
+          "render_seconds": 12.663,
+          "render_rss_mib": 574.6
+        },
+        {
+          "run": 1,
+          "cache": "warm",
+          "wall_seconds": 15.587,
+          "asr_seconds": 0.0,
+          "asr_rss_mib": 0.0,
+          "vision_seconds": 1.828,
+          "render_seconds": 12.658,
+          "render_rss_mib": 574.8
+        },
+        {
+          "run": 2,
+          "cache": "warm",
+          "wall_seconds": 15.874,
+          "asr_seconds": 0.0,
+          "asr_rss_mib": 0.0,
+          "vision_seconds": 1.839,
+          "render_seconds": 12.916,
+          "render_rss_mib": 574.9
+        }
+      ],
+      "median_render_s": 12.663,
+      "median_warm_wall_s": 15.73,
+      "cold_asr_s": 12.309
+    },
+    "cuda_nvenc": {
+      "runs": [
+        {
+          "run": 0,
+          "cache": "cold",
+          "wall_seconds": 20.587,
+          "asr_seconds": 4.855,
+          "asr_rss_mib": 1508.0,
+          "vision_seconds": 1.845,
+          "render_seconds": 12.668,
+          "render_rss_mib": 575.9
+        },
+        {
+          "run": 1,
+          "cache": "warm",
+          "wall_seconds": 15.556,
+          "asr_seconds": 0.0,
+          "asr_rss_mib": 0.0,
+          "vision_seconds": 1.841,
+          "render_seconds": 12.615,
+          "render_rss_mib": 575.9
+        },
+        {
+          "run": 2,
+          "cache": "warm",
+          "wall_seconds": 15.473,
+          "asr_seconds": 0.0,
+          "asr_rss_mib": 0.0,
+          "vision_seconds": 1.901,
+          "render_seconds": 12.556,
+          "render_rss_mib": 576.1
+        }
+      ],
+      "median_render_s": 12.615,
+      "median_warm_wall_s": 15.514,
+      "cold_asr_s": 4.855
+    },
+    "cuda_x264": {
+      "runs": [
+        {
+          "run": 0,
+          "cache": "cold",
+          "wall_seconds": 22.908,
+          "asr_seconds": 4.914,
+          "asr_rss_mib": 1493.6,
+          "vision_seconds": 1.846,
+          "render_seconds": 14.904,
+          "render_rss_mib": 577.8
+        },
+        {
+          "run": 1,
+          "cache": "warm",
+          "wall_seconds": 18.086,
+          "asr_seconds": 0.0,
+          "asr_rss_mib": 0.0,
+          "vision_seconds": 1.879,
+          "render_seconds": 15.145,
+          "render_rss_mib": 580.2
+        },
+        {
+          "run": 2,
+          "cache": "warm",
+          "wall_seconds": 17.639,
+          "asr_seconds": 0.0,
+          "asr_rss_mib": 0.0,
+          "vision_seconds": 1.809,
+          "render_seconds": 14.825,
+          "render_rss_mib": 580.3
+        }
+      ],
+      "median_render_s": 14.904,
+      "median_warm_wall_s": 17.862,
+      "cold_asr_s": 4.914
+    }
+  }
+}

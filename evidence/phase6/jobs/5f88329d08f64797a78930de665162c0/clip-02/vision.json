@@ -1,0 +1,34 @@
+{
+  "src_width": 1280,
+  "src_height": 720,
+  "crop_width": 404,
+  "crop_height": 720,
+  "layout": "dynamic_crop",
+  "keyframes": [
+    {
+      "time_s": 0.0,
+      "x": 436,
+      "layout": "dynamic_crop"
+    }
+  ],
+  "scene_cuts_s": [],
+  "tracks_observed": 1,
+  "no_face_samples": 0,
+  "total_samples": 35,
+  "multi_face_wide_samples": 0,
+  "detector_backend": "haar",
+  "content_saliency": 0.196,
+  "split_centers": null,
+  "pip_face_center": [
+    638,
+    342
+  ],
+  "stability": {
+    "mean_pan_px_per_s": 0.0,
+    "max_pan_px_per_s": 0.0,
+    "reversal_count": 0,
+    "subject_retention_ratio": 1.0
+  },
+  "layout_reason": "Single dominant subject tracked with Kalman/ByteTrack + headroom framing",
+  "note": "Primary subject uses persistence/size/headroom; not verified active-speaker ID"
+}

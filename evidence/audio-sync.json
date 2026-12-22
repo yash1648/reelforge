@@ -1,0 +1,16 @@
+[
+  {
+    "encoder": "h264_nvenc",
+    "best_lag_samples": 0,
+    "sample_rate": 16000,
+    "correlation": 0.9999930262565613,
+    "method": "PCM normalized correlation over +/-50ms; source offset uses timeline"
+  },
+  {
+    "encoder": "libx264",
+    "best_lag_samples": 0,
+    "sample_rate": 16000,
+    "correlation": 0.9999930262565613,
+    "method": "PCM normalized correlation over +/-50ms; source offset uses timeline"
+  }
+]

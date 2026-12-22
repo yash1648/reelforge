@@ -1,0 +1,50 @@
+{
+  "wall_seconds": 5.678618786000698,
+  "processes": [
+    {
+      "executable": "ffprobe",
+      "wall_seconds": 0.14774799899987556,
+      "sampled_peak_rss_bytes": 14430208,
+      "sampled_cpu_seconds": 0.08,
+      "sampled_cpu_percent": 54.146249385121884,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "ffprobe",
+      "wall_seconds": 0.17756854800063593,
+      "sampled_peak_rss_bytes": 15372288,
+      "sampled_cpu_seconds": 0.08,
+      "sampled_cpu_percent": 45.05302369184969,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "ffmpeg",
+      "wall_seconds": 0.15570668700001988,
+      "sampled_peak_rss_bytes": 57548800,
+      "sampled_cpu_seconds": 0.09,
+      "sampled_cpu_percent": 57.80098577268458,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "python",
+      "wall_seconds": 3.205177003999779,
+      "sampled_peak_rss_bytes": 1505996800,
+      "sampled_cpu_seconds": 5.83,
+      "sampled_cpu_percent": 181.89323063046666,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "reelforge.vision",
+      "wall_seconds": 0.9273105410002245,
+      "layout": "dynamic_crop",
+      "scene_cuts": 0,
+      "tracks_observed": 1
+    }
+  ],
+  "gpu_utilization": null,
+  "measurement": "50ms sampled process-tree RSS and CPU; GPU not sampled"
+}

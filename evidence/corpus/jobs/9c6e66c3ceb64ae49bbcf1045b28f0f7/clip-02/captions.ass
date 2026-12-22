@@ -1,0 +1,17 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Adwaita Sans,72,&H0000D7FF,&H00FFFFFF,&H00121212,&H80000000,-1,0,0,0,100,100,0,0,1,4.0,2.0,2,120,120,340,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:01.29,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf28}when {\kf22}they {\kf24}stay {\kf40\b1}focused
+Dialogue: 0,0:00:01.29,0:00:02.47,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf22}on {\kf16}a {\kf26}single {\kf54\b1}problem?
+Dialogue: 0,0:00:02.69,0:00:03.89,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf28\b1}Because {\kf42\b1}viewers {\kf50}decide
+Dialogue: 0,0:00:03.89,0:00:04.27,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf38\b1}quickly
+Dialogue: 0,0:00:04.27,0:00:05.29,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf26\b1}whether {\kf22}an {\kf54\b1}explanation
+Dialogue: 0,0:00:05.29,0:00:06.61,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf52\b1}respects {\kf36}their {\kf44}time.

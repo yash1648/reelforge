@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[project]
+name = "reelforge"
+version = "0.1.0"
+description = "Local-first, inspectable vertical video editing"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["faster-whisper>=1.2,<2", "httpx>=0.28,<1", "psutil>=7,<8", "Pillow>=11,<13", "fonttools>=4.55,<5", "numpy>=2,<3", "opencv-python-headless>=4.10,<5"]
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.14", "mypy>=1.15", "types-psutil"]
+cuda = ["nvidia-cublas-cu12>=12.4,<13", "nvidia-cudnn-cu12>=9,<10"]
+embed = ["onnxruntime>=1.20", "tokenizers>=0.21"]
+studio = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "pydantic>=2.10,<3", "python-multipart>=0.0.20,<1"]
+[project.scripts]
+reelforge = "reelforge.cli:main"
+[tool.ruff]
+line-length = 100
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+[tool.pytest.ini_options]
+testpaths = ["tests"]

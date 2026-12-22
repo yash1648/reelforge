@@ -1,0 +1,11 @@
+All checks passed!
+19 files already formatted
+Success: no issues found in 12 source files
+.....................                                                    [100%]
+21 passed in 12.59s
+Building source distribution...
+Building wheel from source distribution...
+Successfully built dist/reelforge-0.1.0.tar.gz
+Successfully built dist/reelforge-0.1.0-py3-none-any.whl
+Resolved 43 packages in 2ms
+Checked 41 packages in 1ms

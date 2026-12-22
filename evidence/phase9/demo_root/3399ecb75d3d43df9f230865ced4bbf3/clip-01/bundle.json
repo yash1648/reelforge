@@ -1,0 +1,174 @@
+{
+  "schema_version": 2,
+  "reel_index": 1,
+  "profile": "educational",
+  "classification": "verified",
+  "quality_index": 98.8,
+  "artifacts": {
+    "video": "reel.mp4",
+    "subtitles_srt": "captions.srt",
+    "subtitles_ass": "captions.ass",
+    "creative_timeline": "creative.json",
+    "vision_plan": "vision.json",
+    "multimodal": "multimodal.json",
+    "quality_report": "quality_report.json"
+  },
+  "source_interval_s": {
+    "start": 3.4,
+    "end": 17.567,
+    "duration": 14.167
+  },
+  "ranking": {
+    "score": 5.8081,
+    "reasons": [
+      "embedder:tfidf-lsa-v1",
+      "hook:question 1.00",
+      "completeness 1.00",
+      "payoff 1.00",
+      "topic coherence 0.58",
+      "info density 0.95",
+      "narrative:question_answer,claim_explanation",
+      "acoustic 0.78"
+    ]
+  },
+  "publishing_metadata": {
+    "title": "Why do short tutorials work best when they focus",
+    "description": "Why do short tutorials work best when they focus on one clear problem? Because viewers decide within three seconds whether your explanation is worth their time. Start with the exact outcome, remove un",
+    "hashtags": [
+      "#short",
+      "#tutorials",
+      "#work",
+      "#best",
+      "#focus"
+    ],
+    "auto_published": false
+  },
+  "director_decisions": null,
+  "asset_provenance": [],
+  "qc_report": {
+    "passed": true,
+    "checks": {
+      "resolution": "1080x1920",
+      "duration_s": 14.167,
+      "av_start_offset_s": 0.0,
+      "av_duration_diff_s": 0.0,
+      "black_seconds": 0,
+      "freeze_seconds": 3.833,
+      "loudness": {
+        "integrated_lufs": -14.04,
+        "true_peak_dbtp": -1.44,
+        "lra_lu": 0.8,
+        "target_lufs": -14.0,
+        "compliant": true
+      }
+    },
+    "issues": [],
+    "repair_applied": null
+  },
+  "quality_report": {
+    "schema_version": 1,
+    "policy_version": "qa-policy-v1",
+    "classification": "verified",
+    "quality_index": 98.8,
+    "category_scores": {
+      "technical": 100.0,
+      "caption": 100.0,
+      "visual": 100.0,
+      "audio": 100.0,
+      "editorial": 95.0,
+      "creative": 100.0
+    },
+    "evidence_coverage": 1.0,
+    "checks": [
+      {
+        "id": "technical",
+        "category": "technical",
+        "status": "passed",
+        "score": 100.0,
+        "findings": [],
+        "evidence": {
+          "resolution": "1080x1920",
+          "duration_s": 14.167,
+          "av_start_offset_s": 0.0,
+          "av_duration_diff_s": 0.0,
+          "black_seconds": 0,
+          "freeze_seconds": 3.833
+        }
+      },
+      {
+        "id": "caption",
+        "category": "caption",
+        "status": "passed",
+        "score": 100.0,
+        "findings": [],
+        "evidence": {
+          "cue_count": 11,
+          "max_cps": 23.1,
+          "overlaps": 0
+        }
+      },
+      {
+        "id": "visual",
+        "category": "visual",
+        "status": "passed",
+        "score": 100.0,
+        "findings": [],
+        "evidence": {
+          "stability": {
+            "mean_pan_px_per_s": 0.0,
+            "max_pan_px_per_s": 0.0,
+            "reversal_count": 0,
+            "subject_retention_ratio": 1.0
+          },
+          "mean_luma": 69.1
+        }
+      },
+      {
+        "id": "audio",
+        "category": "audio",
+        "status": "passed",
+        "score": 100.0,
+        "findings": [],
+        "evidence": {
+          "integrated_lufs": -14.04,
+          "true_peak_dbtp": -1.44,
+          "lra_lu": 0.8,
+          "target_lufs": -14.0,
+          "compliant": true
+        }
+      },
+      {
+        "id": "editorial",
+        "category": "editorial",
+        "status": "passed",
+        "score": 95.0,
+        "findings": [],
+        "evidence": {
+          "reasons": [
+            "embedder:tfidf-lsa-v1",
+            "hook:question 1.00",
+            "completeness 1.00",
+            "payoff 1.00",
+            "topic coherence 0.58",
+            "info density 0.95",
+            "narrative:question_answer,claim_explanation",
+            "acoustic 0.78"
+          ]
+        }
+      },
+      {
+        "id": "creative",
+        "category": "creative",
+        "status": "passed",
+        "score": 100.0,
+        "findings": [],
+        "evidence": {}
+      }
+    ],
+    "findings": [],
+    "repair_history": [],
+    "duration_ms": 2324.8,
+    "note": "Editorial scores are heuristic indicators, NOT validated virality probabilities. Skipped/unavailable checks are excluded from averages rather than marked passed."
+  },
+  "human_review_required": false
+}

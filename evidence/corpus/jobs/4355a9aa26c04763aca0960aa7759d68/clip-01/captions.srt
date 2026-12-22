@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:00,880
+What happens when a
+
+2
+00:00:00,880 --> 00:00:01,940
+subject moves across
+
+3
+00:00:01,940 --> 00:00:02,760
+the frame and the
+
+4
+00:00:02,760 --> 00:00:04,000
+camera cuts to a new
+
+5
+00:00:04,000 --> 00:00:04,380
+angle?
+
+6
+00:00:04,620 --> 00:00:05,300
+A smooth tracker
+
+7
+00:00:05,300 --> 00:00:06,920
+follows gradual motion
+
+8
+00:00:06,920 --> 00:00:08,400
+without jitter while
+
+9
+00:00:08,400 --> 00:00:09,260
+scene boundary
+
+10
+00:00:09,260 --> 00:00:10,260
+detection resets
+
+11
+00:00:10,260 --> 00:00:11,620
+the crop immediately on
+
+12
+00:00:11,620 --> 00:00:12,240
+a hard cut.

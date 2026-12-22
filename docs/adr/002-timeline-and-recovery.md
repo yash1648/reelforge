@@ -1,0 +1,2 @@
+# ADR 002 — Versioned microsecond IR and explicit restart
+Accepted 2026-12-22. Persist validated half-open clip intervals, frame-aligned at 30fps, and immutable source/transcript evidence. SQLite is orchestration state, JSON artifacts are reviewable plans. Lock-based crash detection; restart into a new job instead of pretending arbitrary partially completed stages can resume safely. Consequence: duplicate source copies/storage; cache reduces repeated ASR.

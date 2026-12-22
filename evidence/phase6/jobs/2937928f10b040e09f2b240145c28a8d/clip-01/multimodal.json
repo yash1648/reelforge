@@ -1,0 +1,15 @@
+{
+  "audio": {
+    "rms_energy": 0.901,
+    "energy_variation": 0.79,
+    "pitch_variation_proxy": 0.491,
+    "silence_ratio": 0.138,
+    "pause_count": 2,
+    "longest_pause_s": 0.36,
+    "energy_burst_candidates": 1
+  },
+  "visual_suitability": 0.5,
+  "face_presence_ratio": 0.0,
+  "scene_cuts": 0,
+  "active_speaker_probe": null
+}

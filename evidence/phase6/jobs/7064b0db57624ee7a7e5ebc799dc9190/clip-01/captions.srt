@@ -1,0 +1,52 @@
+1
+00:00:00,140 --> 00:00:01,780
+Why do short tutorials
+work best
+
+2
+00:00:01,780 --> 00:00:03,000
+when they focus on one
+
+3
+00:00:03,000 --> 00:00:03,880
+clear problem?
+
+4
+00:00:04,100 --> 00:00:05,200
+Because viewers decide
+
+5
+00:00:05,200 --> 00:00:06,240
+within three seconds
+
+6
+00:00:06,240 --> 00:00:06,740
+whether your
+
+7
+00:00:06,740 --> 00:00:07,780
+explanation is worth
+
+8
+00:00:07,780 --> 00:00:08,460
+their time.
+
+9
+00:00:08,780 --> 00:00:09,680
+Start with the exact
+
+10
+00:00:09,680 --> 00:00:11,000
+outcome, remove
+
+11
+00:00:11,000 --> 00:00:12,340
+unnecessary setup,
+
+12
+00:00:12,640 --> 00:00:13,460
+and show the result
+
+13
+00:00:13,460 --> 00:00:14,000
+clearly.

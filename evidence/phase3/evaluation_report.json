@@ -1,0 +1,358 @@
+{
+  "long_form_benchmark": {
+    "source_duration_min": 60,
+    "segments_count": 200,
+    "lexical_seconds": 0.0111,
+    "semantic_hierarchical_seconds": 0.1669,
+    "lexical_top_starts_s": [
+      0.0,
+      17.9,
+      35.9,
+      71.9,
+      89.9
+    ],
+    "semantic_top_clips": [
+      {
+        "start_s": 17.9,
+        "end_s": 52.2,
+        "score": 5.6101,
+        "reasons": [
+          "embedder:tfidf-lsa-v1",
+          "hook:question 1.00",
+          "completeness 1.00",
+          "payoff 1.00",
+          "topic coherence 0.72",
+          "info density 0.88",
+          "narrative:question_answer"
+        ],
+        "text_preview": "How should you structure a technical tutorial? Start with the mistake viewers make, explai"
+      },
+      {
+        "start_s": 89.9,
+        "end_s": 124.2,
+        "score": 5.6101,
+        "reasons": [
+          "embedder:tfidf-lsa-v1",
+          "hook:question 1.00",
+          "completeness 1.00",
+          "payoff 1.00",
+          "topic coherence 0.72",
+          "info density 0.88",
+          "narrative:question_answer"
+        ],
+        "text_preview": "How should you structure a technical tutorial? Start with the mistake viewers make, explai"
+      },
+      {
+        "start_s": 161.9,
+        "end_s": 196.2,
+        "score": 5.6101,
+        "reasons": [
+          "embedder:tfidf-lsa-v1",
+          "hook:question 1.00",
+          "completeness 1.00",
+          "payoff 1.00",
+          "topic coherence 0.72",
+          "info density 0.88",
+          "narrative:question_answer"
+        ],
+        "text_preview": "How should you structure a technical tutorial? Start with the mistake viewers make, explai"
+      },
+      {
+        "start_s": 233.9,
+        "end_s": 268.2,
+        "score": 5.6101,
+        "reasons": [
+          "embedder:tfidf-lsa-v1",
+          "hook:question 1.00",
+          "completeness 1.00",
+          "payoff 1.00",
+          "topic coherence 0.72",
+          "info density 0.88",
+          "narrative:question_answer"
+        ],
+        "text_preview": "How should you structure a technical tutorial? Start with the mistake viewers make, explai"
+      },
+      {
+        "start_s": 305.9,
+        "end_s": 340.2,
+        "score": 5.6101,
+        "reasons": [
+          "embedder:tfidf-lsa-v1",
+          "hook:question 1.00",
+          "completeness 1.00",
+          "payoff 1.00",
+          "topic coherence 0.72",
+          "info density 0.88",
+          "narrative:question_answer"
+        ],
+        "text_preview": "How should you structure a technical tutorial? Start with the mistake viewers make, explai"
+      }
+    ]
+  },
+  "live_ollama_comparison": {
+    "gpu_before": {
+      "available": true,
+      "name": "NVIDIA GeForce GTX 1650 Ti",
+      "total_mib": 4096,
+      "used_mib": 42,
+      "free_mib": 3688,
+      "utilization_pct": 38
+    },
+    "gpu_after_llm": {
+      "available": true,
+      "name": "NVIDIA GeForce GTX 1650 Ti",
+      "total_mib": 4096,
+      "used_mib": 2243,
+      "free_mib": 1487,
+      "utilization_pct": 18
+    },
+    "A_lexical": {
+      "job_id": "cb100525c7434f9083cbd094270913f1",
+      "state": "completed",
+      "error": null,
+      "wall_seconds": 15.075,
+      "top_clip": {
+        "start": 26266667,
+        "end": 36500000,
+        "score": 3.9694,
+        "reasons": [
+          "sentence ending",
+          "speech density 0.97",
+          "lexical relevance 0.00",
+          "heuristic hook"
+        ],
+        "text": "Finally, how can you verify that your edit actually communicates clearly, watch the final export without sound and check that every caption is readable and complete."
+      },
+      "director_plan": null,
+      "multimodal": {
+        "audio": {
+          "rms_energy": 0.734,
+          "energy_variation": 0.892,
+          "pitch_variation_proxy": 0.586,
+          "silence_ratio": 0.188,
+          "pause_count": 2,
+          "longest_pause_s": 0.36,
+          "energy_burst_candidates": 4
+        },
+        "visual_suitability": 1.0,
+        "face_presence_ratio": 1.0,
+        "scene_cuts": 0,
+        "active_speaker_probe": {
+          "correlation": 0.0,
+          "status": "insufficient_signal",
+          "note": "Lip-region motion vs audio RMS proxy only; NOT verified speaker identity. Dedicated TalkNet/LR-ASD model required for true active-speaker detection (Phase 4)."
+        }
+      },
+      "reel_exists": true
+    },
+    "B_semantic_narrative": {
+      "job_id": "51836b31b5e24c5b9e4dd40f1cedab80",
+      "state": "completed",
+      "error": null,
+      "wall_seconds": 8.84,
+      "top_clip": {
+        "start": 3400000,
+        "end": 17600000,
+        "score": 4.9815,
+        "reasons": [
+          "embedder:tfidf-lsa-v1",
+          "hook:question 0.65",
+          "completeness 1.00",
+          "payoff 1.00",
+          "topic coherence 0.41",
+          "info density 0.95",
+          "narrative:question_answer,claim_explanation"
+        ],
+        "text": "Why do short tutorials work best when they focus on one clear problem? Because viewers decide within three seconds whether your explanation is worth their time. Start with the exact outcome, remove unnecessary setup, and show the result clearly."
+      },
+      "director_plan": null,
+      "multimodal": {
+        "audio": null,
+        "visual_suitability": 1.0,
+        "face_presence_ratio": 1.0,
+        "scene_cuts": 0,
+        "active_speaker_probe": null
+      },
+      "reel_exists": true
+    },
+    "C_ollama_director_cold": {
+      "job_id": "6f92887bd8d34aa9821399d40b8c8885",
+      "state": "completed",
+      "error": null,
+      "wall_seconds": 29.229,
+      "top_clip": {
+        "start": 3400000,
+        "end": 17600000,
+        "score": 4.9815,
+        "reasons": [
+          "embedder:tfidf-lsa-v1",
+          "hook:question 0.65",
+          "completeness 1.00",
+          "payoff 1.00",
+          "topic coherence 0.41",
+          "info density 0.95",
+          "narrative:question_answer,claim_explanation",
+          "director:Candidate 0 has the highest baseline score (4.9815) and contains the most relevant information to the topic of short tutorials focusing on one clear problem. The context before and after also aligns w"
+        ],
+        "text": "Why do short tutorials work best when they focus on one clear problem? Because viewers decide within three seconds whether your explanation is worth their time. Start with the exact outcome, remove unnecessary setup, and show the result clearly."
+      },
+      "director_plan": {
+        "version": 1,
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "cached": false,
+        "clips": [
+          {
+            "candidate_id": 0,
+            "start_us": 3400000,
+            "end_us": 17600000,
+            "evidence_segment_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "caption_preset": "bold_kinetic",
+            "emphasis_words": [],
+            "framing": "fit",
+            "dynamic_zoom": "none",
+            "trim_leading_silence_us": 0,
+            "pace": "normal",
+            "title": "",
+            "description": "The clip starts with a setup and then directly addresses the core question about why short tutorials work best when they focus on one clear problem. It emphasizes the importance of viewers deciding qu",
+            "rationale": "Candidate 0 has the highest baseline score (4.9815) and contains the most relevant information to the topic of short tutorials focusing on one clear problem. The context before and after also aligns w",
+            "unsupported_suggestions": []
+          },
+          {
+            "candidate_id": 1,
+            "start_us": 19500000,
+            "end_us": 26333333,
+            "evidence_segment_indices": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "caption_preset": "bold_kinetic",
+            "emphasis_words": [],
+            "framing": "fit",
+            "dynamic_zoom": "none",
+            "trim_leading_silence_us": 0,
+            "pace": "normal",
+            "title": "",
+            "description": "The clip continues the discussion by explaining why short tutorials work best when they stay focused on a single problem and viewers decide quickly whether an explanation is worth their time.",
+            "rationale": "Candidate 1 provides additional context about short tutorials staying focused on a single problem and viewers deciding quickly whether an explanation respects their time. This clip is relevant but les",
+            "unsupported_suggestions": []
+          }
+        ],
+        "inference": {
+          "cached": false,
+          "latency_ms": 17210.38,
+          "usage": {
+            "prompt_tokens": 1301,
+            "completion_tokens": 318
+          }
+        }
+      },
+      "multimodal": {
+        "audio": null,
+        "visual_suitability": 0.5,
+        "face_presence_ratio": 0.0,
+        "scene_cuts": 0,
+        "active_speaker_probe": null
+      },
+      "reel_exists": true
+    },
+    "D_ollama_director_warm": {
+      "job_id": "b426d3df3bd84b6abb5f932f30212ed7",
+      "state": "completed",
+      "error": null,
+      "wall_seconds": 11.751,
+      "top_clip": {
+        "start": 3400000,
+        "end": 17600000,
+        "score": 4.9815,
+        "reasons": [
+          "embedder:tfidf-lsa-v1",
+          "hook:question 0.65",
+          "completeness 1.00",
+          "payoff 1.00",
+          "topic coherence 0.41",
+          "info density 0.95",
+          "narrative:question_answer,claim_explanation",
+          "director:Candidate 0 has the highest baseline score (4.9815) and contains the most relevant information to the topic of short tutorials focusing on one clear problem. The context before and after also aligns w"
+        ],
+        "text": "Why do short tutorials work best when they focus on one clear problem? Because viewers decide within three seconds whether your explanation is worth their time. Start with the exact outcome, remove unnecessary setup, and show the result clearly."
+      },
+      "director_plan": {
+        "version": 1,
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "cached": true,
+        "clips": [
+          {
+            "candidate_id": 0,
+            "start_us": 3400000,
+            "end_us": 17600000,
+            "evidence_segment_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "caption_preset": "bold_kinetic",
+            "emphasis_words": [],
+            "framing": "fit",
+            "dynamic_zoom": "none",
+            "trim_leading_silence_us": 0,
+            "pace": "normal",
+            "title": "",
+            "description": "The clip starts with a setup and then directly addresses the core question about why short tutorials work best when they focus on one clear problem. It emphasizes the importance of viewers deciding qu",
+            "rationale": "Candidate 0 has the highest baseline score (4.9815) and contains the most relevant information to the topic of short tutorials focusing on one clear problem. The context before and after also aligns w",
+            "unsupported_suggestions": []
+          },
+          {
+            "candidate_id": 1,
+            "start_us": 19500000,
+            "end_us": 26333333,
+            "evidence_segment_indices": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "caption_preset": "bold_kinetic",
+            "emphasis_words": [],
+            "framing": "fit",
+            "dynamic_zoom": "none",
+            "trim_leading_silence_us": 0,
+            "pace": "normal",
+            "title": "",
+            "description": "The clip continues the discussion by explaining why short tutorials work best when they stay focused on a single problem and viewers decide quickly whether an explanation is worth their time.",
+            "rationale": "Candidate 1 provides additional context about short tutorials staying focused on a single problem and viewers deciding quickly whether an explanation respects their time. This clip is relevant but les",
+            "unsupported_suggestions": []
+          }
+        ],
+        "inference": {
+          "cached": true,
+          "latency_ms": 0.0,
+          "usage": {}
+        }
+      },
+      "multimodal": {
+        "audio": null,
+        "visual_suitability": 0.5,
+        "face_presence_ratio": 0.0,
+        "scene_cuts": 0,
+        "active_speaker_probe": null
+      },
+      "reel_exists": true
+    },
+    "contact_sheet": "evidence/phase3/ollama_director_sheet.png",
+    "human_review_status": "pending"
+  }
+}

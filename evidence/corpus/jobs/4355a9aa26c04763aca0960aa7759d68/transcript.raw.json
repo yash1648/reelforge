@@ -1,0 +1,271 @@
+{
+  "segments": [
+    {
+      "start": 0,
+      "end": 4380000,
+      "text": " What happens when a subject moves across the frame and the camera cuts to a new angle?",
+      "words": [
+        {
+          "start": 0,
+          "end": 120000,
+          "text": " What"
+        },
+        {
+          "start": 120000,
+          "end": 440000,
+          "text": " happens"
+        },
+        {
+          "start": 440000,
+          "end": 720000,
+          "text": " when"
+        },
+        {
+          "start": 720000,
+          "end": 880000,
+          "text": " a"
+        },
+        {
+          "start": 880000,
+          "end": 1180000,
+          "text": " subject"
+        },
+        {
+          "start": 1180000,
+          "end": 1560000,
+          "text": " moves"
+        },
+        {
+          "start": 1560000,
+          "end": 1940000,
+          "text": " across"
+        },
+        {
+          "start": 1940000,
+          "end": 2180000,
+          "text": " the"
+        },
+        {
+          "start": 2180000,
+          "end": 2460000,
+          "text": " frame"
+        },
+        {
+          "start": 2460000,
+          "end": 2660000,
+          "text": " and"
+        },
+        {
+          "start": 2660000,
+          "end": 2760000,
+          "text": " the"
+        },
+        {
+          "start": 2760000,
+          "end": 3040000,
+          "text": " camera"
+        },
+        {
+          "start": 3040000,
+          "end": 3360000,
+          "text": " cuts"
+        },
+        {
+          "start": 3360000,
+          "end": 3660000,
+          "text": " to"
+        },
+        {
+          "start": 3660000,
+          "end": 3760000,
+          "text": " a"
+        },
+        {
+          "start": 3760000,
+          "end": 4000000,
+          "text": " new"
+        },
+        {
+          "start": 4000000,
+          "end": 4380000,
+          "text": " angle?"
+        }
+      ]
+    },
+    {
+      "start": 4620000,
+      "end": 10260000,
+      "text": " A smooth tracker follows gradual motion without jitter while scene boundary detection resets",
+      "words": [
+        {
+          "start": 4620000,
+          "end": 4640000,
+          "text": " A"
+        },
+        {
+          "start": 4640000,
+          "end": 4940000,
+          "text": " smooth"
+        },
+        {
+          "start": 4940000,
+          "end": 5300000,
+          "text": " tracker"
+        },
+        {
+          "start": 5300000,
+          "end": 5780000,
+          "text": " follows"
+        },
+        {
+          "start": 5780000,
+          "end": 6380000,
+          "text": " gradual"
+        },
+        {
+          "start": 6380000,
+          "end": 6920000,
+          "text": " motion"
+        },
+        {
+          "start": 6920000,
+          "end": 7600000,
+          "text": " without"
+        },
+        {
+          "start": 7600000,
+          "end": 8020000,
+          "text": " jitter"
+        },
+        {
+          "start": 8020000,
+          "end": 8400000,
+          "text": " while"
+        },
+        {
+          "start": 8400000,
+          "end": 8760000,
+          "text": " scene"
+        },
+        {
+          "start": 8760000,
+          "end": 9260000,
+          "text": " boundary"
+        },
+        {
+          "start": 9260000,
+          "end": 9760000,
+          "text": " detection"
+        },
+        {
+          "start": 9760000,
+          "end": 10260000,
+          "text": " resets"
+        }
+      ]
+    },
+    {
+      "start": 10260000,
+      "end": 12240000,
+      "text": " the crop immediately on a hard cut.",
+      "words": [
+        {
+          "start": 10260000,
+          "end": 10440000,
+          "text": " the"
+        },
+        {
+          "start": 10440000,
+          "end": 10720000,
+          "text": " crop"
+        },
+        {
+          "start": 10720000,
+          "end": 11240000,
+          "text": " immediately"
+        },
+        {
+          "start": 11240000,
+          "end": 11620000,
+          "text": " on"
+        },
+        {
+          "start": 11620000,
+          "end": 11740000,
+          "text": " a"
+        },
+        {
+          "start": 11740000,
+          "end": 11980000,
+          "text": " hard"
+        },
+        {
+          "start": 11980000,
+          "end": 12240000,
+          "text": " cut."
+        }
+      ]
+    },
+    {
+      "start": 12500000,
+      "end": 16580000,
+      "text": " This keeps the subject centered without sluggish panning across cuts.",
+      "words": [
+        {
+          "start": 12500000,
+          "end": 12680000,
+          "text": " This"
+        },
+        {
+          "start": 12680000,
+          "end": 13000000,
+          "text": " keeps"
+        },
+        {
+          "start": 13000000,
+          "end": 13260000,
+          "text": " the"
+        },
+        {
+          "start": 13260000,
+          "end": 13640000,
+          "text": " subject"
+        },
+        {
+          "start": 13640000,
+          "end": 14160000,
+          "text": " centered"
+        },
+        {
+          "start": 14160000,
+          "end": 14880000,
+          "text": " without"
+        },
+        {
+          "start": 14880000,
+          "end": 15360000,
+          "text": " sluggish"
+        },
+        {
+          "start": 15360000,
+          "end": 15840000,
+          "text": " panning"
+        },
+        {
+          "start": 15840000,
+          "end": 16180000,
+          "text": " across"
+        },
+        {
+          "start": 16180000,
+          "end": 16580000,
+          "text": " cuts."
+        }
+      ]
+    }
+  ],
+  "language": "en",
+  "engine": "faster-whisper:/home/grim/Projects/reelforge/evidence/models/small.en:cuda",
+  "warnings": [],
+  "requested_device": "auto"
+}

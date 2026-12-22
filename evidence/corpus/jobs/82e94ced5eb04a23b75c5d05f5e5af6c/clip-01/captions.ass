@@ -1,0 +1,23 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Adwaita Sans,72,&H0000D7FF,&H00FFFFFF,&H00121212,&H80000000,-1,0,0,0,100,100,0,0,1,4.0,2.0,2,120,120,340,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.12,0:00:01.34,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf26}when {\kf18}they {\kf30}focus {\kf28}on {\kf20}one
+Dialogue: 0,0:00:01.34,0:00:02.18,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf34}clear {\kf50\b1}problem?
+Dialogue: 0,0:00:02.40,0:00:03.56,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf26\b1}Because {\kf40\b1}viewers {\kf50}decide
+Dialogue: 0,0:00:03.56,0:00:04.62,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf28}within {\kf34}three {\kf44\b1}seconds
+Dialogue: 0,0:00:04.62,0:00:05.14,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf26\b1}whether {\kf26}your
+Dialogue: 0,0:00:05.14,0:00:06.26,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf48\b1}explanation {\kf42}is {\kf22}worth
+Dialogue: 0,0:00:06.26,0:00:06.90,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf26}their {\kf38}time.
+Dialogue: 0,0:00:07.22,0:00:08.14,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf20}Start {\kf24}with {\kf12}the {\kf36}exact
+Dialogue: 0,0:00:08.14,0:00:09.40,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf54\b1}outcome, {\k44}{\kf28}remove
+Dialogue: 0,0:00:09.40,0:00:10.70,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf66\b1}unnecessary {\kf64}setup,
+Dialogue: 0,0:00:11.10,0:00:11.90,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf18}and {\kf18}show {\kf14}the {\kf30}result
+Dialogue: 0,0:00:11.90,0:00:12.48,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf58\b1}clearly.

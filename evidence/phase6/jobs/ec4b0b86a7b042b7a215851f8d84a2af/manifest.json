@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "job_id": "ec4b0b86a7b042b7a215851f8d84a2af",
+  "profile": "educational",
+  "profile_reason": "Educational discourse markers (edu_hits=4)",
+  "reel_count": 2,
+  "reels": [
+    {
+      "reel_index": 1,
+      "bundle_path": "clip-01/bundle.json",
+      "video_path": "clip-01/reel.mp4",
+      "title": "Why do short tutorials work best when they focus",
+      "duration_s": 14.2,
+      "qc_passed": true
+    },
+    {
+      "reel_index": 2,
+      "bundle_path": "clip-02/bundle.json",
+      "video_path": "clip-02/reel.mp4",
+      "title": "when they stay focused on a single problem? Because",
+      "duration_s": 6.833,
+      "qc_passed": true
+    }
+  ]
+}

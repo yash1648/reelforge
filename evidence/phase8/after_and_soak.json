@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "optimized_asr": {
+    "engine": "faster-whisper:/home/grim/Projects/reelforge/evidence/models/small.en:cuda:int8_float16",
+    "compute_type": "int8_float16",
+    "cpu_threads": 8,
+    "wall_s": 3.519,
+    "segments": 14,
+    "word_count": 99,
+    "warnings": []
+  },
+  "optimized_render": {
+    "encoder": "h264_nvenc",
+    "failed_encoders": [],
+    "wall_s": 1.928,
+    "size_kb": 336.1
+  },
+  "audio_window_equivalence": true,
+  "soak": {
+    "completed_iterations": 20,
+    "completed_duration_s": 0.24,
+    "rss_start_mb": 1012.3,
+    "rss_end_mb": 1012.3,
+    "rss_growth_mb": 0.0,
+    "peak_rss_mb": 1076.6,
+    "fds_start": 47,
+    "fds_end": 47,
+    "orphan_children": 0,
+    "vram_start_mib": 105,
+    "vram_end_mib": 105,
+    "vram_released": true,
+    "active_job_protected": true,
+    "note": "Short controlled in-process soak test (NOT a 60-minute endurance run). 60-minute sustained endurance remains unrun in this session."
+  }
+}

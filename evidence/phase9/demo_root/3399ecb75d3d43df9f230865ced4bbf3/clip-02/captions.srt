@@ -1,0 +1,35 @@
+1
+00:00:00,140 --> 00:00:01,680
+Finally, how can you
+
+2
+00:00:01,680 --> 00:00:02,840
+verify that your edit
+
+3
+00:00:02,840 --> 00:00:04,080
+actually communicates
+
+4
+00:00:04,080 --> 00:00:04,580
+clearly?
+
+5
+00:00:05,060 --> 00:00:06,180
+Watch the final export
+
+6
+00:00:06,180 --> 00:00:07,260
+without sound and
+
+7
+00:00:07,260 --> 00:00:08,000
+check that every
+
+8
+00:00:08,000 --> 00:00:09,860
+caption is readable and
+
+9
+00:00:09,860 --> 00:00:10,320
+complete.

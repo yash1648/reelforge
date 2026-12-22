@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Adwaita Sans,60,&H00FFD040,&H00FFFFFF,&HCC162030,&HCC162030,-1,0,0,0,100,100,0.0,0,3,12.0,0.0,2,120,120,315,1
+Style: MotionTitle,Adwaita Sans,64,&H00FFFFFF,&H00FFFFFF,&HCC121418,&HCC121418,-1,0,0,0,100,100,1.0,0,3,14,0,8,100,100,160,1
+Style: LowerThird,Adwaita Sans,46,&H0000D7FF,&H00FFFFFF,&HCC10141A,&HCC10141A,-1,0,0,0,100,100,0.5,0,3,10,0,1,110,110,540,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.30,Default,,0,0,0,,{\fad(110,90)}{\kf40}Why {\kf30}do {\kf50}bold {\kf70\b1}captions {\kf40}hold
+Dialogue: 0,0:00:02.30,0:00:03.00,Default,,0,0,0,,{\fad(110,90)}{\kf70\b1}attention?
+Dialogue: 2,0:00:00.00,0:00:02.80,MotionTitle,,0,0,0,,{\fad(140,220)}STOP SCROLLING

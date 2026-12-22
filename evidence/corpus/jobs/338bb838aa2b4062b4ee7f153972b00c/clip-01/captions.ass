@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Adwaita Sans,72,&H0000D7FF,&H00FFFFFF,&H00121212,&H80000000,-1,0,0,0,100,100,0,0,1,4.0,2.0,2,120,120,340,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.13,0:00:01.35,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf22}and {\kf12}the {\kf28}camera {\kf32}cuts {\kf28}to
+Dialogue: 0,0:00:01.35,0:00:02.09,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf12}a {\kf20}new {\kf42}angle?
+Dialogue: 0,0:00:02.41,0:00:03.15,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf4}A {\kf32}smooth {\kf38\b1}tracker
+Dialogue: 0,0:00:03.15,0:00:04.69,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf46\b1}follows {\kf52\b1}gradual {\kf56}motion
+Dialogue: 0,0:00:04.69,0:00:05.81,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf74\b1}without {\kf38}jitter
+Dialogue: 0,0:00:05.81,0:00:07.23,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf56}while {\kf36}scene {\kf50\b1}boundary
+Dialogue: 0,0:00:07.23,0:00:08.43,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf54\b1}detection {\kf48}resets {\kf18}the
+Dialogue: 0,0:00:08.43,0:00:08.65,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf22}crop
+Dialogue: 0,0:00:08.65,0:00:09.97,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf48\b1}immediately {\kf48}on {\kf12}a {\kf24}hard
+Dialogue: 0,0:00:09.97,0:00:10.25,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf28}cut.

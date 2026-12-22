@@ -1,0 +1,25 @@
+1
+00:00:00,000 --> 00:00:01,200
+Why does voice activity
+
+2
+00:00:01,200 --> 00:00:02,360
+detection matter when
+
+3
+00:00:02,360 --> 00:00:03,500
+background noise is
+
+4
+00:00:03,500 --> 00:00:03,880
+present?
+
+5
+00:00:04,420 --> 00:00:07,141
+Noise can confuse naive
+silence detectors into
+
+6
+00:00:07,141 --> 00:00:09,620
+thinking someone is
+speaking continuously.

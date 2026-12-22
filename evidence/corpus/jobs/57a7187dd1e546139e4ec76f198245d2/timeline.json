@@ -1,0 +1,25 @@
+{
+  "source_sha256": "e7169b473c2924c2628e9073603bc22a8444a2d208f59576bdee17012109a706",
+  "source_duration": 16892517,
+  "clips": [
+    {
+      "start": 0,
+      "end": 16866667,
+      "score": 3.912,
+      "reasons": [
+        "semantic completeness",
+        "hook 0.60",
+        "payoff 1.00",
+        "topic coherence 0.24",
+        "info density 0.91"
+      ],
+      "text": "Here is how frame -accurate video timelines prevent audio drift. Store every edit boundary in integer microseconds, then quantize cleanly to the output frame grid. Therefore, video frames and audio samples remain aligned across every rendered clip."
+    }
+  ],
+  "framing": "smart",
+  "caption_preset": "clean_minimal",
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

@@ -1,0 +1,61 @@
+{
+  "duration_us": 6833333,
+  "framing": "fit",
+  "caption_preset": "bold_kinetic",
+  "editing_intensity": "balanced",
+  "reduced_motion": false,
+  "text_layers": [],
+  "graphic_layers": [
+    {
+      "kind": "progress_bar",
+      "start_us": 0,
+      "end_us": 6833333,
+      "color_hex": "#FFD700",
+      "z_index": 5,
+      "intensity": 0.9
+    }
+  ],
+  "overlay_layers": [],
+  "effects": [],
+  "transition_in": {
+    "kind": "hard_cut",
+    "duration_us": 0
+  },
+  "transition_out": {
+    "kind": "hard_cut",
+    "duration_us": 0
+  },
+  "audio": {
+    "target_lufs": -14.0,
+    "true_peak_dbtp": -1.0,
+    "highpass_hz": 80,
+    "compress": true,
+    "denoise": false,
+    "fade_in_ms": 60,
+    "fade_out_ms": 120,
+    "music_asset_id": null,
+    "music_duck_db": -16.0
+  },
+  "version": 2,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "schedule_report": {
+    "accepted_effects": [],
+    "rejected_effects": [],
+    "accepted_overlays": [],
+    "rejected_overlays": [],
+    "accepted_text": [],
+    "accepted_graphics": [
+      {
+        "kind": "progress_bar",
+        "start_us": 0,
+        "end_us": 6833333,
+        "color_hex": "#FFD700",
+        "z_index": 5,
+        "intensity": 0.9
+      }
+    ]
+  },
+  "pre_issues": []
+}

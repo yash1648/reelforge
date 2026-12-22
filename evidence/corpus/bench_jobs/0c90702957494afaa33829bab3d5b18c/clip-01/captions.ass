@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Adwaita Sans,72,&H0000D7FF,&H00FFFFFF,&H00121212,&H80000000,-1,0,0,0,100,100,0,0,1,4.0,2.0,2,120,120,340,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.13,0:00:01.19,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf12}Why {\kf22}do {\kf52\b1}captions {\kf20}help
+Dialogue: 0,0:00:01.19,0:00:01.77,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf28}so {\kf30}much?
+Dialogue: 0,0:00:02.05,0:00:03.03,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf24}People {\kf40}often {\kf34}watch
+Dialogue: 0,0:00:03.03,0:00:04.45,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf36\b1}without {\kf60}sound, {\k16}{\kf30}so
+Dialogue: 0,0:00:04.45,0:00:05.65,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf32\b1}readable {\kf64\b1}captions {\kf24}make
+Dialogue: 0,0:00:05.65,0:00:06.23,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf18}the {\kf40\b1}message
+Dialogue: 0,0:00:06.23,0:00:06.87,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf64\b1}accessible.
+Dialogue: 0,0:00:06.87,0:00:07.99,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf36}Place {\kf24}the {\kf20}words {\kf32}away
+Dialogue: 0,0:00:07.99,0:00:09.57,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf22}from {\kf16}the {\kf36}edges {\kf62}and {\kf22}give
+Dialogue: 0,0:00:09.57,0:00:10.83,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf42\b1}viewers {\kf32}enough {\kf34}time {\kf18}to
+Dialogue: 0,0:00:10.83,0:00:11.29,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf18}read {\kf28}them.
+Dialogue: 0,0:00:11.55,0:00:12.61,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf22\b1}Finally, {\k22}{\kf14}check {\kf30}the {\kf18}whole
+Dialogue: 0,0:00:12.61,0:00:13.81,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf30}clip {\kf38}before {\kf22}you {\kf30\b1}publish
+Dialogue: 0,0:00:13.81,0:00:14.19,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf38}it.

@@ -1,0 +1,23 @@
+1
+00:00:00,147 --> 00:00:01,467
+cropping blindly cuts one
+
+2
+00:00:01,467 --> 00:00:02,207
+person out.
+
+3
+00:00:02,467 --> 00:00:03,847
+Instead, preserve the full
+
+4
+00:00:03,847 --> 00:00:04,907
+frame over a subtle
+
+5
+00:00:04,907 --> 00:00:06,467
+background when both
+
+6
+00:00:06,467 --> 00:00:07,427
+speakers matter.

@@ -1,0 +1,35 @@
+{
+  "repository": "Systran/faster-whisper-small.en",
+  "files": [
+    {
+      "name": ".gitattributes",
+      "sha256": "db7c0371f46f0840b8f25794c1e3321c9b5820a8cb6ba9694a46fc64b8fae5a6",
+      "bytes": 1477
+    },
+    {
+      "name": "README.md",
+      "sha256": "c87ff776137c2ecb30ee3b324b4cf5f38abf9423464613641ee45430bf580851",
+      "bytes": 1330
+    },
+    {
+      "name": "config.json",
+      "sha256": "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae",
+      "bytes": 2657
+    },
+    {
+      "name": "model.bin",
+      "sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a",
+      "bytes": 483545366
+    },
+    {
+      "name": "tokenizer.json",
+      "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df",
+      "bytes": 2128466
+    },
+    {
+      "name": "vocabulary.txt",
+      "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf",
+      "bytes": 422309
+    }
+  ]
+}

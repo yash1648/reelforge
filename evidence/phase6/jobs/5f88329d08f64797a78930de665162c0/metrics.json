@@ -1,0 +1,75 @@
+{
+  "wall_seconds": 17.691945790998943,
+  "processes": [
+    {
+      "executable": "ffprobe",
+      "wall_seconds": 0.13051891999930376,
+      "sampled_peak_rss_bytes": 14540800,
+      "sampled_cpu_seconds": 0.06,
+      "sampled_cpu_percent": 45.970346674888255,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "ffprobe",
+      "wall_seconds": 0.15329886400104442,
+      "sampled_peak_rss_bytes": 14680064,
+      "sampled_cpu_seconds": 0.08,
+      "sampled_cpu_percent": 52.18564437597853,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "ffmpeg",
+      "wall_seconds": 0.13259059300071385,
+      "sampled_peak_rss_bytes": 57184256,
+      "sampled_cpu_seconds": 0.07,
+      "sampled_cpu_percent": 52.79409226235464,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "python",
+      "wall_seconds": 5.5571892200005095,
+      "sampled_peak_rss_bytes": 1526947840,
+      "sampled_cpu_seconds": 8.07,
+      "sampled_cpu_percent": 145.21729745958265,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "reelforge.vision",
+      "wall_seconds": 1.233234180999716,
+      "layout": "dynamic_crop",
+      "scene_cuts": 0,
+      "tracks_observed": 1
+    },
+    {
+      "executable": "ffmpeg",
+      "wall_seconds": 2.0936200010000903,
+      "sampled_peak_rss_bytes": 646172672,
+      "sampled_cpu_seconds": 5.08,
+      "sampled_cpu_percent": 242.64193108459807,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "reelforge.vision",
+      "wall_seconds": 0.7345109440011584,
+      "layout": "dynamic_crop",
+      "scene_cuts": 0,
+      "tracks_observed": 1
+    },
+    {
+      "executable": "ffmpeg",
+      "wall_seconds": 1.3711070509998535,
+      "sampled_peak_rss_bytes": 642621440,
+      "sampled_cpu_seconds": 2.92,
+      "sampled_cpu_percent": 212.96659497671214,
+      "gpu_utilization": null,
+      "exit_code": 0
+    }
+  ],
+  "gpu_utilization": null,
+  "measurement": "50ms sampled process-tree RSS and CPU; GPU not sampled"
+}

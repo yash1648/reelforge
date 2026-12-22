@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "job_id": "cb100525c7434f9083cbd094270913f1",
+  "human_review_status": "pending",
+  "note": "Scores are editorial heuristics/semantic indicators, NOT virality probabilities.",
+  "candidates": [
+    {
+      "candidate_idx": 0,
+      "start_s": 26.267,
+      "end_s": 36.5,
+      "score": 3.9694,
+      "reasons": [
+        "sentence ending",
+        "speech density 0.97",
+        "lexical relevance 0.00",
+        "heuristic hook"
+      ],
+      "text": "Finally, how can you verify that your edit actually communicates clearly, watch the final export without sound and check that every caption is readable and complete.",
+      "decision": null
+    },
+    {
+      "candidate_idx": 1,
+      "start_s": 17.533,
+      "end_s": 26.333,
+      "score": 3.9364,
+      "reasons": [
+        "sentence ending",
+        "speech density 0.94",
+        "lexical relevance 0.00",
+        "heuristic hook"
+      ],
+      "text": "Why do short tutorials work best when they stay focused on a single problem? Because viewers decide quickly whether an explanation respects their time.",
+      "decision": null
+    }
+  ]
+}

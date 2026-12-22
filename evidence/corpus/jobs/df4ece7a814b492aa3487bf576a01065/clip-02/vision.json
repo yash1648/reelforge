@@ -1,0 +1,20 @@
+{
+  "src_width": 1280,
+  "src_height": 720,
+  "crop_width": 404,
+  "crop_height": 720,
+  "layout": "fit",
+  "keyframes": [
+    {
+      "time_s": 0.0,
+      "x": 438,
+      "layout": "fit"
+    }
+  ],
+  "scene_cuts_s": [],
+  "tracks_observed": 2,
+  "no_face_samples": 0,
+  "total_samples": 39,
+  "multi_face_wide_samples": 39,
+  "note": "Primary subject uses persistence/size/centrality; not audio-visual active-speaker"
+}

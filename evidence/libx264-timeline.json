@@ -1,0 +1,23 @@
+{
+  "source_sha256": "f5c7e140420f3f511c85778ba5fee7424bf658afed87c755fd9ecd492076a9c7",
+  "source_duration": 38400000,
+  "clips": [
+    {
+      "start": 19833333,
+      "end": 31300000,
+      "score": 3.9453,
+      "reasons": [
+        "sentence ending",
+        "speech density 0.95",
+        "lexical relevance 0.00",
+        "heuristic hook"
+      ],
+      "text": "Why do captions help so much? People often watch without sound, so readable captions make the message accessible. Place the words away from the edges and give viewers enough time to read them."
+    }
+  ],
+  "framing": "fit",
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+}

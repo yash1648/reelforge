@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "reel_index": 1,
+  "profile": "educational",
+  "artifacts": {
+    "video": "reel.mp4",
+    "subtitles_srt": "captions.srt",
+    "subtitles_ass": "captions.ass",
+    "creative_timeline": "creative.json",
+    "vision_plan": "vision.json",
+    "multimodal": "multimodal.json"
+  },
+  "source_interval_s": {
+    "start": 3.4,
+    "end": 17.6,
+    "duration": 14.2
+  },
+  "ranking": {
+    "score": 5.2545,
+    "reasons": [
+      "embedder:tfidf-lsa-v1",
+      "hook:question 0.65",
+      "completeness 1.00",
+      "payoff 1.00",
+      "topic coherence 0.41",
+      "info density 0.95",
+      "narrative:question_answer,claim_explanation",
+      "acoustic 0.78"
+    ]
+  },
+  "publishing_metadata": {
+    "title": "Why do short tutorials work best when they focus",
+    "description": "Why do short tutorials work best when they focus on one clear problem? Because viewers decide within three seconds whether your explanation is worth their time. Start with the exact outcome, remove un",
+    "hashtags": [
+      "#short",
+      "#tutorials",
+      "#work",
+      "#best",
+      "#focus"
+    ],
+    "auto_published": false
+  },
+  "director_decisions": null,
+  "asset_provenance": [],
+  "qc_report": {
+    "passed": true,
+    "checks": {
+      "width": 1080,
+      "height": 1920,
+      "duration_s": 14.2,
+      "av_start_offset_s": 0.0,
+      "av_duration_diff_s": 0.0,
+      "black_seconds": 0.0,
+      "freeze_seconds": 0.0,
+      "loudness": {
+        "integrated_lufs": -14.05,
+        "true_peak_dbtp": -1.44,
+        "lra_lu": 0.8,
+        "target_lufs": -14.0,
+        "compliant": true
+      }
+    },
+    "issues": [],
+    "repair_applied": null
+  }
+}

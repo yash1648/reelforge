@@ -1,0 +1,124 @@
+{
+  "blur_benchmark": {
+    "h264_nvenc_old_fullres_blur": {
+      "wall_seconds": 8.482,
+      "size_bytes": 12637818
+    },
+    "h264_nvenc_new_fast_blur": {
+      "wall_seconds": 3.024,
+      "size_bytes": 12747836
+    },
+    "libx264_old_fullres_blur": {
+      "wall_seconds": 9.501,
+      "size_bytes": 5267443
+    },
+    "libx264_new_fast_blur": {
+      "wall_seconds": 5.219,
+      "size_bytes": 5336911
+    }
+  },
+  "layouts": {
+    "fit": {
+      "effective_layout": "fit",
+      "encoder": "h264_nvenc",
+      "width": 1080,
+      "height": 1920,
+      "tracks": 0,
+      "detector": "none",
+      "saliency": 0.0,
+      "stability": null,
+      "sheet": "evidence/phase4/layout_fit_sheet.png"
+    },
+    "center": {
+      "effective_layout": "center",
+      "encoder": "h264_nvenc",
+      "width": 1080,
+      "height": 1920,
+      "tracks": 0,
+      "detector": "none",
+      "saliency": 0.0,
+      "stability": null,
+      "sheet": "evidence/phase4/layout_center_sheet.png"
+    },
+    "dynamic_crop": {
+      "effective_layout": "dynamic_crop",
+      "encoder": "h264_nvenc",
+      "width": 1080,
+      "height": 1920,
+      "tracks": 1,
+      "detector": "haar",
+      "saliency": 0.13,
+      "stability": {
+        "mean_pan_px_per_s": 85.3,
+        "max_pan_px_per_s": 100.0,
+        "reversal_count": 0,
+        "subject_retention_ratio": 1.0
+      },
+      "sheet": "evidence/phase4/layout_dynamic_crop_sheet.png"
+    },
+    "split_vertical": {
+      "effective_layout": "split_vertical",
+      "encoder": "h264_nvenc",
+      "width": 1080,
+      "height": 1920,
+      "tracks": 2,
+      "detector": "haar",
+      "saliency": 0.249,
+      "stability": {
+        "mean_pan_px_per_s": 0.0,
+        "max_pan_px_per_s": 0.0,
+        "reversal_count": 0,
+        "subject_retention_ratio": 1.0
+      },
+      "sheet": "evidence/phase4/layout_split_vertical_sheet.png"
+    },
+    "pip": {
+      "effective_layout": "pip",
+      "encoder": "h264_nvenc",
+      "width": 1080,
+      "height": 1920,
+      "tracks": 2,
+      "detector": "haar",
+      "saliency": 0.249,
+      "stability": {
+        "mean_pan_px_per_s": 0.0,
+        "max_pan_px_per_s": 0.0,
+        "reversal_count": 0,
+        "subject_retention_ratio": 1.0
+      },
+      "sheet": "evidence/phase4/layout_pip_sheet.png"
+    },
+    "group": {
+      "effective_layout": "group",
+      "encoder": "h264_nvenc",
+      "width": 1080,
+      "height": 1920,
+      "tracks": 2,
+      "detector": "haar",
+      "saliency": 0.249,
+      "stability": {
+        "mean_pan_px_per_s": 0.0,
+        "max_pan_px_per_s": 0.0,
+        "reversal_count": 0,
+        "subject_retention_ratio": 1.0
+      },
+      "sheet": "evidence/phase4/layout_group_sheet.png"
+    },
+    "content_focus": {
+      "effective_layout": "content_focus",
+      "encoder": "h264_nvenc",
+      "width": 1080,
+      "height": 1920,
+      "tracks": 0,
+      "detector": "haar",
+      "saliency": 0.79,
+      "stability": {
+        "mean_pan_px_per_s": 0.0,
+        "max_pan_px_per_s": 0.0,
+        "reversal_count": 0,
+        "subject_retention_ratio": 0.0
+      },
+      "sheet": "evidence/phase4/layout_content_focus_sheet.png"
+    }
+  }
+}

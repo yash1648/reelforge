@@ -1,0 +1,15 @@
+1
+00:00:00,120 --> 00:00:02,120
+Therefore, video frames and
+
+2
+00:00:02,120 --> 00:00:03,180
+audio samples
+
+3
+00:00:03,180 --> 00:00:05,600
+remain aligned across every
+
+4
+00:00:05,600 --> 00:00:06,260
+rendered clip.

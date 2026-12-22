@@ -1,0 +1,18 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Adwaita Sans,62,&H0048E5FF,&H00FFFFFF,&H99101010,&H99101010,-1,0,0,0,100,100,0,0,3,10.0,0.0,2,120,120,320,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.08,Default,,0,0,0,,{\kf14}How {\kf24}should {\kf12}a {\kf20}two {\kf38}-person
+Dialogue: 0,0:00:01.08,0:00:02.50,Default,,0,0,0,,{\kf56}interview {\kf28}be {\kf32}framed {\kf26}for
+Dialogue: 0,0:00:02.50,0:00:03.36,Default,,0,0,0,,{\kf38}vertical {\kf48}video?
+Dialogue: 0,0:00:03.64,0:00:05.24,Default,,0,0,0,,{\kf6}When {\kf28}both {\kf50}speakers {\kf44}sit {\kf32}far
+Dialogue: 0,0:00:05.24,0:00:06.74,Default,,0,0,0,,{\kf38}apart {\kf30}in {\kf12}a {\kf26}wide {\kf44}shot,
+Dialogue: 0,0:00:07.28,0:00:08.60,Default,,0,0,0,,{\kf26}cropping {\kf40}blindly {\kf38}cuts {\kf28}one
+Dialogue: 0,0:00:08.60,0:00:09.34,Default,,0,0,0,,{\kf36}person {\kf38}out.

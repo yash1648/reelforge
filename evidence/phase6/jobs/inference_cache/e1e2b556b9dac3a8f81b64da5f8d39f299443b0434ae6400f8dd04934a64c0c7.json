@@ -1,0 +1,35 @@
+{
+  "selected_clips": [
+    {
+      "candidate_id": 0,
+      "evidence_segment_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rationale": "Candidate 0 has the highest baseline score (5.2545) and contains the most relevant information to the topic of short tutorials focusing on one clear problem. The context before and after also aligns with the content of the clip.",
+      "framing": "fit",
+      "dynamic_zoom": "none",
+      "description": "The clip discusses why short tutorials work best when they focus on one clear problem, emphasizing that viewers decide within three seconds whether the explanation is worth their time. It also mentions starting with the exact outcome and showing the result clearly.",
+      "unsupported_suggestions": []
+    },
+    {
+      "candidate_id": 1,
+      "evidence_segment_indices": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "rationale": "Candidate 1 has a slightly lower baseline score (5.0765) but still contains relevant information about short tutorials staying focused on a single problem and viewers deciding quickly whether an explanation respects their time. The context before and after also aligns with the content of the clip.",
+      "framing": "fit",
+      "dynamic_zoom": "none",
+      "description": "The clip discusses why short tutorials work best when they stay focused on a single problem, emphasizing that viewers decide quickly whether an explanation respects their time.",
+      "unsupported_suggestions": []
+    }
+  ],
+  "version": 1
+}

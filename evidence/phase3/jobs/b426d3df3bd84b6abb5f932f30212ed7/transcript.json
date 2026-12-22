@@ -1,0 +1,571 @@
+{
+  "segments": [
+    {
+      "start": 0,
+      "end": 3280000,
+      "text": "And before we start, let me check the microphone level.",
+      "words": [
+        {
+          "start": 0,
+          "end": 220000,
+          "text": "And"
+        },
+        {
+          "start": 220000,
+          "end": 600000,
+          "text": "before"
+        },
+        {
+          "start": 600000,
+          "end": 860000,
+          "text": "we"
+        },
+        {
+          "start": 860000,
+          "end": 1280000,
+          "text": "start,"
+        },
+        {
+          "start": 1780000,
+          "end": 1880000,
+          "text": "let"
+        },
+        {
+          "start": 1880000,
+          "end": 2100000,
+          "text": "me"
+        },
+        {
+          "start": 2100000,
+          "end": 2300000,
+          "text": "check"
+        },
+        {
+          "start": 2300000,
+          "end": 2480000,
+          "text": "the"
+        },
+        {
+          "start": 2480000,
+          "end": 2880000,
+          "text": "microphone"
+        },
+        {
+          "start": 2880000,
+          "end": 3280000,
+          "text": "level."
+        }
+      ]
+    },
+    {
+      "start": 3540000,
+      "end": 5180000,
+      "text": "Why do short tutorials work best",
+      "words": []
+    },
+    {
+      "start": 5180000,
+      "end": 7280000,
+      "text": "when they focus on one clear problem?",
+      "words": [
+        {
+          "start": 5180000,
+          "end": 5440000,
+          "text": "when"
+        },
+        {
+          "start": 5440000,
+          "end": 5620000,
+          "text": "they"
+        },
+        {
+          "start": 5620000,
+          "end": 5900000,
+          "text": "focus"
+        },
+        {
+          "start": 5900000,
+          "end": 6180000,
+          "text": "on"
+        },
+        {
+          "start": 6180000,
+          "end": 6400000,
+          "text": "one"
+        },
+        {
+          "start": 6400000,
+          "end": 6740000,
+          "text": "clear"
+        },
+        {
+          "start": 6740000,
+          "end": 7280000,
+          "text": "problem?"
+        }
+      ]
+    },
+    {
+      "start": 7500000,
+      "end": 9640000,
+      "text": "Because viewers decide within three seconds",
+      "words": [
+        {
+          "start": 7500000,
+          "end": 7780000,
+          "text": "Because"
+        },
+        {
+          "start": 7780000,
+          "end": 8120000,
+          "text": "viewers"
+        },
+        {
+          "start": 8120000,
+          "end": 8600000,
+          "text": "decide"
+        },
+        {
+          "start": 8600000,
+          "end": 8880000,
+          "text": "within"
+        },
+        {
+          "start": 8880000,
+          "end": 9180000,
+          "text": "three"
+        },
+        {
+          "start": 9180000,
+          "end": 9640000,
+          "text": "seconds"
+        }
+      ]
+    },
+    {
+      "start": 9640000,
+      "end": 11860000,
+      "text": "whether your explanation is worth their time.",
+      "words": [
+        {
+          "start": 9640000,
+          "end": 9860000,
+          "text": "whether"
+        },
+        {
+          "start": 9860000,
+          "end": 10140000,
+          "text": "your"
+        },
+        {
+          "start": 10140000,
+          "end": 10620000,
+          "text": "explanation"
+        },
+        {
+          "start": 10620000,
+          "end": 10960000,
+          "text": "is"
+        },
+        {
+          "start": 10960000,
+          "end": 11180000,
+          "text": "worth"
+        },
+        {
+          "start": 11180000,
+          "end": 11440000,
+          "text": "their"
+        },
+        {
+          "start": 11440000,
+          "end": 11860000,
+          "text": "time."
+        }
+      ]
+    },
+    {
+      "start": 12180000,
+      "end": 15740000,
+      "text": "Start with the exact outcome, remove unnecessary setup,",
+      "words": [
+        {
+          "start": 12180000,
+          "end": 12400000,
+          "text": "Start"
+        },
+        {
+          "start": 12400000,
+          "end": 12600000,
+          "text": "with"
+        },
+        {
+          "start": 12600000,
+          "end": 12760000,
+          "text": "the"
+        },
+        {
+          "start": 12760000,
+          "end": 13080000,
+          "text": "exact"
+        },
+        {
+          "start": 13080000,
+          "end": 13640000,
+          "text": "outcome,"
+        },
+        {
+          "start": 14140000,
+          "end": 14400000,
+          "text": "remove"
+        },
+        {
+          "start": 14400000,
+          "end": 15060000,
+          "text": "unnecessary"
+        },
+        {
+          "start": 15060000,
+          "end": 15740000,
+          "text": "setup,"
+        }
+      ]
+    },
+    {
+      "start": 16040000,
+      "end": 17400000,
+      "text": "and show the result clearly.",
+      "words": [
+        {
+          "start": 16040000,
+          "end": 16200000,
+          "text": "and"
+        },
+        {
+          "start": 16200000,
+          "end": 16400000,
+          "text": "show"
+        },
+        {
+          "start": 16400000,
+          "end": 16560000,
+          "text": "the"
+        },
+        {
+          "start": 16560000,
+          "end": 16860000,
+          "text": "result"
+        },
+        {
+          "start": 16860000,
+          "end": 17400000,
+          "text": "clearly."
+        }
+      ]
+    },
+    {
+      "start": 17680000,
+      "end": 19680000,
+      "text": "Why do short tutorials work best",
+      "words": [
+        {
+          "start": 17680000,
+          "end": 17760000,
+          "text": "Why"
+        },
+        {
+          "start": 17760000,
+          "end": 18000000,
+          "text": "do"
+        },
+        {
+          "start": 18000000,
+          "end": 18300000,
+          "text": "short"
+        },
+        {
+          "start": 18300000,
+          "end": 18880000,
+          "text": "tutorials"
+        },
+        {
+          "start": 18880000,
+          "end": 19220000,
+          "text": "work"
+        },
+        {
+          "start": 19220000,
+          "end": 19680000,
+          "text": "best"
+        }
+      ]
+    },
+    {
+      "start": 19680000,
+      "end": 22000000,
+      "text": "when they stay focused on a single problem?",
+      "words": [
+        {
+          "start": 19680000,
+          "end": 19960000,
+          "text": "when"
+        },
+        {
+          "start": 19960000,
+          "end": 20180000,
+          "text": "they"
+        },
+        {
+          "start": 20180000,
+          "end": 20420000,
+          "text": "stay"
+        },
+        {
+          "start": 20420000,
+          "end": 20820000,
+          "text": "focused"
+        },
+        {
+          "start": 20820000,
+          "end": 21040000,
+          "text": "on"
+        },
+        {
+          "start": 21040000,
+          "end": 21200000,
+          "text": "a"
+        },
+        {
+          "start": 21200000,
+          "end": 21460000,
+          "text": "single"
+        },
+        {
+          "start": 21460000,
+          "end": 22000000,
+          "text": "problem?"
+        }
+      ]
+    },
+    {
+      "start": 22220000,
+      "end": 23800000,
+      "text": "Because viewers decide quickly",
+      "words": [
+        {
+          "start": 22220000,
+          "end": 22500000,
+          "text": "Because"
+        },
+        {
+          "start": 22500000,
+          "end": 22920000,
+          "text": "viewers"
+        },
+        {
+          "start": 22920000,
+          "end": 23420000,
+          "text": "decide"
+        },
+        {
+          "start": 23420000,
+          "end": 23800000,
+          "text": "quickly"
+        }
+      ]
+    },
+    {
+      "start": 23800000,
+      "end": 26140000,
+      "text": "whether an explanation respects their time.",
+      "words": [
+        {
+          "start": 23800000,
+          "end": 24060000,
+          "text": "whether"
+        },
+        {
+          "start": 24060000,
+          "end": 24280000,
+          "text": "an"
+        },
+        {
+          "start": 24280000,
+          "end": 24820000,
+          "text": "explanation"
+        },
+        {
+          "start": 24820000,
+          "end": 25340000,
+          "text": "respects"
+        },
+        {
+          "start": 25340000,
+          "end": 25700000,
+          "text": "their"
+        },
+        {
+          "start": 25700000,
+          "end": 26140000,
+          "text": "time."
+        }
+      ]
+    },
+    {
+      "start": 26400000,
+      "end": 28080000,
+      "text": "Finally, how can you verify",
+      "words": [
+        {
+          "start": 26400000,
+          "end": 26700000,
+          "text": "Finally,"
+        },
+        {
+          "start": 27240000,
+          "end": 27340000,
+          "text": "how"
+        },
+        {
+          "start": 27340000,
+          "end": 27540000,
+          "text": "can"
+        },
+        {
+          "start": 27540000,
+          "end": 27680000,
+          "text": "you"
+        },
+        {
+          "start": 27680000,
+          "end": 28080000,
+          "text": "verify"
+        }
+      ]
+    },
+    {
+      "start": 28080000,
+      "end": 33460000,
+      "text": "that your edit actually communicates clearly, watch the final export without sound and check",
+      "words": [
+        {
+          "start": 28080000,
+          "end": 28360000,
+          "text": "that"
+        },
+        {
+          "start": 28360000,
+          "end": 28560000,
+          "text": "your"
+        },
+        {
+          "start": 28560000,
+          "end": 28860000,
+          "text": "edit"
+        },
+        {
+          "start": 28860000,
+          "end": 29440000,
+          "text": "actually"
+        },
+        {
+          "start": 29440000,
+          "end": 30080000,
+          "text": "communicates"
+        },
+        {
+          "start": 30080000,
+          "end": 30620000,
+          "text": "clearly,"
+        },
+        {
+          "start": 31020000,
+          "end": 31140000,
+          "text": "watch"
+        },
+        {
+          "start": 31140000,
+          "end": 31380000,
+          "text": "the"
+        },
+        {
+          "start": 31380000,
+          "end": 31700000,
+          "text": "final"
+        },
+        {
+          "start": 31700000,
+          "end": 32200000,
+          "text": "export"
+        },
+        {
+          "start": 32200000,
+          "end": 32600000,
+          "text": "without"
+        },
+        {
+          "start": 32600000,
+          "end": 33040000,
+          "text": "sound"
+        },
+        {
+          "start": 33040000,
+          "end": 33260000,
+          "text": "and"
+        },
+        {
+          "start": 33260000,
+          "end": 33460000,
+          "text": "check"
+        }
+      ]
+    },
+    {
+      "start": 33460000,
+      "end": 36320000,
+      "text": "that every caption is readable and complete.",
+      "words": [
+        {
+          "start": 33460000,
+          "end": 33700000,
+          "text": "that"
+        },
+        {
+          "start": 33700000,
+          "end": 34000000,
+          "text": "every"
+        },
+        {
+          "start": 34000000,
+          "end": 34440000,
+          "text": "caption"
+        },
+        {
+          "start": 34440000,
+          "end": 34780000,
+          "text": "is"
+        },
+        {
+          "start": 34780000,
+          "end": 35140000,
+          "text": "readable"
+        },
+        {
+          "start": 35140000,
+          "end": 35860000,
+          "text": "and"
+        },
+        {
+          "start": 35860000,
+          "end": 36320000,
+          "text": "complete."
+        }
+      ]
+    }
+  ],
+  "language": "en",
+  "engine": "faster-whisper:/home/grim/Projects/reelforge/evidence/models/small.en:cuda",
+  "warnings": [
+    "Unreliable word alignment; segment captions used"
+  ]
+}

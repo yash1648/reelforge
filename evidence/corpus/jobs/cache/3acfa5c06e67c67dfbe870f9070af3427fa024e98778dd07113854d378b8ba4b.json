@@ -1,0 +1,134 @@
+{
+  "segments": [
+    {
+      "start": 0,
+      "end": 3920000,
+      "text": "Why does voice activity detection matter when background noise is present?",
+      "words": [
+        {
+          "start": 0,
+          "end": 140000,
+          "text": "Why"
+        },
+        {
+          "start": 140000,
+          "end": 400000,
+          "text": "does"
+        },
+        {
+          "start": 400000,
+          "end": 660000,
+          "text": "voice"
+        },
+        {
+          "start": 660000,
+          "end": 1180000,
+          "text": "activity"
+        },
+        {
+          "start": 1180000,
+          "end": 1720000,
+          "text": "detection"
+        },
+        {
+          "start": 1720000,
+          "end": 2160000,
+          "text": "matter"
+        },
+        {
+          "start": 2160000,
+          "end": 2420000,
+          "text": "when"
+        },
+        {
+          "start": 2420000,
+          "end": 2940000,
+          "text": "background"
+        },
+        {
+          "start": 2940000,
+          "end": 3300000,
+          "text": "noise"
+        },
+        {
+          "start": 3300000,
+          "end": 3540000,
+          "text": "is"
+        },
+        {
+          "start": 3540000,
+          "end": 3920000,
+          "text": "present?"
+        }
+      ]
+    },
+    {
+      "start": 4500000,
+      "end": 9740000,
+      "text": "Noise can confuse naive silence detectors into thinking someone is speaking continuously.",
+      "words": []
+    },
+    {
+      "start": 10220000,
+      "end": 14480000,
+      "text": "Filtering speech segments accurately keeps clip boundaries tight and clean.",
+      "words": [
+        {
+          "start": 10220000,
+          "end": 10520000,
+          "text": "Filtering"
+        },
+        {
+          "start": 10520000,
+          "end": 10920000,
+          "text": "speech"
+        },
+        {
+          "start": 10920000,
+          "end": 11460000,
+          "text": "segments"
+        },
+        {
+          "start": 11460000,
+          "end": 11960000,
+          "text": "accurately"
+        },
+        {
+          "start": 11960000,
+          "end": 12540000,
+          "text": "keeps"
+        },
+        {
+          "start": 12540000,
+          "end": 12820000,
+          "text": "clip"
+        },
+        {
+          "start": 12820000,
+          "end": 13420000,
+          "text": "boundaries"
+        },
+        {
+          "start": 13420000,
+          "end": 13820000,
+          "text": "tight"
+        },
+        {
+          "start": 13820000,
+          "end": 14140000,
+          "text": "and"
+        },
+        {
+          "start": 14140000,
+          "end": 14480000,
+          "text": "clean."
+        }
+      ]
+    }
+  ],
+  "language": "en",
+  "engine": "faster-whisper:/home/grim/Projects/reelforge/evidence/models/small.en:cuda",
+  "warnings": [
+    "Unreliable word alignment; segment captions used"
+  ]
+}

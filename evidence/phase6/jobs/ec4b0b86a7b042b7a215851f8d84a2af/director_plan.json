@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "provider": "ollama",
+  "model": "qwen2.5:3b",
+  "cached": false,
+  "clips": [
+    {
+      "candidate_id": 0,
+      "start_us": 3400000,
+      "end_us": 17600000,
+      "evidence_segment_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "caption_preset": "bold_kinetic",
+      "emphasis_words": [],
+      "framing": "fit",
+      "dynamic_zoom": "none",
+      "trim_leading_silence_us": 0,
+      "pace": "normal",
+      "title": "",
+      "description": "The clip discusses why short tutorials work best when they focus on one clear problem, emphasizing that viewers decide within three seconds whether the explanation is worth their time. It also mention",
+      "rationale": "Candidate 0 has the highest baseline score (5.2545) and contains the most relevant information to the topic of short tutorials focusing on one clear problem. The context before and after also aligns w",
+      "unsupported_suggestions": [],
+      "requested_framing": "fit",
+      "override_reason": ""
+    },
+    {
+      "candidate_id": 1,
+      "start_us": 19500000,
+      "end_us": 26333333,
+      "evidence_segment_indices": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "caption_preset": "bold_kinetic",
+      "emphasis_words": [],
+      "framing": "fit",
+      "dynamic_zoom": "none",
+      "trim_leading_silence_us": 0,
+      "pace": "normal",
+      "title": "",
+      "description": "The clip discusses why short tutorials work best when they stay focused on a single problem, emphasizing that viewers decide quickly whether an explanation respects their time.",
+      "rationale": "Candidate 1 has a slightly lower baseline score (5.0765) but still contains relevant information about short tutorials staying focused on a single problem and viewers deciding quickly whether an expla",
+      "unsupported_suggestions": [],
+      "requested_framing": "fit",
+      "override_reason": ""
+    }
+  ],
+  "inference": {
+    "cached": false,
+    "latency_ms": 17155.15,
+    "usage": {
+      "prompt_tokens": 1320,
+      "completion_tokens": 336
+    }
+  }
+}

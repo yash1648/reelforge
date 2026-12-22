@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "reel_index": 2,
+  "profile": "educational",
+  "artifacts": {
+    "video": "reel.mp4",
+    "subtitles_srt": "captions.srt",
+    "subtitles_ass": "captions.ass",
+    "creative_timeline": "creative.json",
+    "vision_plan": "vision.json",
+    "multimodal": "multimodal.json"
+  },
+  "source_interval_s": {
+    "start": 19.533,
+    "end": 26.333,
+    "duration": 6.8
+  },
+  "ranking": {
+    "score": 5.0765,
+    "reasons": [
+      "embedder:tfidf-lsa-v1",
+      "hook:question 1.00",
+      "completeness 1.00",
+      "payoff 0.60",
+      "topic coherence 0.58",
+      "info density 0.96",
+      "narrative:question_answer,claim_explanation",
+      "acoustic 0.75",
+      "penalty:mid_sentence_start"
+    ]
+  },
+  "publishing_metadata": {
+    "title": "when they stay focused on a single problem? Because",
+    "description": "when they stay focused on a single problem? Because viewers decide quickly whether an explanation respects their time.",
+    "hashtags": [
+      "#stay",
+      "#focused",
+      "#single",
+      "#problem",
+      "#because"
+    ],
+    "auto_published": false
+  },
+  "director_decisions": null,
+  "asset_provenance": [],
+  "qc_report": {
+    "passed": true,
+    "checks": {
+      "width": 1080,
+      "height": 1920,
+      "duration_s": 6.8,
+      "av_start_offset_s": 0.0667,
+      "av_duration_diff_s": 0.0667,
+      "black_seconds": 0.0,
+      "freeze_seconds": 0.0,
+      "loudness": {
+        "integrated_lufs": -14.62,
+        "true_peak_dbtp": -1.49,
+        "lra_lu": 1.0,
+        "target_lufs": -14.0,
+        "compliant": true
+      }
+    },
+    "issues": [],
+    "repair_applied": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "38cbc582fc8a4131abcd813b69573917",
+  "state": "completed",
+  "stage": "complete",
+  "created": 1797925954.3645523,
+  "updated": 1797925977.7253613,
+  "cancel": 0,
+  "error": null,
+  "config": "{\"model\": \"/home/grim/Projects/reelforge/evidence/models/small.en\", \"device\": \"cpu\", \"transcript\": null, \"minimum\": 8.0, \"maximum\": 18.0, \"count\": 1, \"topic\": \"\", \"framing\": \"fit\", \"encoder\": \"h264_nvenc\", \"max_bytes\": 4294967296, \"max_duration\": 7200, \"memory_mb\": 6144, \"asr_timeout\": 3600, \"provider_url\": null, \"provider_model\": \"\", \"source\": \"/home/grim/Projects/reelforge/evidence/fixture.mp4\", \"analyze\": false}"
+}

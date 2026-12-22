@@ -1,0 +1,17 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Adwaita Sans,72,&H0000D7FF,&H00FFFFFF,&H00121212,&H80000000,-1,0,0,0,100,100,0,0,1,4.0,2.0,2,120,120,340,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:01.47,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf48\b1}immediately {\kf48}on {\kf12}a {\kf24}hard
+Dialogue: 0,0:00:01.47,0:00:01.75,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf28}cut.
+Dialogue: 0,0:00:02.05,0:00:03.13,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf14}This {\kf32}keeps {\kf24}the {\kf38\b1}subject
+Dialogue: 0,0:00:03.13,0:00:03.63,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf50\b1}centered
+Dialogue: 0,0:00:03.63,0:00:04.75,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf66\b1}without {\kf46\b1}sluggish
+Dialogue: 0,0:00:04.75,0:00:05.97,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf48\b1}panning {\kf14}the {\kf26}cross {\kf34}cuts.

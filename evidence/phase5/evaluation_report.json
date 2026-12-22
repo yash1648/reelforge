@@ -1,0 +1,85 @@
+{
+  "presets": {
+    "bold_kinetic": {
+      "encoder": "h264_nvenc",
+      "anim_style": "pop",
+      "border_style": 1,
+      "size_bytes": 1204822
+    },
+    "clean_minimal": {
+      "encoder": "h264_nvenc",
+      "anim_style": "none",
+      "border_style": 1,
+      "size_bytes": 1162510
+    },
+    "podcast_highlight": {
+      "encoder": "h264_nvenc",
+      "anim_style": "fade",
+      "border_style": 3,
+      "size_bytes": 1175297
+    },
+    "cinematic_minimal": {
+      "encoder": "h264_nvenc",
+      "anim_style": "fade",
+      "border_style": 1,
+      "size_bytes": 1159588
+    },
+    "educational_highlight": {
+      "encoder": "h264_nvenc",
+      "anim_style": "fade",
+      "border_style": 3,
+      "size_bytes": 1178169
+    },
+    "documentary_clean": {
+      "encoder": "h264_nvenc",
+      "anim_style": "fade",
+      "border_style": 1,
+      "size_bytes": 1172247
+    },
+    "creator_punch": {
+      "encoder": "h264_nvenc",
+      "anim_style": "bounce",
+      "border_style": 1,
+      "size_bytes": 1229801
+    },
+    "tech_neon": {
+      "encoder": "h264_nvenc",
+      "anim_style": "slide_up",
+      "border_style": 1,
+      "size_bytes": 1215523
+    }
+  },
+  "creative_benchmark": {
+    "source_loudness": {
+      "integrated_lufs": -16.99,
+      "true_peak_dbtp": 0.53,
+      "lra_lu": 2.9,
+      "target_lufs": -14.0,
+      "compliant": false
+    },
+    "minimal_baseline": {
+      "wall_seconds": 4.038,
+      "encoder": "h264_nvenc",
+      "size_bytes": 13037127,
+      "loudness": {
+        "integrated_lufs": -14.34,
+        "true_peak_dbtp": -0.81,
+        "lra_lu": 1.7,
+        "target_lufs": -14.0,
+        "compliant": true
+      }
+    },
+    "dynamic_creative": {
+      "wall_seconds": 6.369,
+      "encoder": "h264_nvenc",
+      "size_bytes": 15092539,
+      "loudness": {
+        "integrated_lufs": -14.34,
+        "true_peak_dbtp": -0.81,
+        "lra_lu": 1.7,
+        "target_lufs": -14.0,
+        "compliant": true
+      }
+    }
+  }
+}

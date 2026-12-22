@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:01,440
+Here is how frame -accurate
+
+2
+00:00:01,440 --> 00:00:02,900
+video timelines prevent
+
+3
+00:00:02,900 --> 00:00:03,840
+audio drift.
+
+4
+00:00:04,280 --> 00:00:05,860
+Store every edit boundary in
+
+5
+00:00:05,860 --> 00:00:07,720
+integer microseconds, then
+
+6
+00:00:07,720 --> 00:00:09,460
+quantize cleanly to the
+
+7
+00:00:09,460 --> 00:00:10,240
+output frame
+
+8
+00:00:10,240 --> 00:00:10,640
+grid.
+
+9
+00:00:10,880 --> 00:00:12,800
+Therefore, video frames and
+
+10
+00:00:12,800 --> 00:00:14,300
+audio samples remain
+
+11
+00:00:14,300 --> 00:00:16,080
+aligned across every
+
+12
+00:00:16,080 --> 00:00:16,760
+rendered clip.

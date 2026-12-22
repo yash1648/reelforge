@@ -1,0 +1,220 @@
+{
+  "segments": [
+    {
+      "start": 0,
+      "end": 3840000,
+      "text": "Here is how frame-accurate video timelines prevent audio drift.",
+      "words": [
+        {
+          "start": 0,
+          "end": 200000,
+          "text": "Here"
+        },
+        {
+          "start": 200000,
+          "end": 480000,
+          "text": "is"
+        },
+        {
+          "start": 480000,
+          "end": 680000,
+          "text": "how"
+        },
+        {
+          "start": 680000,
+          "end": 1000000,
+          "text": "frame"
+        },
+        {
+          "start": 1000000,
+          "end": 1440000,
+          "text": "-accurate"
+        },
+        {
+          "start": 1440000,
+          "end": 1800000,
+          "text": "video"
+        },
+        {
+          "start": 1800000,
+          "end": 2420000,
+          "text": "timelines"
+        },
+        {
+          "start": 2420000,
+          "end": 2900000,
+          "text": "prevent"
+        },
+        {
+          "start": 2900000,
+          "end": 3280000,
+          "text": "audio"
+        },
+        {
+          "start": 3280000,
+          "end": 3840000,
+          "text": "drift."
+        }
+      ]
+    },
+    {
+      "start": 4280000,
+      "end": 10240000,
+      "text": "Store every edit boundary in integer microseconds, then quantize cleanly to the output frame",
+      "words": [
+        {
+          "start": 4280000,
+          "end": 4400000,
+          "text": "Store"
+        },
+        {
+          "start": 4400000,
+          "end": 4800000,
+          "text": "every"
+        },
+        {
+          "start": 4800000,
+          "end": 5100000,
+          "text": "edit"
+        },
+        {
+          "start": 5100000,
+          "end": 5600000,
+          "text": "boundary"
+        },
+        {
+          "start": 5600000,
+          "end": 5860000,
+          "text": "in"
+        },
+        {
+          "start": 5860000,
+          "end": 6240000,
+          "text": "integer"
+        },
+        {
+          "start": 6240000,
+          "end": 7040000,
+          "text": "microseconds,"
+        },
+        {
+          "start": 7500000,
+          "end": 7720000,
+          "text": "then"
+        },
+        {
+          "start": 7720000,
+          "end": 8360000,
+          "text": "quantize"
+        },
+        {
+          "start": 8360000,
+          "end": 8920000,
+          "text": "cleanly"
+        },
+        {
+          "start": 8920000,
+          "end": 9320000,
+          "text": "to"
+        },
+        {
+          "start": 9320000,
+          "end": 9460000,
+          "text": "the"
+        },
+        {
+          "start": 9460000,
+          "end": 9820000,
+          "text": "output"
+        },
+        {
+          "start": 9820000,
+          "end": 10240000,
+          "text": "frame"
+        }
+      ]
+    },
+    {
+      "start": 10240000,
+      "end": 10640000,
+      "text": "grid.",
+      "words": [
+        {
+          "start": 10240000,
+          "end": 10640000,
+          "text": "grid."
+        }
+      ]
+    },
+    {
+      "start": 10880000,
+      "end": 16760000,
+      "text": "Therefore, video frames and audio samples remain aligned across every rendered clip.",
+      "words": [
+        {
+          "start": 10880000,
+          "end": 11260000,
+          "text": "Therefore,"
+        },
+        {
+          "start": 11800000,
+          "end": 12080000,
+          "text": "video"
+        },
+        {
+          "start": 12080000,
+          "end": 12560000,
+          "text": "frames"
+        },
+        {
+          "start": 12560000,
+          "end": 12800000,
+          "text": "and"
+        },
+        {
+          "start": 12800000,
+          "end": 13200000,
+          "text": "audio"
+        },
+        {
+          "start": 13200000,
+          "end": 13820000,
+          "text": "samples"
+        },
+        {
+          "start": 13820000,
+          "end": 14300000,
+          "text": "remain"
+        },
+        {
+          "start": 14300000,
+          "end": 14960000,
+          "text": "aligned"
+        },
+        {
+          "start": 14960000,
+          "end": 15580000,
+          "text": "across"
+        },
+        {
+          "start": 15580000,
+          "end": 16080000,
+          "text": "every"
+        },
+        {
+          "start": 16080000,
+          "end": 16440000,
+          "text": "rendered"
+        },
+        {
+          "start": 16440000,
+          "end": 16760000,
+          "text": "clip."
+        }
+      ]
+    }
+  ],
+  "language": "en",
+  "engine": "faster-whisper:/home/grim/Projects/reelforge/evidence/models/small.en:cuda",
+  "warnings": []
+}

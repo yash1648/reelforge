@@ -1,0 +1,161 @@
+{
+  "gap_proofs": {
+    "overlay_music_sfx_loudness": {
+      "integrated_lufs": -13.87,
+      "true_peak_dbtp": -0.44,
+      "lra_lu": 0.1,
+      "target_lufs": -14.0,
+      "compliant": false
+    },
+    "overlay_music_sfx_qc": {
+      "passed": false,
+      "checks": {
+        "width": 1080,
+        "height": 1920,
+        "duration_s": 3.0,
+        "av_start_offset_s": 0.0,
+        "av_duration_diff_s": 0.0,
+        "black_seconds": 0,
+        "freeze_seconds": 0,
+        "loudness": {
+          "integrated_lufs": -13.87,
+          "true_peak_dbtp": -0.44,
+          "lra_lu": 0.1,
+          "target_lufs": -14.0,
+          "compliant": false
+        }
+      },
+      "issues": [
+        "loudness_noncompliant:-13.87LUFS/-0.44dBTP"
+      ],
+      "repair_applied": null
+    },
+    "xfade": {
+      "transition": "fade",
+      "transition_s": 0.4,
+      "expected_duration_s": 5.6,
+      "actual_duration_s": 5.6,
+      "encoder": "h264_nvenc"
+    }
+  },
+  "abcd_evaluation": {
+    "A_det_minimal": {
+      "job_id": "5f88329d08f64797a78930de665162c0",
+      "state": "completed",
+      "wall_seconds": 17.692,
+      "profile": "educational",
+      "reel_count": 2,
+      "manifest_reels": [
+        {
+          "reel_index": 1,
+          "bundle_path": "clip-01/bundle.json",
+          "video_path": "clip-01/reel.mp4",
+          "title": "Why do short tutorials work best when they focus",
+          "duration_s": 14.2,
+          "qc_passed": true
+        },
+        {
+          "reel_index": 2,
+          "bundle_path": "clip-02/bundle.json",
+          "video_path": "clip-02/reel.mp4",
+          "title": "when they stay focused on a single problem? Because",
+          "duration_s": 6.8,
+          "qc_passed": true
+        }
+      ],
+      "director_inference": null
+    },
+    "B_det_balanced": {
+      "job_id": "7064b0db57624ee7a7e5ebc799dc9190",
+      "state": "completed",
+      "wall_seconds": 11.658,
+      "profile": "educational",
+      "reel_count": 2,
+      "manifest_reels": [
+        {
+          "reel_index": 1,
+          "bundle_path": "clip-01/bundle.json",
+          "video_path": "clip-01/reel.mp4",
+          "title": "Why do short tutorials work best when they focus",
+          "duration_s": 14.2,
+          "qc_passed": true
+        },
+        {
+          "reel_index": 2,
+          "bundle_path": "clip-02/bundle.json",
+          "video_path": "clip-02/reel.mp4",
+          "title": "when they stay focused on a single problem? Because",
+          "duration_s": 6.8,
+          "qc_passed": true
+        }
+      ],
+      "director_inference": null
+    },
+    "C_llm_balanced": {
+      "job_id": "ec4b0b86a7b042b7a215851f8d84a2af",
+      "state": "completed",
+      "wall_seconds": 27.343,
+      "profile": "educational",
+      "reel_count": 2,
+      "manifest_reels": [
+        {
+          "reel_index": 1,
+          "bundle_path": "clip-01/bundle.json",
+          "video_path": "clip-01/reel.mp4",
+          "title": "Why do short tutorials work best when they focus",
+          "duration_s": 14.2,
+          "qc_passed": true
+        },
+        {
+          "reel_index": 2,
+          "bundle_path": "clip-02/bundle.json",
+          "video_path": "clip-02/reel.mp4",
+          "title": "when they stay focused on a single problem? Because",
+          "duration_s": 6.833,
+          "qc_passed": true
+        }
+      ],
+      "director_inference": {
+        "cached": false,
+        "latency_ms": 17155.15,
+        "usage": {
+          "prompt_tokens": 1320,
+          "completion_tokens": 336
+        }
+      }
+    },
+    "D_llm_dynamic": {
+      "job_id": "2937928f10b040e09f2b240145c28a8d",
+      "state": "completed",
+      "wall_seconds": 30.261,
+      "profile": "educational",
+      "reel_count": 2,
+      "manifest_reels": [
+        {
+          "reel_index": 1,
+          "bundle_path": "clip-01/bundle.json",
+          "video_path": "clip-01/reel.mp4",
+          "title": "Why do short tutorials work best when they focus",
+          "duration_s": 14.2,
+          "qc_passed": true
+        },
+        {
+          "reel_index": 2,
+          "bundle_path": "clip-02/bundle.json",
+          "video_path": "clip-02/reel.mp4",
+          "title": "when they stay focused on a single problem? Because",
+          "duration_s": 6.833,
+          "qc_passed": true
+        }
+      ],
+      "director_inference": {
+        "cached": false,
+        "latency_ms": 15632.56,
+        "usage": {
+          "prompt_tokens": 1320,
+          "completion_tokens": 336
+        }
+      }
+    }
+  }
+}

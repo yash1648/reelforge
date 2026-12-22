@@ -1,0 +1,52 @@
+{
+  "wall_seconds": 27.343138841999462,
+  "processes": [
+    {
+      "executable": "ffprobe",
+      "wall_seconds": 0.11099518199989689,
+      "sampled_peak_rss_bytes": 15171584,
+      "sampled_cpu_seconds": 0.03,
+      "sampled_cpu_percent": 27.028200197039066,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "ffprobe",
+      "wall_seconds": 0.10868003799987491,
+      "sampled_peak_rss_bytes": 15491072,
+      "sampled_cpu_seconds": 0.03,
+      "sampled_cpu_percent": 27.60396532069167,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "ffmpeg",
+      "wall_seconds": 0.1555208429999766,
+      "sampled_peak_rss_bytes": 57344000,
+      "sampled_cpu_seconds": 0.08,
+      "sampled_cpu_percent": 51.440050386051496,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "ffmpeg",
+      "wall_seconds": 2.501425955999366,
+      "sampled_peak_rss_bytes": 652115968,
+      "sampled_cpu_seconds": 5.48,
+      "sampled_cpu_percent": 219.07504345099187,
+      "gpu_utilization": null,
+      "exit_code": 0
+    },
+    {
+      "executable": "ffmpeg",
+      "wall_seconds": 1.6430159589999676,
+      "sampled_peak_rss_bytes": 650330112,
+      "sampled_cpu_seconds": 3.28,
+      "sampled_cpu_percent": 199.6328752641206,
+      "gpu_utilization": null,
+      "exit_code": 0
+    }
+  ],
+  "gpu_utilization": null,
+  "measurement": "50ms sampled process-tree RSS and CPU; GPU not sampled"
+}

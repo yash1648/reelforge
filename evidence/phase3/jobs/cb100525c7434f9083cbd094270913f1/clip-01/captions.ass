@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Adwaita Sans,72,&H0000D7FF,&H00FFFFFF,&H00121212,&H80000000,-1,0,0,0,100,100,0,0,1,4.0,2.0,2,120,120,340,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.13,0:00:01.41,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf30\b1}Finally, {\k54}{\kf10}how {\kf20}can {\kf14}you
+Dialogue: 0,0:00:01.41,0:00:01.81,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf40}verify
+Dialogue: 0,0:00:01.81,0:00:03.17,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf28}that {\kf20}your {\kf30}edit {\kf58\b1}actually
+Dialogue: 0,0:00:03.17,0:00:04.35,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf64\b1}communicates {\kf54\b1}clearly,
+Dialogue: 0,0:00:04.75,0:00:05.93,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf12}watch {\kf24}the {\kf32}final {\kf50}export
+Dialogue: 0,0:00:05.93,0:00:06.99,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf40\b1}without {\kf44}sound {\kf22}and
+Dialogue: 0,0:00:06.99,0:00:07.19,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf20}check
+Dialogue: 0,0:00:07.19,0:00:08.51,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf24}that {\kf30}every {\kf44\b1}caption {\kf34}is
+Dialogue: 0,0:00:08.51,0:00:10.05,Default,,0,0,0,,{\fscx108\fscy108\t(0,80,\fscx100\fscy100)}{\kf36\b1}readable {\kf72}and {\kf46\b1}complete.

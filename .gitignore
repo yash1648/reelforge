@@ -1,0 +1,42 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime state (jobs, caches, databases, project media)
+.reelforge/
+models/
+
+# Node / frontend
+node_modules/
+studio/src-tauri/target/
+
+# Local evidence artifacts: media, model weights, databases and run outputs.
+# Small textual/JSON/PNG evidence stays tracked.
+evidence/models/
+evidence/run/
+evidence/gpu-run/
+evidence/**/*.mp4
+evidence/**/*.wav
+evidence/**/*.media
+evidence/**/*.m4a
+evidence/**/*.mov
+evidence/**/*.mkv
+evidence/**/*.sqlite
+evidence/**/*.sqlite-*
+
+# Misc
+*.log
+.DS_Store
+
+# The built Studio SPA is intentionally tracked (needed to package the wheel
+# without a Node toolchain). Negate the generic build-output rules above.
+!studio/dist/
+!studio/dist/**
