@@ -1,0 +1,27 @@
+{
+  "backend": {
+    "startup_s": 0.63,
+    "idle": {
+      "window_s": 8,
+      "processes": 1,
+      "avg_cpu_percent": 0.25,
+      "rss_mib_start": 85.5,
+      "rss_mib_end": 85.5,
+      "fds": 10
+    },
+    "shutdown_s": 0.26
+  },
+  "desktop": {
+    "available": true,
+    "after_start_s": 18,
+    "idle": {
+      "window_s": 8,
+      "processes": 4,
+      "avg_cpu_percent": 0.75,
+      "rss_mib_start": 571.7,
+      "rss_mib_end": 570.7,
+      "fds": 111
+    },
+    "leftover_backends_after_sigkill": []
+  }
+}

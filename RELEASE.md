@@ -19,6 +19,7 @@ Version under consideration: **0.9.0-alpha** (never published). Evidence dates:
 | Bounded repair | PASS | Deterministic repair tests + Phase 7 fault-injection corpus evidence |
 | Export integrity | PASS | Export gate + manifest (`auto_published: false`) test |
 | Resource cleanup | PASS | Process-group kill tests; desktop backend removed on exit and on `SIGKILL` |
+| Application resource use | PASS | Backend 1.05 s startup, 0.13 % idle CPU, 85.7 MiB RSS, 0.25 s shutdown; desktop 5.25 % idle CPU, 570 MiB RSS across 4 processes; no leftover backend |
 | Sustained workload reliability | PARTIAL | 10.1-min measured soak: 46 completed, 0 failed, 1 cancelled, peak RSS 694 MiB (full 60 minutes not run) |
 | Long-form scalability | PASS | Full pipeline on 5/15/30/60-min inputs: 58/117/166/308 s, all exit 0 (`docs/benchmarks.md`) |
 | Dependency security | PASS with accepted risk | `pip-audit` 1 remaining Pillow advisory with no fix; `npm audit` 0 |
@@ -37,6 +38,18 @@ Version under consideration: **0.9.0-alpha** (never published). Evidence dates:
 | Live YouTube ingestion | UNAVAILABLE | Disabled; OS-level isolation not verified live |
 | Desktop distribution | PARTIAL | Tauri debug binary builds and renders Studio; no AppImage/Arch package; AAC plugin missing |
 | Additional runtime providers (Codex/AGY/OpenCode) | UNAVAILABLE | Intentionally disabled |
+| Live local LLM Director | PARTIAL | Ollama `qwen2.5:3b` reachable and provider status verified; its plan was rejected by validation on the fixture, deterministic fallback used |
+
+## Distribution artifacts (local build, 2026-12-22)
+
+| Artifact | Size | SHA-256 |
+|---|---:|---|
+| `reelforge-0.9.0a0-py3-none-any.whl` | 221.7 KB | `2fae7e7b75c26f963bb0d95f005c41d3882dc6806a227f504918add82015cfd3` |
+| `reelforge-0.9.0a0.tar.gz` | 276.8 KB | `0989a2c90abe6c6fb7b2b97434a3fde46fc8d1fdfce621c58ffe3f670ea16941` |
+
+These are local `uv build` outputs (not published). Linux desktop packages
+(AppImage, Arch `PKGBUILD`) were **not** produced or exercised. The wheel checksum is
+reproducible across rebuilds; the sdist checksum changes whenever documentation does.
 
 ## Verdict
 
